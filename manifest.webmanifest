@@ -1,0 +1,14 @@
+{
+  "name": "Caderno de Campo — Paisagismo",
+  "short_name": "Caderno Verde",
+  "description": "Biblioteca técnica, fichas de campo e checklists de jardinagem.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ed",
+  "theme_color": "#183b32",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
