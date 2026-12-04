@@ -256,8 +256,8 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   if(!userId||!supabase)return
   const previousUser=currentSyncUser()
   const legacyData=load(),legacyQuotes=loadQuotes()
-  if(localWorkspaceHasData(db,quotes)&&previousUser!==userId){setMigrationPrompt(true);setAccountMismatch(Boolean(previousUser&&previousUser!==userId));setCloudState('Escolha como unir os dados')}
-  else if(!localWorkspaceHasData(db,quotes)&&localWorkspaceHasData(legacyData,legacyQuotes)){setMigrationPrompt(true);setAccountMismatch(Boolean(previousUser&&previousUser!==userId));setCloudState('Migração local disponível')}
+  if(localWorkspaceHasData(db,quotes)){void runCloudSync(false,false)}
+  else if(localWorkspaceHasData(legacyData,legacyQuotes)){setMigrationPrompt(true);setAccountMismatch(Boolean(previousUser&&previousUser!==userId));setCloudState('Migração local disponível')}
   else{void runCloudSync(false,previousUser!==userId)}
  },[userId])
  useEffect(()=>{
