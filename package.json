@@ -24,7 +24,9 @@
     "@capacitor/status-bar": "^6.0.2",
     "@capacitor/splash-screen": "^6.0.2",
     "@capacitor/haptics": "^6.0.2",
-    "@supabase/supabase-js": "^2.49.1"
+    "@supabase/supabase-js": "^2.49.1",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/browser": "^6.0.4"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
