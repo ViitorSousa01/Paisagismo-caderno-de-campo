@@ -9,6 +9,7 @@ on:
     branches: [main, 'evolution/**']
     paths:
       - 'src/**'
+      - 'supabase/migrations/**'
       - 'public/**'
       - 'index.html'
       - 'package.json'
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: 20
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
