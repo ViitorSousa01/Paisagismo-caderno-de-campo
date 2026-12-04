@@ -149,13 +149,19 @@ function AuthScreen(){
  </main>
 }
 
-function WorkspaceApp({onSignOut}:{onSignOut?:()=>void}){
+function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  const [db,setDb]=useState<AppData>(load)
  const [quotes,setQuotes]=useState<Quote[]>(()=>{try{return JSON.parse(localStorage.getItem('verdeos-quotes')||'[]')}catch{return []}})
  const [tab,setTab]=useState<Tab>('inicio')
  const [mobileNav,setMobileNav]=useState(false)
  const [query,setQuery]=useState('')
  const [toast,setToast]=useState('')
+ const [cloudState,setCloudState]=useState('Somente neste aparelho')
+ const [cloudBusy,setCloudBusy]=useState(false)
+ const [cloudReady,setCloudReady]=useState(false)
+ const [migrationPrompt,setMigrationPrompt]=useState(false)
+ const [cloudConflicts,setCloudConflicts]=useState<string[]>([])
+ const syncLock=useRef(false)
  const importRef=useRef<HTMLInputElement>(null)
  const [jobForm,setJobForm]=useState(false)
  const [areaForm,setAreaForm]=useState(false)
@@ -183,13 +189,46 @@ function WorkspaceApp({onSignOut}:{onSignOut?:()=>void}){
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db])
  useEffect(()=>{try{localStorage.setItem('verdeos-quotes',JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes])
  function notify(message:string){setToast(message);window.setTimeout(()=>setToast(''),2800)}
+ async function runCloudSync(initialImport=false,replaceLocal=false){
+  if(!supabase||!userId||syncLock.current)return
+  syncLock.current=true;setCloudBusy(true);setCloudState('Sincronizando…')
+  try{
+   if(initialImport)exportData()
+   const sourceData=replaceLocal?blank:db
+   const sourceQuotes=replaceLocal?[]:quotes
+   const result=await syncLocalData(supabase,userId,sourceData,sourceQuotes,{initialImport,replaceLocal})
+   setDb(result.data);setQuotes(result.quotes);setCloudReady(true);setMigrationPrompt(false);setCloudConflicts(result.conflicts)
+   setCloudState(result.conflicts.length?result.conflicts.length+' conflito(s) para revisar':'Sincronizado')
+   notify(result.conflicts.length?'Alguns registros mudaram em outro aparelho. Mantive suas alterações locais para evitar perda.':result.pushed+' envio(s) · '+result.pulled+' registro(s) na nuvem.')
+  }catch(err){setCloudState('Sincronização pendente');notify(err instanceof Error?err.message:'Não foi possível sincronizar. Seus dados locais foram preservados.')}
+  finally{syncLock.current=false;setCloudBusy(false)}
+ }
+ useEffect(()=>{
+  if(!userId||!supabase)return
+  const previousUser=currentSyncUser()
+  if(localWorkspaceHasData(db,quotes)&&previousUser!==userId){setMigrationPrompt(true);setCloudState('Escolha como unir os dados')}
+  else{void runCloudSync(false,previousUser!==userId)}
+ },[userId])
+ useEffect(()=>{
+  if(!userId||!cloudReady||migrationPrompt||cloudBusy||!hasPendingCloudChanges())return
+  const timer=window.setTimeout(()=>{void runCloudSync()},900)
+  return ()=>window.clearTimeout(timer)
+ },[db,quotes,userId,cloudReady,migrationPrompt,cloudBusy])
+
  const areaName=(id:string)=>db.areas.find(a=>a.id===id)?.name||'Área não definida'
  const openJobs=db.jobs.filter(j=>j.status!=='Concluída')
  const dueRoutines=db.routines.filter(r=>r.active&&r.next<=today())
  const lowStock=db.stock.filter(s=>s.qty<=s.minimum)
  const completed=db.jobs.filter(j=>j.status==='Concluída').length
  const filteredJobs=useMemo(()=>db.jobs.filter(j=>(j.title+' '+areaName(j.areaId)+' '+j.status).toLowerCase().includes(query.toLowerCase())),[db.jobs,query])
- function update<K extends keyof AppData>(key:K,items:AppData[K]){setDb(old=>({...old,[key]:items}))}
+ function update<K extends keyof AppData>(key:K,items:AppData[K]){
+  setDb(old=>{
+   const before=old[key] as Array<{id:string}>,after=items as Array<{id:string}>
+   const kind=key==='areas'?'areas':key==='jobs'?'jobs':key==='visits'?'visits':key==='routines'?'routines':key==='stock'?'stock':null
+   if(kind)for(const item of after){const prior=before.find(x=>x.id===item.id);if(!prior||JSON.stringify(prior)!==JSON.stringify(item))markCloudDirty(kind,item.id)}
+   return {...old,[key]:items}
+  })
+ }
  function changeJob(id:string,patch:Partial<Job>){update('jobs',db.jobs.map(j=>j.id===id?{...j,...patch}:j))}
  function exportData(){const blob=new Blob([JSON.stringify({app:'VerdeOS',version:2,exportedAt:new Date().toISOString(),data:{...db,quotes}},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='verdeos-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);notify('Backup exportado. Guarde o arquivo em local seguro.')}
  async function importData(file?:File){if(!file)return;try{const value=JSON.parse(await file.text());const incoming=value.data??value;if(!Array.isArray(incoming.areas)||!Array.isArray(incoming.jobs))throw new Error('Arquivo inválido');if(confirm('Importar este backup e substituir os dados atuais neste aparelho?')){const {quotes:importedQuotes,...importedData}=incoming;setDb({...blank,...importedData});setQuotes(Array.isArray(importedQuotes)?importedQuotes:[]);notify('Backup importado.')}}catch{notify('Não foi possível importar. Confira se é um backup VerdeOS.')}if(importRef.current)importRef.current.value=''}
@@ -201,7 +240,7 @@ function WorkspaceApp({onSignOut}:{onSignOut?:()=>void}){
  function submitRoutine(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const start=String(f.get('next'));const r:Routine={id:uid(),title:String(f.get('title')),areaId:String(f.get('areaId')),interval:Number(f.get('interval'))||7,next:start,active:true};update('routines',[r,...db.routines]);setRoutineForm(false);notify('Rotina adicionada ao plano.')}
  function submitStock(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const s:Stock={id:uid(),name:String(f.get('name')),unit:String(f.get('unit')),qty:Number(f.get('qty'))||0,minimum:Number(f.get('minimum'))||0};update('stock',[s,...db.stock]);setStockForm(false);notify('Material cadastrado.')}
  function finishRoutine(r:Routine){update('routines',db.routines.map(x=>x.id===r.id?{...x,next:addDays(today(),x.interval)}:x));notify('Rotina concluída. Próxima data calculada.')}
- function saveQuote(){const area=Number(calcArea),depth=Number(calcDepth),margin=1+Number(calcMargin)/100;const volume=area*(depth/100)*margin;const subtotal=Number(calcHours)*Number(calcLabor)+Number(calcOther);const total=subtotal*(1+Number(calcMarkup)/100);const item={id:uid(),name:quoteName,created:today(),area,volume:Number(volume.toFixed(2)),total:Number(total.toFixed(2)),hours:Number(calcHours),labor:Number(calcLabor),markup:Number(calcMarkup)};setQuotes(old=>[item,...old]);setQuoteSaved(true);notify('Estimativa guardada no histórico deste aparelho.')}
+ function saveQuote(){const area=Number(calcArea),depth=Number(calcDepth),margin=1+Number(calcMargin)/100;const volume=area*(depth/100)*margin;const subtotal=Number(calcHours)*Number(calcLabor)+Number(calcOther);const total=subtotal*(1+Number(calcMarkup)/100);const item={id:uid(),name:quoteName,created:today(),area,volume:Number(volume.toFixed(2)),total:Number(total.toFixed(2)),hours:Number(calcHours),labor:Number(calcLabor),markup:Number(calcMarkup)};setQuotes(old=>[item,...old]);markCloudDirty('quotes',item.id);setQuoteSaved(true);notify('Estimativa guardada no histórico deste aparelho.')}
  const statsArea=db.areas.reduce((s,a)=>s+a.size,0)
  const nextJobs=[...openJobs].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5)
  const overdueJobs=openJobs.filter(j=>j.due&&j.due<today())
