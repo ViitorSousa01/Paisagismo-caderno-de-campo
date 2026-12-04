@@ -148,7 +148,7 @@ export async function syncLocalData(
  const mergedQuotes=merge(localQuotes,nextQuotes,'quotes')
  const allRemote=[...(areas.data??[]).map((x:any)=>['areas',x]),...(jobs.data??[]).map((x:any)=>['jobs',x]),...(visits.data??[]).map((x:any)=>['visits',x]),...(routines.data??[]).map((x:any)=>['routines',x]),...(stock.data??[]).map((x:any)=>['stock',x]),...(cloudQuotes.data??[]).map((x:any)=>['quotes',x])]
  for(const [kind,row] of allRemote as Array<[Kind,any]>){const id=localId(kind,row.id,userId);if(row.updated_at)versionMap[kind+':'+id]=row.updated_at}
- writeObject(VERSION_KEY,versionMap)
+ writeObject(VERSION_KEY,versionMap,userId)
  return {data:nextData,quotes:mergedQuotes,workspaceId,pushed,pulled:allRemote.length,conflicts}
 }
 
