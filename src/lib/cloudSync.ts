@@ -72,7 +72,8 @@ export async function syncLocalData(
  const localData=options.replaceLocal?{areas:[],jobs:[],visits:[],routines:[],stock:[]}:data
  const localQuotes=options.replaceLocal?[]:quotes
  if(initialImport&&await remoteHasRecords(client,workspaceId))throw new Error('Este espaço já possui dados na nuvem. Para evitar sobrescrever informações de outro aparelho, escolha baixar os dados da nuvem em vez de importar este backup.')
- const dirty=dirtyItems()
+ const dirty=options.replaceLocal?{}:dirtyItems()
+ if(options.replaceLocal)writeObject(DIRTY_KEY,{})
  const pending=initialImport
   ? (['areas','jobs','visits','routines','stock','quotes'] as Kind[]).flatMap(kind=>{
       const list=(kind==='areas'?localData.areas:kind==='jobs'?localData.jobs:kind==='visits'?localData.visits:kind==='routines'?localData.routines:kind==='stock'?localData.stock:localQuotes) as Array<{id:string}>
