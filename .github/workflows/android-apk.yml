@@ -17,6 +17,9 @@ on:
       - 'capacitor.config.ts'
       - '.github/workflows/android-apk.yml'
 
+concurrency:
+  group: verdeos-android-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
