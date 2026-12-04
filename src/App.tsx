@@ -3,7 +3,7 @@ import { supabase, isAuthEnabled } from './lib/supabase'
 import { captureFieldLocation, isNativeAndroid } from './lib/native'
 import { App as NativeApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
-import { currentSyncUser, currentSyncWorkspace, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, resolveCloudConflicts, syncLocalData } from './lib/cloudSync'
+import { currentSyncUser, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, resolveCloudConflicts, syncLocalData } from './lib/cloudSync'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, BarChart3, CalendarDays,
