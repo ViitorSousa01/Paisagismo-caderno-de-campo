@@ -91,6 +91,7 @@ function AuthScreen(){
  const [password,setPassword]=useState('')
  const [fullName,setFullName]=useState('')
  const [workspace,setWorkspace]=useState('')
+ const [workspaceType,setWorkspaceType]=useState<'individual'|'company'|'condominium'|'club'>('individual')
  const [busy,setBusy]=useState(false)
  const [message,setMessage]=useState('')
  const [error,setError]=useState('')
@@ -111,7 +112,7 @@ function AuthScreen(){
   try{
    if(!supabase)throw new Error('Serviço de contas não configurado.')
    if(mode==='signup'){
-    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:isNativeAndroid()?'br.com.verdeos.app://auth/callback':window.location.href,data:{full_name:fullName,workspace_name:workspace||fullName+' — Meu espaço'}}})
+    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:isNativeAndroid()?'br.com.verdeos.app://auth/callback':window.location.href,data:{full_name:fullName,workspace_name:workspace||fullName+' — Meu espaço',workspace_type:workspaceType}}})
     if(error)throw error
     if(!data.session)setMessage('Cadastro recebido. Confira seu e-mail para confirmar a conta e depois entre no VerdeOS.')
    }else if(mode==='login'){
@@ -132,7 +133,7 @@ function AuthScreen(){
    <h1>{mode==='signup'?'Crie seu espaço de trabalho':mode==='reset'?'Recuperar acesso':'Bem-vindo de volta'}</h1>
    <p className="auth-description">{mode==='signup'?'Organize clientes, jardins, equipes e serviços em um só lugar.':mode==='reset'?'Informe seu e-mail para receber as instruções de recuperação.':'Entre para acessar seus serviços, áreas e registros de campo.'}</p>
    <form onSubmit={submit} className="auth-form">
-    {mode==='signup'&&<><label>Seu nome<input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Nome completo"/></label><label>Nome do espaço ou empresa<input value={workspace} onChange={e=>setWorkspace(e.target.value)} placeholder="Ex.: Vitor Paisagismo"/></label></>}
+    {mode==='signup'&&<><label>Seu nome<input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Nome completo"/></label><label>Nome do espaço ou empresa<input value={workspace} onChange={e=>setWorkspace(e.target.value)} placeholder="Ex.: Vitor Paisagismo"/></label><label>Tipo de espaço<select value={workspaceType} onChange={e=>setWorkspaceType(e.target.value as typeof workspaceType)}><option value="individual">Profissional autônomo</option><option value="company">Empresa de paisagismo</option><option value="condominium">Condomínio</option><option value="club">Clube ou instituição</option></select></label></>}
     <label>E-mail<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@email.com"/></label>
     {mode!=='reset'&&<label>Senha<input type="password" required minLength={12} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 12 caracteres"/></label>}
     {error&&<div className="auth-error" role="alert">{error}</div>}
