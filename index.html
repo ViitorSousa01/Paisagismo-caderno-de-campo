@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b32">
+  <meta name="description" content="Caderno digital de paisagismo e jardinagem: documentos técnicos, fichas de campo e checklists.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <title>Caderno de Campo | Paisagismo</title>
+  <style>
+    :root{color-scheme:light;--forest:#183b32;--forest2:#244e42;--leaf:#66866d;--paper:#f5f4ed;--card:#fffefa;--ink:#24332c;--muted:#748078;--line:#e2e5dc;--gold:#d4a95d;--shadow:0 14px 40px #20392b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+    aside{background:var(--forest);color:#eef3ec;padding:26px 18px;display:flex;flex-direction:column;gap:26px;min-height:100vh;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:14px;background:#dce8d7;color:var(--forest);display:grid;place-items:center;font-size:23px}.brand strong{display:block;font-size:15px;letter-spacing:.02em}.brand small{color:#b9c9bc;font-size:11px}
+    .nav-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9eb4a2;padding:0 12px;margin:0 0 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d9e4da;text-align:left;padding:10px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;font-size:13px}.nav button:hover,.nav button.active{background:#ffffff17;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}
+    .side-note{margin-top:auto;border:1px solid #ffffff24;background:#ffffff0b;padding:14px;border-radius:13px;color:#c7d5c9;font-size:12px}.side-note b{display:block;color:#fff;margin-bottom:4px}
+    main{min-width:0;padding:34px clamp(18px,4vw,58px) 60px;max-width:1440px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:11px;color:var(--leaf);font-weight:750;letter-spacing:.15em;text-transform:uppercase}.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#fffefa;padding:8px 12px;border-radius:999px;color:#536259;font-size:12px}.hero{background:linear-gradient(115deg,#183b32,#315c48);border-radius:22px;padding:clamp(24px,4vw,42px);color:#f5f5eb;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:-75px;top:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.hero-content{position:relative;z-index:1;max-width:700px}.hero .eyebrow{color:#c6d6b8}.hero h1{font-size:clamp(29px,4vw,46px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}.hero p{max-width:590px;color:#d8e3d9;margin:0 0 22px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:13px;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.btn.primary{background:#e6e9d8;color:#19392f}.btn.ghost{background:#ffffff16;color:#fff;border:1px solid #ffffff30}.btn.dark{background:var(--forest);color:#fff}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d4a95d;outline-offset:2px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 28px}.stat,.panel,.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:16px 18px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;letter-spacing:-.04em;margin-top:4px;color:var(--forest)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{font-size:20px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.topic{padding:18px;display:flex;gap:14px;align-items:flex-start}.topic-icon{width:42px;height:42px;border-radius:13px;background:#eaf0e5;display:grid;place-items:center;font-size:20px;flex:none}.topic h3{margin:0 0 4px;font-size:15px}.topic p{margin:0 0 10px;color:var(--muted);font-size:12px}.topic a,.doc-link{color:var(--forest2);font-weight:700;text-decoration:none;font-size:12px}.topic a:hover,.doc-link:hover{text-decoration:underline}
+    .panel{padding:20px;margin-top:14px}.panel h3{margin:0 0 5px;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.view{display:none}.view.active{display:block}.backlink{border:0;background:transparent;color:var(--leaf);font-weight:700;padding:0;margin:0 0 15px}.doc-list{display:grid;gap:8px;margin-top:14px}.doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fffefa}.doc-row strong{display:block;font-size:13px}.doc-row small{color:var(--muted)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#526157}.field input,.field textarea,.field select{width:100%;border:1px solid #dce2d9;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink)}.field textarea{min-height:88px;resize:vertical}.form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.saved-list{display:grid;gap:8px;margin-top:14px}.saved-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.saved-item strong{font-size:13px}.saved-item small{display:block;color:var(--muted)}
+    .checklist{display:grid;gap:8px;margin:15px 0}.check{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fffefa}.check input{margin-top:4px;accent-color:var(--forest);width:17px;height:17px}.check span{font-size:13px}.progress{height:7px;border-radius:20px;background:#e8ece4;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;width:0;background:#64866b;transition:width .2s}.footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    @media(max-width:800px){.shell{display:block}aside{position:sticky;z-index:5;top:0;height:auto;min-height:0;padding:11px 14px;gap:10px}.brand{padding:0 4px}.brand-mark{width:36px;height:36px}.nav-wrap{overflow:auto}.nav{display:flex;min-width:max-content}.nav-label,.side-note{display:none}.nav button{padding:8px 10px;font-size:12px}.nav .ico{display:none}main{padding:20px 15px 40px}.topbar{margin-bottom:17px}.topics{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.hero{border-radius:17px}.top-actions .pill{display:none}}
+    @media(max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stat span{font-size:10px}.stat strong{font-size:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}.doc-row{align-items:flex-start}.topbar{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="brand-mark">🌿</div><div><strong>Caderno de Campo</strong><small>PAISAGISMO & JARDINAGEM</small></div></div>
+    <div class="nav-wrap">
+      <p class="nav-label">Área de trabalho</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="active" data-view="inicio"><span class="ico">⌂</span>Visão geral</button>
+        <button data-view="biblioteca"><span class="ico">▤</span>Biblioteca técnica</button>
+        <button data-view="fichas"><span class="ico">✎</span>Fichas de campo</button>
+        <button data-view="checklists"><span class="ico">☑</span>Checklists</button>
+      </nav>
+    </div>
+    <div class="side-note"><b>Conhecimento de campo</b>Observe, registre, execute com critério e acompanhe o resultado.</div>
+  </aside>
+  <main>
+    <div class="topbar"><div><div class="eyebrow">Caderno digital · versão 1.0</div><div class="small muted">Seu espaço de consulta e registro técnico</div></div><div class="top-actions"><span class="pill" id="storage-status">● Registros neste aparelho</span></div></div>
+
+    <section class="view active" id="view-inicio">
+      <div class="hero"><div class="hero-content"><div class="eyebrow">Da prática ao conhecimento</div><h1>Cuide do verde.<br>Registre sua evolução.</h1><p>Um espaço organizado para consultar procedimentos de jardinagem, acompanhar áreas verdes e transformar cada serviço em aprendizado.</p><button class="btn primary" data-go="biblioteca">Explorar biblioteca <span>→</span></button> <button class="btn ghost" data-go="fichas">Nova ficha de campo</button></div></div>
+      <div class="stats"><div class="stat"><span>Fichas registradas</span><strong id="stat-fichas">0</strong></div><div class="stat"><span>Itens concluídos</span><strong id="stat-checks">0</strong></div><div class="stat"><span>Checklists iniciados</span><strong id="stat-lists">0</strong></div></div>
+      <div class="section-head"><div><h2>Biblioteca técnica</h2><p>Documentação original mantida no GitHub.</p></div><button class="btn outline" data-go="biblioteca">Ver tudo →</button></div>
+      <div class="topics">
+        <article class="topic"><div class="topic-icon">🪴</div><div><h3>Preparo do solo</h3><p>Inspeção, limpeza, compactação, matéria orgânica e acabamento.</p><a href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/preparo-do-solo.md" target="_blank" rel="noopener">Abrir documento ↗</a></div></article>
+        <article class="topic"><div class="topic-icon">🌱</div><div><h3>Plantio e espaçamento</h3><p>Planejamento, marcação, covas, plantio e pós-plantio.</p><a href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/plantio-e-espacamento.md" target="_blank" rel="noopener">Abrir documento ↗</a></div></article>
+        <article class="topic"><div class="topic-icon">💧</div><div><h3>Irrigação e adubação</h3><p>Manejo baseado na observação e uso responsável de insumos.</p><a href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/irrigacao-e-adubacao.md" target="_blank" rel="noopener">Abrir documento ↗</a></div></article>
+        <article class="topic"><div class="topic-icon">🌾</div><div><h3>Manejo de gramados</h3><p>Inspeção, corte, irrigação e investigação de falhas.</p><a href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/gramados.md" target="_blank" rel="noopener">Abrir documento ↗</a></div></article>
+      </div>
+      <div class="footer"><span>Conteúdo técnico versionado no GitHub.</span><span>Os registros pessoais ficam salvos neste aparelho.</span></div>
+    </section>
+
+    <section class="view" id="view-biblioteca">
+      <button class="backlink" data-go="inicio">← Visão geral</button><div class="eyebrow">Consulta técnica</div><h1>Biblioteca técnica</h1><p class="muted">Abra os documentos originais do repositório. Eles continuam sendo a fonte principal do conteúdo.</p>
+      <div class="panel"><h3>Fundamentos e manejo</h3><div class="doc-list">
+        <div class="doc-row"><div><strong>Preparo do solo</strong><small>Diagnóstico, limpeza e preparo</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/preparo-do-solo.md">Ler ↗</a></div>
+        <div class="doc-row"><div><strong>Plantio e espaçamento</strong><small>Planejamento e implantação</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/plantio-e-espacamento.md">Ler ↗</a></div>
+        <div class="doc-row"><div><strong>Irrigação e adubação</strong><small>Manejo e cuidados com insumos</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/irrigacao-e-adubacao.md">Ler ↗</a></div>
+        <div class="doc-row"><div><strong>Manejo de gramados</strong><small>Inspeção, corte e recuperação</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/docs/gramados.md">Ler ↗</a></div>
+      </div></div>
+      <div class="panel"><h3>Exercícios e rotinas</h3><div class="doc-list">
+        <div class="doc-row"><div><strong>Diagnóstico de canteiro</strong><small>Exercício de observação de campo</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/exercicios/01-diagnostico-de-canteiro.md">Abrir ↗</a></div>
+        <div class="doc-row"><div><strong>Implantação de canteiro</strong><small>Checklist técnico de execução</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/checklists/implantacao-de-canteiro.md">Abrir ↗</a></div>
+        <div class="doc-row"><div><strong>Manutenção semanal</strong><small>Inspeção e manutenção conforme necessidade</small></div><a class="doc-link" target="_blank" rel="noopener" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/main/checklists/manutencao-semanal.md">Abrir ↗</a></div>
+      </div></div>
+    </section>
+
+    <section class="view" id="view-fichas">
+      <button class="backlink" data-go="inicio">← Visão geral</button><div class="eyebrow">Diário de atividades</div><h1>Fichas de campo</h1><p class="muted">Registre o local, as condições encontradas, o serviço e o que precisa de acompanhamento.</p>
+      <form class="panel" id="field-form">
+        <div class="form-grid">
+          <div class="field"><label for="f-date">Data</label><input id="f-date" name="date" type="date" required></div>
+          <div class="field"><label for="f-place">Local / área</label><input id="f-place" name="place" placeholder="Ex.: canteiro da entrada" required></div>
+          <div class="field"><label for="f-type">Tipo de atividade</label><select id="f-type" name="type"><option>Inspeção</option><option>Preparo do solo</option><option>Plantio</option><option>Irrigação</option><option>Adubação</option><option>Poda</option><option>Gramado</option><option>Limpeza e acabamento</option><option>Outro</option></select></div>
+          <div class="field"><label for="f-weather">Condição do tempo</label><input id="f-weather" name="weather" placeholder="Ex.: sol, chuva recente, vento"></div>
+          <div class="field full"><label for="f-condition">Condição encontrada</label><textarea id="f-condition" name="condition" placeholder="Como estavam o solo, as plantas e a área?"></textarea></div>
+          <div class="field full"><label for="f-action">Serviço / procedimento realizado</label><textarea id="f-action" name="action" placeholder="Descreva as etapas, ferramentas e materiais utilizados."></textarea></div>
+          <div class="field full"><label for="f-result">Resultado e pontos de atenção</label><textarea id="f-result" name="result" placeholder="O que mudou? O que precisa ser acompanhado?"></textarea></div>
+          <div class="field full"><label for="f-return">Data de retorno (opcional)</label><input id="f-return" name="returnDate" type="date"></div>
+        </div>
+        <div class="form-actions"><button class="btn dark" type="submit">Salvar ficha neste aparelho</button><button class="btn outline" type="reset">Limpar formulário</button></div>
+        <p class="small muted">Privacidade: as fichas ficam no armazenamento local deste navegador. Não são enviadas ao GitHub nem a um servidor.</p>
+      </form>
+      <div class="section-head"><div><h2>Registros salvos</h2><p>Exporte uma cópia para guardar ou transferir.</p></div><button class="btn outline" id="export-data">Exportar fichas</button></div>
+      <div id="saved-fields" class="saved-list"><p class="muted small">Nenhuma ficha registrada ainda.</p></div>
+    </section>
+
+    <section class="view" id="view-checklists">
+      <button class="backlink" data-go="inicio">← Visão geral</button><div class="eyebrow">Acompanhamento de execução</div><h1>Checklists interativos</h1><p class="muted">Marque as etapas concluídas. O progresso fica salvo neste aparelho.</p>
+      <div class="panel"><h3>Implantação de canteiro</h3><p class="small muted">Use como apoio e adapte ao projeto e aos procedimentos do local.</p><div class="progress"><span id="progress-implant"></span></div><div class="small muted" id="count-implant">0 de 16 concluídos</div><div id="list-implant" class="checklist"></div><button class="btn outline" data-reset="implant">Reiniciar checklist</button></div>
+      <div class="panel"><h3>Manutenção semanal</h3><p class="small muted">A lista é de inspeção; nem toda tarefa precisa ser feita toda semana.</p><div class="progress"><span id="progress-maint"></span></div><div class="small muted" id="count-maint">0 de 12 concluídos</div><div id="list-maint" class="checklist"></div><button class="btn outline" data-reset="maint">Reiniciar checklist</button></div>
+      <p class="small muted">Os checklists digitais são auxiliares. Consulte os documentos técnicos completos e siga as regras de segurança do local.</p>
+    </section>
+    <div class="footer"><span>© Caderno de Campo · Paisagismo e Jardinagem</span><a class="doc-link" href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo" target="_blank" rel="noopener">Repositório no GitHub ↗</a></div>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } };
+const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+function go(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='fichas')renderFields();if(name==='checklists')renderStats()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+const tasks = {
+ implant:['Confirmar escopo e limites da área','Identificar plantas que serão preservadas','Verificar circulação e isolamento necessário','Confirmar redes e instalações enterradas antes de escavar','Avaliar sol, sombra, vento e drenagem','Confirmar espécies, quantidades e porte adulto','Conferir ferramentas, materiais e EPIs','Registrar condição inicial, quando autorizado','Retirar resíduos sem danificar raízes','Avaliar compactação e umidade','Conferir níveis e escoamento da água','Distribuir mudas antes de abrir as covas','Conferir alinhamento e espaçamento','Posicionar mudas na altura adequada','Irrigar e verificar infiltração','Registrar serviço, pendências e retorno'],
+ maint:['Verificar limpeza e resíduos','Observar estado geral das plantas','Verificar umidade e encharcamento','Observar drenagem e erosão','Identificar galhos danificados e riscos','Inspecionar canteiros e acabamento','Retirar plantas espontâneas quando necessário','Avaliar necessidade de poda','Irrigar conforme avaliação do solo e clima','Avaliar gramado e sinais de estresse','Inspecionar ferramentas e equipamentos','Registrar ocorrências e acompanhamento']
+};
+function renderList(id){const el=$('#list-'+id),state=read('cc-'+id,[]);el.innerHTML='';tasks[id].forEach((task,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!state[i];input.addEventListener('change',()=>{const next=read('cc-'+id,[]);next[i]=input.checked;write('cc-'+id,next);renderList(id);renderStats()});const span=document.createElement('span');span.textContent=task;label.append(input,span);el.append(label)});const done=state.filter(Boolean).length;$('#progress-'+id).style.width=(done/tasks[id].length*100)+'%';$('#count-'+id).textContent=done+' de '+tasks[id].length+' concluídos'}
+function renderFields(){const fields=read('cc-fields',[]),host=$('#saved-fields');host.innerHTML='';if(!fields.length){host.innerHTML='<p class="muted small">Nenhuma ficha registrada ainda.</p>';return}fields.slice().reverse().forEach(f=>{const item=document.createElement('div');item.className='saved-item';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent=f.place+' · '+f.type;const small=document.createElement('small');small.textContent=f.date+(f.returnDate?' · Retorno: '+f.returnDate:'');left.append(strong,small);const del=document.createElement('button');del.className='btn outline';del.textContent='Excluir';del.addEventListener('click',()=>{if(confirm('Excluir esta ficha?')){write('cc-fields',read('cc-fields',[]).filter(x=>x.id!==f.id));renderFields();renderStats()}});const detail=document.createElement('button');detail.className='btn outline';detail.textContent='Ver';detail.addEventListener('click',()=>alert('Condição: '+(f.condition||'—')+'\n\nServiço: '+(f.action||'—')+'\n\nResultado: '+(f.result||'—')));const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='6px';actions.append(detail,del);item.append(left,actions);host.append(item)})}
+$('#field-form').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());data.id=Date.now();const fields=read('cc-fields',[]);fields.push(data);write('cc-fields',fields);e.currentTarget.reset();$('#f-date').value=new Date().toISOString().slice(0,10);renderFields();renderStats();alert('Ficha salva neste aparelho.')});
+$('#field-form').addEventListener('reset',()=>setTimeout(()=>$('#f-date').value=new Date().toISOString().slice(0,10),0));
+$('#export-data').addEventListener('click',()=>{const data={exportadoEm:new Date().toISOString(),fichas:read('cc-fields',[]),checklists:{implantacao:read('cc-implant',[]),manutencao:read('cc-maint',[])}};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='caderno-de-campo-backup.json';a.click();URL.revokeObjectURL(url)});
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Apagar as marcações deste checklist?')){write('cc-'+b.dataset.reset,[]);renderList(b.dataset.reset);renderStats()}}));
+function renderStats(){const f=read('cc-fields',[]),a=read('cc-implant',[]),b=read('cc-maint',[]);$('#stat-fichas').textContent=f.length;$('#stat-checks').textContent=a.filter(Boolean).length+b.filter(Boolean).length;$('#stat-lists').textContent=[a,b].filter(x=>x.some(Boolean)).length;renderList('implant');renderList('maint')}
+$('#f-date').value=new Date().toISOString().slice(0,10);renderStats();renderFields();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
