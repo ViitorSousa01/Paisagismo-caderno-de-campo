@@ -1,9 +1,9 @@
 name: Validate VerdeOS
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'evolution/**', 'security/**']
   push:
-    branches: [main, 'evolution/**']
+    branches: [main, 'evolution/**', 'security/**']
 concurrency:
   group: verdeos-validation-${{ github.ref }}
   cancel-in-progress: true
