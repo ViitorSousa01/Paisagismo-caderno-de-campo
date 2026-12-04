@@ -175,3 +175,5 @@ export async function resolveCloudConflicts(
  }
  writeObject(DIRTY_KEY,dirty)
 }
+
+export function isCloudDirty(kind:Kind,id:string){return Boolean(dirtyItems()[kind+':'+id])}
