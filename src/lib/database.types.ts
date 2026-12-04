@@ -135,6 +135,7 @@ export type Database = {
           longitude: number | null
           notes: string
           observed_at: string
+          updated_at: string
           work_order_id: string | null
           workspace_id: string
         }
@@ -149,6 +150,7 @@ export type Database = {
           longitude?: number | null
           notes: string
           observed_at?: string
+          updated_at?: string
           work_order_id?: string | null
           workspace_id: string
         }
@@ -162,6 +164,7 @@ export type Database = {
           longitude?: number | null
           notes?: string
           observed_at?: string
+          updated_at?: string
           work_order_id?: string | null
           workspace_id?: string
         }
