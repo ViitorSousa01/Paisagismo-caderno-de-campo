@@ -41,6 +41,16 @@ O arquivo `supabase/tests/security_baseline.sql` verifica:
 
 Resultado executado no banco: **PASS**.
 
+## 5. Storage verificado
+
+- Bucket `verdeos-files` está privado.
+- Limite configurado: 10 MiB.
+- Tipos permitidos: JPEG, PNG, WebP e PDF.
+- Existem quatro policies para usuários autenticados: leitura por membership e upload/alteração/exclusão por papel e workspace.
+- O baseline SQL também verifica a existência do bucket privado e das quatro policies.
+
+Isso confirma a configuração estrutural. Ainda faltam testes funcionais de upload, download, substituição e exclusão com usuários de workspaces diferentes.
+
 ## 5. Validação de build
 
 Workflow GitHub Actions `Validate VerdeOS`, run 70, commit `03fc5a8079c163afe78a4397529a96a40c063be8`:
@@ -49,7 +59,7 @@ Workflow GitHub Actions `Validate VerdeOS`, run 70, commit `03fc5a8079c163afe78a
 
 Isso comprova build web e geração do APK debug. Não comprova instalação, permissões, câmera, GPS ou comportamento real no Galaxy A35.
 
-## 6. Bloqueios que permanecem
+## 7. Bloqueios que permanecem
 
 1. **P0 — Isolamento local por workspace:** o armazenamento local ainda precisa ser namespaced por usuário + workspace, com seleção explícita e migração segura.
 2. **P0 — Exclusões offline:** não existe propagação completa de deletes/tombstones; registros removidos localmente podem reaparecer.
@@ -59,6 +69,6 @@ Isso comprova build web e geração do APK debug. Não comprova instalação, pe
 6. **P1 — Papéis e UI:** alinhar permissões visíveis com RLS e implementar atribuição de ordens para workers.
 7. **P1 — Android físico:** instalar e validar fluxos no dispositivo real, inclusive offline, encerramento forçado, retomada, câmera e GPS sob demanda.
 
-## 7. Decisão de release
+## 8. Decisão de release
 
 O VerdeOS **não está liberado para produção**. A autenticação continua condicionada à configuração e aos testes reais. Não mesclar na `main` até os bloqueios P0 serem resolvidos, CI estar verde e os testes de segurança multi-tenant passarem.
