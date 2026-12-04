@@ -4,6 +4,9 @@ on:
     branches: [main]
   push:
     branches: [main, 'evolution/**']
+concurrency:
+  group: verdeos-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
