@@ -153,3 +153,26 @@ export async function syncLocalData(
  writeObject(VERSION_KEY,versionMap)
  return {data:nextData,quotes:mergedQuotes,workspaceId,pushed,pulled:allRemote.length,conflicts}
 }
+
+
+export async function resolveCloudConflicts(
+ client:SupabaseClient,
+ workspaceId:string,
+ conflicts:string[],
+ strategy:'cloud'|'local'
+){
+ const dirty=dirtyItems()
+ const tableFor:Record<Kind,string>={areas:'green_areas',jobs:'work_orders',visits:'field_entries',routines:'maintenance_routines',stock:'materials',quotes:'quotes'}
+ for(const conflict of conflicts){
+  const separator=conflict.indexOf(':')
+  const kind=conflict.slice(0,separator) as Kind
+  const id=conflict.slice(separator+1)
+  const key=kind+':'+id
+  if(strategy==='cloud'){delete dirty[key];continue}
+  const {data,error}=await client.from(tableFor[kind]).select('updated_at').eq('workspace_id',workspaceId).eq('id',remoteId(kind,id)).maybeSingle()
+  if(error)throw error
+  if(!data?.updated_at)throw new Error('Não foi possível verificar a versão mais recente de um registro.')
+  if(dirty[key])dirty[key].baseVersion=data.updated_at
+ }
+ writeObject(DIRTY_KEY,dirty)
+}
