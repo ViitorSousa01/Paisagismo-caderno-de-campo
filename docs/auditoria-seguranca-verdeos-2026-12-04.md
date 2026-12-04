@@ -61,7 +61,7 @@ Isso comprova build web e geração do APK debug. Não comprova instalação, pe
 
 ## 7. Bloqueios que permanecem
 
-1. **P0 — Isolamento local por workspace:** o armazenamento local ainda precisa ser namespaced por usuário + workspace, com seleção explícita e migração segura.
+1. **P0 — Proteção dos dados locais:** os dados operacionais e orçamentos ainda são JSON em `localStorage`, sem criptografia em repouso e sem namespace por workspace. O Secure Storage nativo protege a sessão, não esses registros. Issue #13 cobre armazenamento protegido, migração, XSS/CSP e isolamento.
 2. **P0 — Exclusões offline:** não existe propagação completa de deletes/tombstones; registros removidos localmente podem reaparecer.
 3. **P0 — Testes RLS reais:** executar testes positivos e negativos com duas identidades e dois workspaces, incluindo UPDATE/DELETE e tentativa de mover referências entre tenants.
 4. **P1 — Storage:** validar leitura, gravação, substituição e exclusão de anexos com membros de workspaces diferentes.
