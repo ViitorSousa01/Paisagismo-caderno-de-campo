@@ -43,6 +43,8 @@ jobs:
           CAPACITOR_BUILD: '1'
       - name: Generate Android project
         run: npx cap add android
+      - name: Configure OAuth app deep link
+        run: node scripts/patch-android-manifest.mjs
       - name: Sync web assets
         run: npx cap sync android
       - name: Build debug APK
