@@ -16,6 +16,10 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://moigudfkdovasmthsoty.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy
+          VITE_ENABLE_AUTH: 'false'
   android-debug:
     runs-on: ubuntu-latest
     steps:
