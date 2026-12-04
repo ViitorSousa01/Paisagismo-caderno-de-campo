@@ -8,7 +8,7 @@ export type LocalStock = { id:string; name:string; unit:string; qty:number; mini
 export type LocalQuote = { id:string; name:string; created:string; area:number; volume:number; total:number; hours:number; labor:number; markup:number }
 export type LocalData = { areas:LocalArea[]; jobs:LocalJob[]; visits:LocalVisit[]; routines:LocalRoutine[]; stock:LocalStock[] }
 type Kind = 'areas'|'jobs'|'visits'|'routines'|'stock'|'quotes'
-type DirtyItem = { kind:Kind; id:string; baseVersion:string|null }
+type DirtyItem = { kind:Kind; id:string; baseVersion:string|null; changedAt:number }
 type SyncResult = { data:LocalData; quotes:LocalQuote[]; workspaceId:string; pushed:number; pulled:number; conflicts:string[] }
 
 const DIRTY_KEY='verdeos-sync-dirty-v1'
@@ -25,7 +25,7 @@ function remoteId(kind:Kind,id:string){if(UUID.test(id))return id;const map=idMa
 function localId(kind:Kind,id:string){const map=idMap();return Object.entries(map).find(([key,value])=>key.startsWith(kind+':')&&value===id)?.[0].slice(kind.length+1)??id}
 function dirtyItems():Record<string,DirtyItem>{return readObject(DIRTY_KEY,{})}
 function versions():Record<string,string>{return readObject(VERSION_KEY,{})}
-export function markCloudDirty(kind:Kind,id:string){const key=kind+':'+id,dirty=dirtyItems();if(!dirty[key])dirty[key]={kind,id,baseVersion:versions()[key]??null};writeObject(DIRTY_KEY,dirty)}
+export function markCloudDirty(kind:Kind,id:string){const key=kind+':'+id,dirty=dirtyItems(),previous=dirty[key];dirty[key]={kind,id,baseVersion:previous?.baseVersion??versions()[key]??null,changedAt:Date.now()};writeObject(DIRTY_KEY,dirty)}
 export function localWorkspaceHasData(data:LocalData,quotes:LocalQuote[]){return Object.values(data).some(value=>value.length>0)||quotes.length>0}
 export function clearLocalSyncWorkspace(){localStorage.removeItem(WORKSPACE_KEY)}
 export function currentSyncWorkspace(){return localStorage.getItem(WORKSPACE_KEY)}
@@ -77,7 +77,7 @@ export async function syncLocalData(
  const pending=initialImport
   ? (['areas','jobs','visits','routines','stock','quotes'] as Kind[]).flatMap(kind=>{
       const list=(kind==='areas'?localData.areas:kind==='jobs'?localData.jobs:kind==='visits'?localData.visits:kind==='routines'?localData.routines:kind==='stock'?localData.stock:localQuotes) as Array<{id:string}>
-      return list.map(item=>({kind,id:item.id,baseVersion:null}))
+      return list.map(item=>({kind,id:item.id,baseVersion:null,changedAt:0}))
     })
   : Object.values(dirty)
  const grouped:Record<Kind,DirtyItem[]>={areas:[],jobs:[],visits:[],routines:[],stock:[],quotes:[]}
@@ -102,7 +102,7 @@ export async function syncLocalData(
   if(!allowed.length)return
   const {data:saved,error}=await client.from(table).upsert(allowed,{onConflict:'id'}).select('id,updated_at')
   if(error)throw error
-  for(const row of saved??[]){const item=grouped[kind].find(x=>remoteId(kind,x.id)===row.id);if(item){versionMap[kind+':'+item.id]=row.updated_at;delete dirty[kind+':'+item.id];pushed++}}
+  for(const row of saved??[]){const item=grouped[kind].find(x=>remoteId(kind,x.id)===row.id);if(item){const key=kind+':'+item.id;versionMap[key]=row.updated_at;const latest=dirtyItems()[key];if(latest&&latest.changedAt!==item.changedAt){latest.baseVersion=row.updated_at;const current=dirtyItems();current[key]=latest;writeObject(DIRTY_KEY,current)}else{const current=dirtyItems();delete current[key];writeObject(DIRTY_KEY,current)}pushed++}}
  }
  const areaRows=localData.areas.filter(x=>grouped.areas.some(d=>d.id===x.id)).map(a=>({local_id:a.id,id:remoteId('areas',a.id),workspace_id:workspaceId,site_id:siteId,name:a.name,area_type:a.kind||'garden',area_m2:a.size||0,sunlight:a.light||null,irrigation:a.irrigation||null,latitude:a.latitude??null,longitude:a.longitude??null,notes:a.notes||null}))
  const jobRows=localData.jobs.filter(x=>grouped.jobs.some(d=>d.id===x.id)).map(j=>({local_id:j.id,id:remoteId('jobs',j.id),workspace_id:workspaceId,site_id:siteId,green_area_id:j.areaId?remoteId('areas',j.areaId):null,title:j.title,description:j.notes||null,status:statusToRemote(j.status),priority:priorityToRemote(j.priority),scheduled_for:isoDate(j.due),estimated_minutes:Math.round((j.hours||0)*60),created_by:userId}))
@@ -116,7 +116,6 @@ export async function syncLocalData(
  await upload('routines','maintenance_routines',routineRows)
  await upload('stock','materials',stockRows)
  await upload('quotes','quotes',quoteRows)
- writeObject(DIRTY_KEY,dirty)
  writeObject(VERSION_KEY,versionMap)
 
  const [areas,jobs,visits,routines,stock,cloudQuotes]=await Promise.all([
