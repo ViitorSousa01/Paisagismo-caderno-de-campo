@@ -56,6 +56,13 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VerdeOS-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
       - name: Android emulator installation and permission smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -74,10 +81,3 @@ jobs:
             adb shell appops get br.com.verdeos.app CAMERA
             adb shell am start -W -a android.intent.action.VIEW -d "br.com.verdeos.app://auth/callback?code=smoke-test" br.com.verdeos.app
             adb shell dumpsys package br.com.verdeos.app | grep -E "ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|android.permission.CAMERA"
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: VerdeOS-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
