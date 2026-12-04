@@ -15,6 +15,7 @@ const DIRTY_KEY='verdeos-sync-dirty-v1'
 const VERSION_KEY='verdeos-sync-versions-v1'
 const ID_MAP_KEY='verdeos-sync-id-map-v1'
 const WORKSPACE_KEY='verdeos-sync-workspace-v1'
+const USER_KEY='verdeos-sync-user-v1'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 function readObject<T>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
@@ -28,6 +29,8 @@ export function markCloudDirty(kind:Kind,id:string){const key=kind+':'+id,dirty=
 export function localWorkspaceHasData(data:LocalData,quotes:LocalQuote[]){return Object.values(data).some(value=>value.length>0)||quotes.length>0}
 export function clearLocalSyncWorkspace(){localStorage.removeItem(WORKSPACE_KEY)}
 export function currentSyncWorkspace(){return localStorage.getItem(WORKSPACE_KEY)}
+export function currentSyncUser(){return localStorage.getItem(USER_KEY)}
+export function hasPendingCloudChanges(){return Object.keys(dirtyItems()).length>0}
 
 function statusToRemote(status:LocalJob['status']){return status==='Concluída'?'completed':status==='Em andamento'?'in_progress':'planned'}
 function statusToLocal(status:string):LocalJob['status']{return status==='completed'?'Concluída':status==='in_progress'?'Em andamento':'Planejada'}
@@ -39,6 +42,9 @@ function encodeVisit(v:LocalVisit){return JSON.stringify({finding:v.finding,acti
 function decodeVisit(notes:string){try{return JSON.parse(notes) as {finding?:string;action?:string;next?:string}}catch{return {finding:notes}}}
 
 async function workspaceContext(client:SupabaseClient,userId:string){
+ const previousUser=localStorage.getItem(USER_KEY)
+ if(previousUser&&previousUser!==userId){localStorage.removeItem(DIRTY_KEY);localStorage.removeItem(VERSION_KEY)}
+ localStorage.setItem(USER_KEY,userId)
  const {data:member,error}=await client.from('workspace_members').select('workspace_id,role').eq('user_id',userId).limit(1).maybeSingle()
  if(error)throw error
  if(!member?.workspace_id)throw new Error('Sua conta ainda não possui um espaço de trabalho. Aguarde a confirmação do cadastro e entre novamente.')
@@ -59,15 +65,17 @@ async function remoteHasRecords(client:SupabaseClient,workspaceId:string){
 
 export async function syncLocalData(
  client:SupabaseClient,userId:string,data:LocalData,quotes:LocalQuote[],
- options:{initialImport?:boolean}={}
+ options:{initialImport?:boolean;replaceLocal?:boolean}={}
 ):Promise<SyncResult>{
  const {workspaceId,siteId}=await workspaceContext(client,userId)
  const initialImport=Boolean(options.initialImport)
+ const localData=options.replaceLocal?{areas:[],jobs:[],visits:[],routines:[],stock:[]}:data
+ const localQuotes=options.replaceLocal?[]:quotes
  if(initialImport&&await remoteHasRecords(client,workspaceId))throw new Error('Este espaço já possui dados na nuvem. Para evitar sobrescrever informações de outro aparelho, escolha baixar os dados da nuvem em vez de importar este backup.')
  const dirty=dirtyItems()
  const pending=initialImport
   ? (['areas','jobs','visits','routines','stock','quotes'] as Kind[]).flatMap(kind=>{
-      const list=(kind==='areas'?data.areas:kind==='jobs'?data.jobs:kind==='visits'?data.visits:kind==='routines'?data.routines:kind==='stock'?data.stock:quotes) as Array<{id:string}>
+      const list=(kind==='areas'?localData.areas:kind==='jobs'?localData.jobs:kind==='visits'?localData.visits:kind==='routines'?localData.routines:kind==='stock'?localData.stock:localQuotes) as Array<{id:string}>
       return list.map(item=>({kind,id:item.id,baseVersion:null}))
     })
   : Object.values(dirty)
@@ -95,12 +103,12 @@ export async function syncLocalData(
   if(error)throw error
   for(const row of saved??[]){const item=grouped[kind].find(x=>remoteId(kind,x.id)===row.id);if(item){versionMap[kind+':'+item.id]=row.updated_at;delete dirty[kind+':'+item.id];pushed++}}
  }
- const areaRows=data.areas.filter(x=>grouped.areas.some(d=>d.id===x.id)).map(a=>({local_id:a.id,id:remoteId('areas',a.id),workspace_id:workspaceId,site_id:siteId,name:a.name,area_type:a.kind||'garden',area_m2:a.size||0,sunlight:a.light||null,irrigation:a.irrigation||null,latitude:a.latitude??null,longitude:a.longitude??null,notes:a.notes||null}))
- const jobRows=data.jobs.filter(x=>grouped.jobs.some(d=>d.id===x.id)).map(j=>({local_id:j.id,id:remoteId('jobs',j.id),workspace_id:workspaceId,site_id:siteId,green_area_id:j.areaId?remoteId('areas',j.areaId):null,title:j.title,description:j.notes||null,status:statusToRemote(j.status),priority:priorityToRemote(j.priority),scheduled_for:isoDate(j.due),estimated_minutes:Math.round((j.hours||0)*60),created_by:userId}))
- const visitRows=data.visits.filter(x=>grouped.visits.some(d=>d.id===x.id)).map(v=>({local_id:v.id,id:remoteId('visits',v.id),workspace_id:workspaceId,green_area_id:v.areaId?remoteId('areas',v.areaId):null,author_id:userId,entry_type:v.type||'observation',notes:encodeVisit(v),latitude:v.latitude??null,longitude:v.longitude??null,observed_at:isoDate(v.date)||new Date().toISOString()}))
- const routineRows=data.routines.filter(x=>grouped.routines.some(d=>d.id===x.id)).map(r=>({local_id:r.id,id:remoteId('routines',r.id),workspace_id:workspaceId,green_area_id:r.areaId?remoteId('areas',r.areaId):null,title:r.title,interval_days:r.interval,next_due:r.next,is_active:r.active,created_by:userId}))
- const stockRows=data.stock.filter(x=>grouped.stock.some(d=>d.id===x.id)).map(s=>({local_id:s.id,id:remoteId('stock',s.id),workspace_id:workspaceId,name:s.name,unit:s.unit,quantity:s.qty,minimum_quantity:s.minimum}))
- const quoteRows=quotes.filter(x=>grouped.quotes.some(d=>d.id===x.id)).map(q=>({local_id:q.id,id:remoteId('quotes',q.id),workspace_id:workspaceId,title:q.name,created_on:q.created,area_m2:q.area,material_volume_m3:q.volume,total_amount:q.total,labor_hours:q.hours,hourly_cost:q.labor,markup_percent:q.markup,created_by:userId}))
+ const areaRows=localData.areas.filter(x=>grouped.areas.some(d=>d.id===x.id)).map(a=>({local_id:a.id,id:remoteId('areas',a.id),workspace_id:workspaceId,site_id:siteId,name:a.name,area_type:a.kind||'garden',area_m2:a.size||0,sunlight:a.light||null,irrigation:a.irrigation||null,latitude:a.latitude??null,longitude:a.longitude??null,notes:a.notes||null}))
+ const jobRows=localData.jobs.filter(x=>grouped.jobs.some(d=>d.id===x.id)).map(j=>({local_id:j.id,id:remoteId('jobs',j.id),workspace_id:workspaceId,site_id:siteId,green_area_id:j.areaId?remoteId('areas',j.areaId):null,title:j.title,description:j.notes||null,status:statusToRemote(j.status),priority:priorityToRemote(j.priority),scheduled_for:isoDate(j.due),estimated_minutes:Math.round((j.hours||0)*60),created_by:userId}))
+ const visitRows=localData.visits.filter(x=>grouped.visits.some(d=>d.id===x.id)).map(v=>({local_id:v.id,id:remoteId('visits',v.id),workspace_id:workspaceId,green_area_id:v.areaId?remoteId('areas',v.areaId):null,author_id:userId,entry_type:v.type||'observation',notes:encodeVisit(v),latitude:v.latitude??null,longitude:v.longitude??null,observed_at:isoDate(v.date)||new Date().toISOString()}))
+ const routineRows=localData.routines.filter(x=>grouped.routines.some(d=>d.id===x.id)).map(r=>({local_id:r.id,id:remoteId('routines',r.id),workspace_id:workspaceId,green_area_id:r.areaId?remoteId('areas',r.areaId):null,title:r.title,interval_days:r.interval,next_due:r.next,is_active:r.active,created_by:userId}))
+ const stockRows=localData.stock.filter(x=>grouped.stock.some(d=>d.id===x.id)).map(s=>({local_id:s.id,id:remoteId('stock',s.id),workspace_id:workspaceId,name:s.name,unit:s.unit,quantity:s.qty,minimum_quantity:s.minimum}))
+ const quoteRows=localQuotes.filter(x=>grouped.quotes.some(d=>d.id===x.id)).map(q=>({local_id:q.id,id:remoteId('quotes',q.id),workspace_id:workspaceId,title:q.name,created_on:q.created,area_m2:q.area,material_volume_m3:q.volume,total_amount:q.total,labor_hours:q.hours,hourly_cost:q.labor,markup_percent:q.markup,created_by:userId}))
  await upload('areas','green_areas',areaRows)
  await upload('jobs','work_orders',jobRows)
  await upload('visits','field_entries',visitRows)
@@ -132,13 +140,13 @@ export async function syncLocalData(
  const nextStock=(stock.data??[]).map((s:any)=>({id:localId('stock',s.id),name:s.name,unit:s.unit,qty:Number(s.quantity),minimum:Number(s.minimum_quantity)}))
  const nextQuotes=(cloudQuotes.data??[]).map((q:any)=>({id:localId('quotes',q.id),name:q.title,created:q.created_on,area:Number(q.area_m2),volume:Number(q.material_volume_m3),total:Number(q.total_amount),hours:Number(q.labor_hours),labor:Number(q.hourly_cost),markup:Number(q.markup_percent)}))
  const nextData:LocalData={
-  areas:merge(data.areas,nextAreas,'areas'),
-  jobs:merge(data.jobs,nextJobs,'jobs'),
-  visits:merge(data.visits,nextVisits,'visits'),
-  routines:merge(data.routines,nextRoutines,'routines'),
-  stock:merge(data.stock,nextStock,'stock')
+  areas:merge(localData.areas,nextAreas,'areas'),
+  jobs:merge(localData.jobs,nextJobs,'jobs'),
+  visits:merge(localData.visits,nextVisits,'visits'),
+  routines:merge(localData.routines,nextRoutines,'routines'),
+  stock:merge(localData.stock,nextStock,'stock')
  }
- const mergedQuotes=merge(quotes,nextQuotes,'quotes')
+ const mergedQuotes=merge(localQuotes,nextQuotes,'quotes')
  const allRemote=[...(areas.data??[]).map((x:any)=>['areas',x]),...(jobs.data??[]).map((x:any)=>['jobs',x]),...(visits.data??[]).map((x:any)=>['visits',x]),...(routines.data??[]).map((x:any)=>['routines',x]),...(stock.data??[]).map((x:any)=>['stock',x]),...(cloudQuotes.data??[]).map((x:any)=>['quotes',x])]
  for(const [kind,row] of allRemote as Array<[Kind,any]>){const id=localId(kind,row.id);if(row.updated_at)versionMap[kind+':'+id]=row.updated_at}
  writeObject(VERSION_KEY,versionMap)
