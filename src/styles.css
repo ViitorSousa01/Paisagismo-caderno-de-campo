@@ -30,3 +30,7 @@
 .auth-privacy{margin-top:24px;padding-top:17px;border-top:1px solid #edf1ed;color:#89968d;font-size:11px;line-height:1.55;text-align:center}
 .signout-mini{border:0;background:transparent;color:#6d8273;font-size:11px;cursor:pointer;padding:4px}
 @media(max-width:520px){.auth-screen{padding:15px}.auth-card{padding:26px 21px;border-radius:20px}.auth-card h1{font-size:25px}}
+
+.gps-capture{display:grid;gap:7px;padding:12px;border:1px dashed #c8d8ca;border-radius:12px;background:#f7fbf7}
+.gps-capture .btn{justify-self:start}
+.gps-capture small{font-size:11px;color:#52745c;line-height:1.5}
