@@ -4,7 +4,22 @@ const config: CapacitorConfig = {
   appId: 'br.com.verdeos.app',
   appName: 'VerdeOS',
   webDir: 'dist',
-  bundledWebRuntime: false
+  bundledWebRuntime: false,
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 1800,
+      backgroundColor: '#10251b',
+      showSpinner: false
+    },
+    StatusBar: {
+      style: 'DARK',
+      backgroundColor: '#10251b'
+    }
+  },
+  android: {
+    allowMixedContent: false,
+    captureInput: true
+  }
 }
 
 export default config
