@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { supabase, isCloudConfigured } from './lib/supabase'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, BarChart3, CalendarDays,
@@ -46,7 +47,74 @@ const nav:{id:Tab;label:string;icon:any;group:string}[]=[
  {id:'estoque',label:'Materiais',icon:Package,group:'OPERAÇÃO'},
  {id:'documentos',label:'Base técnica',icon:Leaf,group:'OPERAÇÃO'}
 ]
+
 function App(){
+ const [session,setSession]=useState<any>(null)
+ const [ready,setReady]=useState(!isCloudConfigured)
+ useEffect(()=>{
+  if(!supabase){setReady(true);return}
+  supabase.auth.getSession().then(({data})=>{setSession(data.session);setReady(true)})
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setReady(true)})
+  return ()=>subscription.unsubscribe()
+ },[])
+ if(!isCloudConfigured)return <WorkspaceApp/>
+ if(!ready)return <div className="auth-screen"><div className="auth-card"><div className="auth-mark"><Sprout size={27}/></div><h1>VerdeOS</h1><p>Preparando seu espaço de trabalho…</p></div></div>
+ if(!session)return <AuthScreen/>
+ return <WorkspaceApp onSignOut={()=>supabase?.auth.signOut()}/>
+}
+
+function AuthScreen(){
+ const [mode,setMode]=useState<'login'|'signup'|'reset'>('login')
+ const [email,setEmail]=useState('')
+ const [password,setPassword]=useState('')
+ const [fullName,setFullName]=useState('')
+ const [workspace,setWorkspace]=useState('')
+ const [busy,setBusy]=useState(false)
+ const [message,setMessage]=useState('')
+ const [error,setError]=useState('')
+ async function submit(e:FormEvent){
+  e.preventDefault();setBusy(true);setError('');setMessage('')
+  try{
+   if(!supabase)throw new Error('Serviço de contas não configurado.')
+   if(mode==='signup'){
+    const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,workspace_name:workspace||fullName+' — Meu espaço'}}})
+    if(error)throw error
+    if(!data.session)setMessage('Cadastro recebido. Confira seu e-mail para confirmar a conta e depois entre no VerdeOS.')
+   }else if(mode==='login'){
+    const {error}=await supabase.auth.signInWithPassword({email,password})
+    if(error)throw error
+   }else{
+    const {error}=await supabase.auth.resetPasswordForEmail(email)
+    if(error)throw error
+    setMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.')
+   }
+  }catch(err){setError(err instanceof Error?err.message:'Não foi possível concluir. Tente novamente.')}
+  finally{setBusy(false)}
+ }
+ return <main className="auth-screen">
+  <div className="auth-card">
+   <div className="auth-brand"><div className="auth-mark"><Sprout size={27}/></div><span>VerdeOS</span></div>
+   <div className="auth-kicker">GESTÃO PROFISSIONAL DE ÁREAS VERDES</div>
+   <h1>{mode==='signup'?'Crie seu espaço de trabalho':mode==='reset'?'Recuperar acesso':'Bem-vindo de volta'}</h1>
+   <p className="auth-description">{mode==='signup'?'Organize clientes, jardins, equipes e serviços em um só lugar.':mode==='reset'?'Informe seu e-mail para receber as instruções de recuperação.':'Entre para acessar seus serviços, áreas e registros de campo.'}</p>
+   <form onSubmit={submit} className="auth-form">
+    {mode==='signup'&&<><label>Seu nome<input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Nome completo"/></label><label>Nome do espaço ou empresa<input value={workspace} onChange={e=>setWorkspace(e.target.value)} placeholder="Ex.: Vitor Paisagismo"/></label></>}
+    <label>E-mail<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@email.com"/></label>
+    {mode!=='reset'&&<label>Senha<input type="password" required minLength={8} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 8 caracteres"/></label>}
+    {error&&<div className="auth-error" role="alert">{error}</div>}
+    {message&&<div className="auth-message" role="status">{message}</div>}
+    <button className="btn btn-primary auth-submit" disabled={busy}>{busy?'Aguarde…':mode==='signup'?'Criar conta':mode==='reset'?'Enviar recuperação':'Entrar no VerdeOS'}</button>
+   </form>
+   <div className="auth-links">
+    {mode==='login'&&<><button onClick={()=>{setMode('reset');setMessage('');setError('')}}>Esqueci minha senha</button><span>·</span><button onClick={()=>{setMode('signup');setMessage('');setError('')}}>Criar conta</button></>}
+    {mode!=='login'&&<button onClick={()=>{setMode('login');setMessage('');setError('')}}>Voltar para entrar</button>}
+   </div>
+   <div className="auth-privacy">Seus dados ficam separados por espaço de trabalho. A localização só é solicitada quando você usa uma função de campo.</div>
+  </div>
+ </main>
+}
+
+function WorkspaceApp({onSignOut}:{onSignOut?:()=>void}){
  const [db,setDb]=useState<AppData>(load)
  const [quotes,setQuotes]=useState<Quote[]>(()=>{try{return JSON.parse(localStorage.getItem('verdeos-quotes')||'[]')}catch{return []}})
  const [tab,setTab]=useState<Tab>('inicio')
