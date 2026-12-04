@@ -54,3 +54,8 @@
 .cloud-migration>small{display:block;color:#7b887e;font-size:11px;line-height:1.55}
 .cloud-conflict-note{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:min(92vw,620px);padding:11px 14px;border:1px solid #e9d5a7;border-radius:11px;background:#fff9e9;color:#72551b;font-size:11px;box-shadow:0 8px 30px rgba(30,40,20,.12)}
 @media(max-width:680px){.cloud-sync-button{width:36px;min-width:36px;justify-content:center;padding:0}.cloud-sync-button span{display:none}.cloud-conflict-note{bottom:10px;font-size:10px}}
+
+.auth-form select{width:100%;height:46px;border:1px solid #dce5de;border-radius:11px;padding:0 13px;font:inherit;font-size:14px;color:#21352a;background:#fbfdfb;outline:none}
+.auth-form select:focus{border-color:#55966a;box-shadow:0 0 0 3px rgba(85,150,106,.13)}
+.cloud-conflict-note button{border:1px solid #e1d2ad;border-radius:7px;padding:6px 9px;background:#fff;color:#76591e;font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer}
+.cloud-conflict-note button:hover{background:#fff2cf}
