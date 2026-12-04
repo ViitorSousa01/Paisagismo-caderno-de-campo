@@ -41,6 +41,9 @@ jobs:
         run: npm run build
         env:
           CAPACITOR_BUILD: '1'
+          VITE_SUPABASE_URL: https://moigudfkdovasmthsoty.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy
+          VITE_ENABLE_AUTH: 'false'
       - name: Generate Android project
         run: npx cap add android
       - name: Configure OAuth app deep link
