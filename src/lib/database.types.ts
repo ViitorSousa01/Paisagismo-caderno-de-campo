@@ -253,6 +253,61 @@ export type Database = {
           },
         ]
       }
+      maintenance_routines: {
+        Row: {
+          created_at: string
+          created_by: string
+          green_area_id: string | null
+          id: string
+          interval_days: number
+          is_active: boolean
+          next_due: string
+          title: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          green_area_id?: string | null
+          id?: string
+          interval_days?: number
+          is_active?: boolean
+          next_due: string
+          title: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          green_area_id?: string | null
+          id?: string
+          interval_days?: number
+          is_active?: boolean
+          next_due?: string
+          title?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_routines_green_area_id_fkey"
+            columns: ["green_area_id"]
+            isOneToOne: false
+            referencedRelation: "green_areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_routines_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       material_movements: {
         Row: {
           created_at: string
@@ -375,6 +430,63 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      quotes: {
+        Row: {
+          area_m2: number
+          created_at: string
+          created_by: string
+          created_on: string
+          hourly_cost: number
+          id: string
+          labor_hours: number
+          markup_percent: number
+          material_volume_m3: number
+          title: string
+          total_amount: number
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          area_m2?: number
+          created_at?: string
+          created_by: string
+          created_on?: string
+          hourly_cost?: number
+          id?: string
+          labor_hours?: number
+          markup_percent?: number
+          material_volume_m3?: number
+          title: string
+          total_amount?: number
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          area_m2?: number
+          created_at?: string
+          created_by?: string
+          created_on?: string
+          hourly_cost?: number
+          id?: string
+          labor_hours?: number
+          markup_percent?: number
+          material_volume_m3?: number
+          title?: string
+          total_amount?: number
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sites: {
         Row: {
