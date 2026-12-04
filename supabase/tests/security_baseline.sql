@@ -69,6 +69,14 @@ begin
     raise exception 'At least one public-schema function remains executable by anon';
   end if;
 
+  if (
+    select count(*) from pg_trigger
+    where not tgisinternal
+      and tgfoid = 'public.set_updated_at()'::regprocedure
+  ) < 8 then
+    raise exception 'Expected updated_at triggers are missing';
+  end if;
+
   if exists (
     select 1
     from pg_proc p
