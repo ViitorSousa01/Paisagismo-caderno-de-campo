@@ -26,7 +26,8 @@
     "@capacitor/haptics": "^6.0.2",
     "@supabase/supabase-js": "^2.49.1",
     "@capacitor/app": "^6.0.2",
-    "@capacitor/browser": "^6.0.4"
+    "@capacitor/browser": "^6.0.4",
+    "capacitor-secure-storage-plugin": "0.10.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
