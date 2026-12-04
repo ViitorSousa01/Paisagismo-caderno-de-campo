@@ -18,3 +18,5 @@ export const supabase = url && anonKey
   : null
 
 export const isCloudConfigured = Boolean(supabase)
+// Auth stays disabled until cloud data sync and migration are implemented and tested.
+export const isAuthEnabled = isCloudConfigured && import.meta.env.VITE_ENABLE_AUTH === 'true'
