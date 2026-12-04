@@ -4,6 +4,29 @@
 
 Este repositório reúne anotações de campo, procedimentos, checklists e exercícios para estudar paisagismo de forma progressiva. A proposta é transformar tarefas do dia a dia em observações organizadas: **o que foi feito, por que foi feito, em quais condições e qual foi o resultado**.
 
+## Aplicativo web
+
+O repositório também contém uma interface web responsiva para facilitar a consulta e o registro pelo celular ou computador.
+
+- [Abrir o código do aplicativo](index.html)
+- Biblioteca com links para os documentos técnicos originais.
+- Fichas de campo preenchíveis.
+- Checklists interativos de implantação e manutenção.
+- Exportação dos registros em arquivo JSON.
+- Pode ser instalado como aplicativo (PWA) quando servido por HTTPS.
+
+### Publicar gratuitamente com GitHub Pages
+
+1. Abra **Settings** deste repositório.
+2. Entre em **Pages**.
+3. Em **Build and deployment**, selecione **Deploy from a branch**.
+4. Escolha a branch **main** e a pasta **/ (root)**.
+5. Salve e aguarde o GitHub publicar o site.
+
+O endereço esperado será `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/` depois que o Pages estiver habilitado e concluir a publicação.
+
+**Importante sobre os dados:** fichas e marcações são armazenadas no armazenamento local do navegador/aparelho. Não são enviadas ao GitHub nem sincronizadas automaticamente entre dispositivos. Use **Exportar fichas** para criar uma cópia de segurança. Limpar os dados do navegador pode apagar os registros locais.
+
 ## Objetivos
 
 - Aprimorar a leitura do ambiente antes de iniciar um serviço.
