@@ -231,10 +231,13 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   if(!supabase||!userId||syncLock.current)return
   syncLock.current=true;setCloudBusy(true);setCloudState('Sincronizando…')
   try{
-   if(initialImport)await exportData(true,load(),loadQuotes())
+   const useCurrentData=localWorkspaceHasData(db,quotes)
+   const migrationData=useCurrentData?db:load()
+   const migrationQuotes=useCurrentData?quotes:loadQuotes()
+   if(initialImport)await exportData(true,migrationData,migrationQuotes)
    if(replaceLocal&&localWorkspaceHasData(load(),loadQuotes()))await exportData(true,load(),loadQuotes())
-   const sourceData=initialImport?load():replaceLocal?blank:db
-   const sourceQuotes=initialImport?loadQuotes():replaceLocal?[]:quotes
+   const sourceData=initialImport?migrationData:replaceLocal?blank:db
+   const sourceQuotes=initialImport?migrationQuotes:replaceLocal?[]:quotes
    const result=await syncLocalData(supabase,userId,sourceData,sourceQuotes,{initialImport,replaceLocal})
    setDb(current=>{
     const mergeCurrent=<T extends {id:string}>(local:T[],remote:T[],kind:'areas'|'jobs'|'visits'|'routines'|'stock')=>{
