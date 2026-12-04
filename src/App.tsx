@@ -3,7 +3,7 @@ import { supabase, isAuthEnabled } from './lib/supabase'
 import { captureFieldLocation, isNativeAndroid } from './lib/native'
 import { App as NativeApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
-import { currentSyncUser, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, syncLocalData } from './lib/cloudSync'
+import { currentSyncUser, currentSyncWorkspace, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, resolveCloudConflicts, syncLocalData } from './lib/cloudSync'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, BarChart3, CalendarDays,
@@ -163,6 +163,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  const [cloudReady,setCloudReady]=useState(false)
  const [migrationPrompt,setMigrationPrompt]=useState(false)
  const [cloudConflicts,setCloudConflicts]=useState<string[]>([])
+ const [workspaceId,setWorkspaceId]=useState('')
  const syncLock=useRef(false)
  const importRef=useRef<HTMLInputElement>(null)
  const [jobForm,setJobForm]=useState(false)
@@ -191,6 +192,15 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db])
  useEffect(()=>{try{localStorage.setItem('verdeos-quotes',JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes])
  function notify(message:string){setToast(message);window.setTimeout(()=>setToast(''),2800)}
+ async function resolveSyncConflicts(strategy:'cloud'|'local'){
+  if(!supabase||!workspaceId||!cloudConflicts.length)return
+  try{
+   await resolveCloudConflicts(supabase,workspaceId,cloudConflicts,strategy)
+   setCloudConflicts([])
+   notify(strategy==='cloud'?'Versões da nuvem selecionadas.':'Suas versões locais serão enviadas agora.')
+   void runCloudSync()
+  }catch(err){notify(err instanceof Error?err.message:'Não foi possível resolver os conflitos.')}
+ }
  async function runCloudSync(initialImport=false,replaceLocal=false){
   if(!supabase||!userId||syncLock.current)return
   syncLock.current=true;setCloudBusy(true);setCloudState('Sincronizando…')
@@ -199,7 +209,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
    const sourceData=replaceLocal?blank:db
    const sourceQuotes=replaceLocal?[]:quotes
    const result=await syncLocalData(supabase,userId,sourceData,sourceQuotes,{initialImport,replaceLocal})
-   setDb(result.data);setQuotes(result.quotes);setCloudReady(true);setMigrationPrompt(false);setCloudConflicts(result.conflicts)
+   setDb(result.data);setQuotes(result.quotes);setWorkspaceId(result.workspaceId);setCloudReady(true);setMigrationPrompt(false);setCloudConflicts(result.conflicts)
    setCloudState(result.conflicts.length?result.conflicts.length+' conflito(s) para revisar':'Sincronizado')
    notify(result.conflicts.length?'Alguns registros mudaram em outro aparelho. Mantive suas alterações locais para evitar perda.':result.pushed+' envio(s) · '+result.pulled+' registro(s) na nuvem.')
   }catch(err){setCloudState('Sincronização pendente');notify(err instanceof Error?err.message:'Não foi possível sincronizar. Seus dados locais foram preservados.')}
@@ -212,7 +222,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   else{void runCloudSync(false,previousUser!==userId)}
  },[userId])
  useEffect(()=>{
-  if(!userId||!cloudReady||migrationPrompt||cloudBusy||!hasPendingCloudChanges())return
+  if(!userId||!cloudReady||migrationPrompt||cloudBusy||cloudConflicts.length>0||!hasPendingCloudChanges())return
   const timer=window.setTimeout(()=>{void runCloudSync()},900)
   return ()=>window.clearTimeout(timer)
  },[db,quotes,userId,cloudReady,migrationPrompt,cloudBusy])
@@ -294,7 +304,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   {routineForm&&<Modal title="Nova rotina de manutenção" subtitle="Programe uma atividade recorrente por área." close={()=>setRoutineForm(false)}><form onSubmit={submitRoutine} className="modal-form"><Field label="Atividade"><input name="title" required placeholder="Ex.: Inspeção do sistema de irrigação"/></Field><Field label="Área"><select name="areaId" defaultValue=""><option value="">Todas / sem vínculo</option>{db.areas.map(a=><option value={a.id} key={a.id}>{a.name}</option>)}</select></Field><div className="form-two"><Field label="Repetir a cada (dias)"><input name="interval" type="number" min="1" defaultValue="7" required/></Field><Field label="Próxima execução"><input name="next" type="date" defaultValue={today()} required/></Field></div><ModalActions cancel={()=>setRoutineForm(false)}/></form></Modal>}
   {stockForm&&<Modal title="Cadastrar material" subtitle="Defina unidade, saldo atual e limite mínimo de reposição." close={()=>setStockForm(false)}><form onSubmit={submitStock} className="modal-form"><Field label="Nome do material"><input name="name" required placeholder="Ex.: Adubo orgânico"/></Field><div className="form-two"><Field label="Unidade"><select name="unit"><option>un</option><option>kg</option><option>saco</option><option>L</option><option>m³</option><option>m²</option><option>rolo</option></select></Field><Field label="Quantidade atual"><input name="qty" type="number" min="0" step=".1" defaultValue="0"/></Field></div><Field label="Estoque mínimo"><input name="minimum" type="number" min="0" step=".1" defaultValue="0"/></Field><ModalActions cancel={()=>setStockForm(false)}/></form></Modal>}
   {migrationPrompt&&<div className="modal-backdrop"><div className="modal cloud-migration"><div className="modal-head"><div><h2>Seus dados já estão neste aparelho</h2><p>Antes de sincronizar, escolha como deseja iniciar seu espaço na nuvem. Um backup será exportado antes da migração.</p></div></div><div className="migration-options"><button className="btn btn-primary" disabled={cloudBusy} onClick={()=>void runCloudSync(true,false)}><Upload size={16}/> Migrar estes registros para a nuvem</button><button className="btn btn-outline" disabled={cloudBusy} onClick={()=>{exportData();void runCloudSync(false,true)}}><Cloud size={16}/> Usar os dados que já estão na nuvem</button><button className="migration-later" disabled={cloudBusy} onClick={()=>setMigrationPrompt(false)}>Continuar somente neste aparelho por enquanto</button></div><small>Se o espaço na nuvem já tiver registros, a migração será interrompida para evitar sobrescrever informações.</small></div></div>}
-  {cloudConflicts.length>0&&<div className="cloud-conflict-note" role="status"><AlertTriangle size={15}/>{cloudConflicts.length} registro(s) tiveram alterações simultâneas. As alterações locais foram preservadas e não foram enviadas.</div>}
+  {cloudConflicts.length>0&&<div className="cloud-conflict-note" role="status"><AlertTriangle size={15}/><span>{cloudConflicts.length} registro(s) mudaram em mais de um aparelho.</span><button onClick={()=>void resolveSyncConflicts('cloud')}>Usar nuvem</button><button onClick={()=>void resolveSyncConflicts('local')}>Manter este aparelho</button></div>}
   {toast&&<div className="toast"><CheckCircle2 size={17}/>{toast}</div>}
  </div>
 }
