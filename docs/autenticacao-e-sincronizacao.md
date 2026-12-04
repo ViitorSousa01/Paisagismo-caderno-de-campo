@@ -15,14 +15,17 @@ O código do botão e o retorno Android estão preparados. O provedor não pode 
 1. No Google Cloud Console, crie ou selecione um projeto e configure Google Auth Platform.
 2. Configure a tela de consentimento, nome VerdeOS, e-mail de suporte, política de privacidade e público permitido.
 3. Crie um OAuth Client ID do tipo **Web application**.
-4. Em **Authorized redirect URIs**, adicione exatamente:
+4. Em **Authorized JavaScript origins**, adicione `https://viitorsousa01.github.io` (e `http://localhost:5173` somente para desenvolvimento local).
+5. Em **Authorized redirect URIs**, adicione exatamente:
    \`https://moigudfkdovasmthsoty.supabase.co/auth/v1/callback\`
-5. No Supabase Dashboard, abra **Authentication → Sign In / Providers → Google**.
-6. Ative Google e informe o Client ID e Client Secret gerados pelo Google. Salve.
-7. Em **Authentication → URL Configuration → Redirect URLs**, adicione:
+6. No Supabase Dashboard, abra **Authentication → Sign In / Providers → Google**.
+7. Ative Google e informe o Client ID e Client Secret gerados pelo Google. Salve.
+8. Em **Authentication → URL Configuration → Redirect URLs**, adicione:
    - \`https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/**\`
    - \`br.com.verdeos.app://auth/callback\`
-8. Não coloque o Client Secret no GitHub, no APK, em variáveis \`VITE_*\` ou no código-fonte.
+9. Não coloque o Client Secret no GitHub, no APK, em variáveis \`VITE_*\` ou no código-fonte.
+
+Esta versão usa OAuth pelo navegador e retorno por deep link no Capacitor. Se futuramente migrarmos para o Google Credential Manager nativo, será necessário também criar um OAuth Client ID do tipo Android com o SHA-1 da assinatura e adicioná-lo ao provedor Supabase.
 
 A tela de consentimento do Google pode exigir verificação de marca para uso público. Até concluir essa configuração, o botão Google poderá retornar que o provedor não está habilitado.
 
