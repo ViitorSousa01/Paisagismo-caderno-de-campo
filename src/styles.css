@@ -34,3 +34,6 @@
 .gps-capture{display:grid;gap:7px;padding:12px;border:1px dashed #c8d8ca;border-radius:12px;background:#f7fbf7}
 .gps-capture .btn{justify-self:start}
 .gps-capture small{font-size:11px;color:#52745c;line-height:1.5}
+
+.gps-map-link{display:inline-flex;align-items:center;gap:6px;margin:2px 0 10px;color:#39724a;font-size:11px;font-weight:700;text-decoration:none}
+.gps-map-link:hover{text-decoration:underline}
