@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, isAuthEnabled } from './lib/supabase'
-import { captureFieldLocation } from './lib/native'
+import { captureFieldLocation, isNativeAndroid } from './lib/native'
+import { App as NativeApp } from '@capacitor/app'
+import { Browser } from '@capacitor/browser'
+import { currentSyncUser, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, syncLocalData } from './lib/cloudSync'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, BarChart3, CalendarDays,
@@ -58,10 +61,27 @@ function App(){
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setReady(true)})
   return ()=>subscription.unsubscribe()
  },[])
+ useEffect(()=>{
+  if(!supabase||!isNativeAndroid())return
+  let listener:{remove:()=>Promise<void>}|undefined
+  NativeApp.addListener('appUrlOpen',async({url})=>{
+   if(!url.startsWith('br.com.verdeos.app://auth/callback'))return
+   await Browser.close().catch(()=>undefined)
+   const callback=new URL(url)
+   const code=callback.searchParams.get('code')
+   if(code){const {error}=await supabase.auth.exchangeCodeForSession(code);if(error)console.error('Falha no retorno do login:',error.message)}
+   else{
+    const params=new URLSearchParams(callback.hash.replace(/^#/,''))
+    const access_token=params.get('access_token'),refresh_token=params.get('refresh_token')
+    if(access_token&&refresh_token){const {error}=await supabase.auth.setSession({access_token,refresh_token});if(error)console.error('Falha ao restaurar sessão:',error.message)}
+   }
+  }).then(handle=>{listener=handle})
+  return ()=>{void listener?.remove()}
+ },[])
  if(!isAuthEnabled)return <WorkspaceApp/>
  if(!ready)return <div className="auth-screen"><div className="auth-card"><div className="auth-mark"><Sprout size={27}/></div><h1>VerdeOS</h1><p>Preparando seu espaço de trabalho…</p></div></div>
  if(!session)return <AuthScreen/>
- return <WorkspaceApp onSignOut={()=>supabase?.auth.signOut()}/>
+ return <WorkspaceApp userId={session.user.id} onSignOut={()=>supabase?.auth.signOut()}/>
 }
 
 function AuthScreen(){
@@ -73,19 +93,31 @@ function AuthScreen(){
  const [busy,setBusy]=useState(false)
  const [message,setMessage]=useState('')
  const [error,setError]=useState('')
+ const [googleBusy,setGoogleBusy]=useState(false)
+ async function continueWithGoogle(){
+  setGoogleBusy(true);setError('');setMessage('')
+  try{
+   if(!supabase)throw new Error('Serviço de contas não configurado.')
+   const native=isNativeAndroid()
+   const {data,error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:native?'br.com.verdeos.app://auth/callback':window.location.href,skipBrowserRedirect:native}})
+   if(error)throw error
+   if(native&&data.url)await Browser.open({url:data.url})
+  }catch(err){setError(err instanceof Error?err.message:'Não foi possível iniciar o acesso com Google. Confira se o provedor Google está habilitado no serviço de autenticação.')}
+  finally{setGoogleBusy(false)}
+ }
  async function submit(e:FormEvent){
   e.preventDefault();setBusy(true);setError('');setMessage('')
   try{
    if(!supabase)throw new Error('Serviço de contas não configurado.')
    if(mode==='signup'){
-    const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,workspace_name:workspace||fullName+' — Meu espaço'}}})
+    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:isNativeAndroid()?'br.com.verdeos.app://auth/callback':window.location.href,data:{full_name:fullName,workspace_name:workspace||fullName+' — Meu espaço'}}})
     if(error)throw error
     if(!data.session)setMessage('Cadastro recebido. Confira seu e-mail para confirmar a conta e depois entre no VerdeOS.')
    }else if(mode==='login'){
     const {error}=await supabase.auth.signInWithPassword({email,password})
     if(error)throw error
    }else{
-    const {error}=await supabase.auth.resetPasswordForEmail(email)
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:isNativeAndroid()?'br.com.verdeos.app://auth/callback':window.location.href})
     if(error)throw error
     setMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.')
    }
@@ -101,9 +133,11 @@ function AuthScreen(){
    <form onSubmit={submit} className="auth-form">
     {mode==='signup'&&<><label>Seu nome<input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Nome completo"/></label><label>Nome do espaço ou empresa<input value={workspace} onChange={e=>setWorkspace(e.target.value)} placeholder="Ex.: Vitor Paisagismo"/></label></>}
     <label>E-mail<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@email.com"/></label>
-    {mode!=='reset'&&<label>Senha<input type="password" required minLength={8} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 8 caracteres"/></label>}
+    {mode!=='reset'&&<label>Senha<input type="password" required minLength={12} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 12 caracteres"/></label>}
     {error&&<div className="auth-error" role="alert">{error}</div>}
     {message&&<div className="auth-message" role="status">{message}</div>}
+    <button type="button" className="btn btn-google auth-submit" disabled={busy||googleBusy||mode==='reset'} onClick={continueWithGoogle}><GoogleMark/>{googleBusy?'Conectando…':'Continuar com Google'}</button>
+    <div className="auth-divider"><span>ou use seu e-mail</span></div>
     <button className="btn btn-primary auth-submit" disabled={busy}>{busy?'Aguarde…':mode==='signup'?'Criar conta':mode==='reset'?'Enviar recuperação':'Entrar no VerdeOS'}</button>
    </form>
    <div className="auth-links">
