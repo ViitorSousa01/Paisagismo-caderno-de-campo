@@ -99,7 +99,7 @@ function App(){
  const nextJobs=[...openJobs].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5)
  const overdueJobs=openJobs.filter(j=>j.due&&j.due<today())
  const resultVolume=Number(calcArea)*(Number(calcDepth)/100)*(1+Number(calcMargin)/100)
- const plantCount=Math.max(0,(Math.floor(Number(calcLength)/Math.max(.01,Number(calcSpacing)))+1)*(Math.floor(Number(calcWidth)/Math.max(.01,Number(calcSpacing)))+1))
+ const plantCount=Number(calcLength)>0&&Number(calcWidth)>0?Math.max(0,(Math.floor(Number(calcLength)/Math.max(.01,Number(calcSpacing)))+1)*(Math.floor(Number(calcWidth)/Math.max(.01,Number(calcSpacing)))+1)):0
  const irrigationMinutes=Number(calcRate)>0?Number(calcDepth)/Number(calcRate)*60:0
  const quoteSubtotal=Number(calcHours)*Number(calcLabor)+Number(calcOther)
  const quoteTotal=quoteSubtotal*(1+Number(calcMarkup)/100)
