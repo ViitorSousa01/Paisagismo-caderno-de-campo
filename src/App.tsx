@@ -3,7 +3,7 @@ import { supabase, isAuthEnabled } from './lib/supabase'
 import { captureFieldLocation, isNativeAndroid } from './lib/native'
 import { App as NativeApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
-import { currentSyncUser, hasPendingCloudChanges, localWorkspaceHasData, markCloudDirty, resolveCloudConflicts, syncLocalData } from './lib/cloudSync'
+import { currentSyncUser, hasPendingCloudChanges, isCloudDirty, localWorkspaceHasData, markCloudDirty, resolveCloudConflicts, syncLocalData } from './lib/cloudSync'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, BarChart3, CalendarDays,
@@ -230,7 +230,14 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
    const sourceData=replaceLocal?blank:db
    const sourceQuotes=replaceLocal?[]:quotes
    const result=await syncLocalData(supabase,userId,sourceData,sourceQuotes,{initialImport,replaceLocal})
-   setDb(result.data);setQuotes(result.quotes);setWorkspaceId(result.workspaceId);setCloudReady(true);setMigrationPrompt(false);setCloudConflicts(result.conflicts)
+   setDb(current=>{
+    const mergeCurrent=<T extends {id:string}>(local:T[],remote:T[],kind:'areas'|'jobs'|'visits'|'routines'|'stock')=>{
+     const byId=new Map(remote.map(item=>[item.id,item]))
+     for(const item of local)if(isCloudDirty(kind,item.id))byId.set(item.id,item)
+     return [...byId.values()]
+    }
+    return {areas:mergeCurrent(current.areas,result.data.areas,'areas'),jobs:mergeCurrent(current.jobs,result.data.jobs,'jobs'),visits:mergeCurrent(current.visits,result.data.visits,'visits'),routines:mergeCurrent(current.routines,result.data.routines,'routines'),stock:mergeCurrent(current.stock,result.data.stock,'stock')}
+   });setQuotes(current=>{const byId=new Map(result.quotes.map(item=>[item.id,item]));for(const item of current)if(isCloudDirty('quotes',item.id))byId.set(item.id,item);return [...byId.values()]});setWorkspaceId(result.workspaceId);setCloudReady(true);setMigrationPrompt(false);setCloudConflicts(result.conflicts)
    setCloudState(result.conflicts.length?result.conflicts.length+' conflito(s) para revisar':'Sincronizado')
    notify(result.conflicts.length?'Alguns registros mudaram em outro aparelho. Mantive suas alterações locais para evitar perda.':result.pushed+' envio(s) · '+result.pulled+' registro(s) na nuvem.')
   }catch(err){setCloudState('Sincronização pendente');notify(err instanceof Error?err.message:'Não foi possível sincronizar. Seus dados locais foram preservados.')}
