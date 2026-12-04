@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { supabase, isCloudConfigured } from './lib/supabase'
+import { supabase, isAuthEnabled } from './lib/supabase'
 import { captureFieldLocation } from './lib/native'
 import type { FormEvent, ReactNode } from 'react'
 import {
@@ -51,14 +51,14 @@ const nav:{id:Tab;label:string;icon:any;group:string}[]=[
 
 function App(){
  const [session,setSession]=useState<any>(null)
- const [ready,setReady]=useState(!isCloudConfigured)
+ const [ready,setReady]=useState(!isAuthEnabled)
  useEffect(()=>{
-  if(!supabase){setReady(true);return}
+  if(!isAuthEnabled||!supabase){setReady(true);return}
   supabase.auth.getSession().then(({data})=>{setSession(data.session);setReady(true)})
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setReady(true)})
   return ()=>subscription.unsubscribe()
  },[])
- if(!isCloudConfigured)return <WorkspaceApp/>
+ if(!isAuthEnabled)return <WorkspaceApp/>
  if(!ready)return <div className="auth-screen"><div className="auth-card"><div className="auth-mark"><Sprout size={27}/></div><h1>VerdeOS</h1><p>Preparando seu espaço de trabalho…</p></div></div>
  if(!session)return <AuthScreen/>
  return <WorkspaceApp onSignOut={()=>supabase?.auth.signOut()}/>
