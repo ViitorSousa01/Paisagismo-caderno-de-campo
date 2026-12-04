@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/Paisagismo-caderno-de-campo/',
+  base: process.env.CAPACITOR_BUILD === '1' ? './' : '/Paisagismo-caderno-de-campo/',
   plugins: [
     react(),
     VitePWA({
