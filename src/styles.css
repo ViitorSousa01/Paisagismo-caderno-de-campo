@@ -37,3 +37,20 @@
 
 .gps-map-link{display:inline-flex;align-items:center;gap:6px;margin:2px 0 10px;color:#39724a;font-size:11px;font-weight:700;text-decoration:none}
 .gps-map-link:hover{text-decoration:underline}
+
+
+/* Account providers and multi-device synchronization */
+.auth-form .btn-google{display:flex;align-items:center;gap:10px;background:#fff;color:#34463a;border:1px solid #dce5de;box-shadow:0 1px 2px rgba(20,40,25,.04)}
+.btn-google svg{width:18px;height:18px;flex:none}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#98a49b;font-size:11px;margin:0 0 1px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e8eee9}
+.cloud-sync-button{display:inline-flex;align-items:center;gap:7px;max-width:210px;min-height:34px;padding:0 10px;border:1px solid #dce8de;border-radius:9px;background:#f6faf6;color:#3d704a;font-size:11px;font-weight:700;cursor:pointer}
+.cloud-sync-button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloud-sync-button:disabled{opacity:.6;cursor:wait}
+.cloud-migration{max-width:470px}
+.migration-options{display:grid;gap:10px;margin:18px 0 14px}
+.migration-options .btn{width:100%;justify-content:center;min-height:46px}
+.migration-later{border:0;background:transparent;color:#718077;font-size:12px;padding:9px;cursor:pointer}
+.cloud-migration>small{display:block;color:#7b887e;font-size:11px;line-height:1.55}
+.cloud-conflict-note{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:min(92vw,620px);padding:11px 14px;border:1px solid #e9d5a7;border-radius:11px;background:#fff9e9;color:#72551b;font-size:11px;box-shadow:0 8px 30px rgba(30,40,20,.12)}
+@media(max-width:680px){.cloud-sync-button{width:36px;min-width:36px;justify-content:center;padding:0}.cloud-sync-button span{display:none}.cloud-conflict-note{bottom:10px;font-size:10px}}
