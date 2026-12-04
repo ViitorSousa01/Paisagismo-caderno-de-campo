@@ -4,7 +4,7 @@
 - E-mail e senha com confirmação de endereço.
 - Login social com Google via OAuth 2.0 e retorno por deep link no Android.
 - Recuperação de senha por e-mail.
-- Sessão persistente gerenciada pelo Supabase Auth.
+- Sessão persistente gerenciada pelo Supabase Auth; no Android, tokens guardados por plugin de armazenamento seguro baseado no Android Keystore.
 - Contas individuais, empresas, condomínios e clubes, com papéis de proprietário, administrador, supervisor, trabalhador e consulta.
 
 O aplicativo nunca recebe nem armazena o segredo OAuth do Google. O Client ID e o Client Secret ficam somente na configuração do provedor Google do Supabase.
