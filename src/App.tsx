@@ -62,18 +62,19 @@ function App(){
   return ()=>subscription.unsubscribe()
  },[])
  useEffect(()=>{
-  if(!supabase||!isNativeAndroid())return
+  const client=supabase
+  if(!client||!isNativeAndroid())return
   let listener:{remove:()=>Promise<void>}|undefined
   NativeApp.addListener('appUrlOpen',async({url})=>{
    if(!url.startsWith('br.com.verdeos.app://auth/callback'))return
    await Browser.close().catch(()=>undefined)
    const callback=new URL(url)
    const code=callback.searchParams.get('code')
-   if(code){const {error}=await supabase.auth.exchangeCodeForSession(code);if(error)console.error('Falha no retorno do login:',error.message)}
+   if(code){const {error}=await client.auth.exchangeCodeForSession(code);if(error)console.error('Falha no retorno do login:',error.message)}
    else{
     const params=new URLSearchParams(callback.hash.replace(/^#/,''))
     const access_token=params.get('access_token'),refresh_token=params.get('refresh_token')
-    if(access_token&&refresh_token){const {error}=await supabase.auth.setSession({access_token,refresh_token});if(error)console.error('Falha ao restaurar sessão:',error.message)}
+    if(access_token&&refresh_token){const {error}=await client.auth.setSession({access_token,refresh_token});if(error)console.error('Falha ao restaurar sessão:',error.message)}
    }
   }).then(handle=>{listener=handle})
   return ()=>{void listener?.remove()}
