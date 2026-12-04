@@ -66,6 +66,9 @@ jobs:
             adb shell pm grant br.com.verdeos.app android.permission.ACCESS_COARSE_LOCATION
             adb shell pm grant br.com.verdeos.app android.permission.ACCESS_FINE_LOCATION
             adb shell pm grant br.com.verdeos.app android.permission.CAMERA
+            adb emu geo fix -46.6333 -23.5505
+            adb shell appops get br.com.verdeos.app ACCESS_FINE_LOCATION
+            adb shell appops get br.com.verdeos.app CAMERA
             adb shell am start -W -a android.intent.action.VIEW -d "br.com.verdeos.app://auth/callback?code=smoke-test" br.com.verdeos.app
             adb shell dumpsys package br.com.verdeos.app | grep -E "ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|android.permission.CAMERA"
       - name: Upload APK
