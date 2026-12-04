@@ -10,7 +10,7 @@ manifest = manifest.replace(/<application\b([^>]*)>/, (match, attributes) => {
   return '<application' + safeAttributes + '>'
 })
 
-if (!manifest.includes('br.com.verdeos.app')) {
+if (!manifest.includes('android:scheme="br.com.verdeos.app"')) {
   const activity = /(<activity\b[^>]*android:name="\.MainActivity"[^>]*>)([\s\S]*?)(<\/activity>)/m
   if (!activity.test(manifest)) throw new Error('MainActivity não encontrada no AndroidManifest.xml')
   manifest = manifest.replace(activity, (_, open, body, close) => {
