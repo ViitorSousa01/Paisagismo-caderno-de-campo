@@ -6,3 +6,27 @@
 @media(max-width:540px){.metric-grid{gap:8px}.metric-card{padding:11px;min-height:110px}.metric-card>b{font-size:20px}.metric-card>span{font-size:9px}.metric-card small{font-size:8px}.hero-panel{min-height:220px}.hero-art{opacity:.22;width:70%}.hero-copy{max-width:100%}.hero-copy h2{font-size:24px}.area-grid,.docs-grid{grid-template-columns:1fr}.area-summary,.routine-summary{gap:7px}.area-summary>div,.routine-summary>div{padding:10px}.area-summary span,.routine-summary span{font-size:8px}.area-summary b,.routine-summary b{font-size:17px}.visit-card{grid-template-columns:1fr;gap:6px;padding:13px}.visit-content{padding-left:12px}.input-grid,.form-two{grid-template-columns:1fr}.calculator{padding:15px}.routine-line{gap:8px;flex-wrap:wrap}.routine-info{min-width:calc(100% - 65px)}.routine-line .btn{margin-left:48px}.top-right{gap:5px}.page-head h1,.welcome-row h1{font-size:28px}.backup-panel{padding:14px}.backup-actions{align-items:flex-start}.toolbar{align-items:flex-start;flex-direction:column}.searchbox{width:100%}}
 
 .quote-history{margin-top:16px;border-top:1px solid #edf0eb;padding-top:12px}.quote-history>b{display:block;font-size:10px;color:#56685a;margin-bottom:7px}.quote-history>small{font-size:9px;color:#8a968d}.quote-history>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #f1f3ef;font-size:9px;color:#7b887e}.quote-history strong{color:#315a3c;font-size:10px}
+
+
+/* VerdeOS account experience */
+.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 10%,rgba(76,132,93,.22),transparent 42%),linear-gradient(145deg,#0e2119,#172f23 58%,#203d2b)}
+.auth-card{width:min(100%,460px);padding:34px;background:#fff;border:1px solid rgba(255,255,255,.18);border-radius:24px;box-shadow:0 28px 90px rgba(0,0,0,.25)}
+.auth-brand{display:flex;align-items:center;gap:11px;margin-bottom:28px;color:#193a29;font-size:24px;font-weight:800;letter-spacing:-.7px}
+.auth-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf4eb;color:#2e7045}
+.auth-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#6b8d72;margin-bottom:10px}
+.auth-card h1{font-size:28px;line-height:1.15;letter-spacing:-.8px;color:#1d3025;margin:0 0 10px}
+.auth-description{font-size:14px;line-height:1.6;color:#718077;margin:0 0 24px}
+.auth-form{display:grid;gap:15px}
+.auth-form label{display:grid;gap:7px;color:#35483c;font-size:12px;font-weight:700}
+.auth-form input{width:100%;height:46px;border:1px solid #dce5de;border-radius:11px;padding:0 13px;font:inherit;font-size:14px;color:#21352a;background:#fbfdfb;outline:none}
+.auth-form input:focus{border-color:#55966a;box-shadow:0 0 0 3px rgba(85,150,106,.13)}
+.auth-submit{width:100%;height:48px;justify-content:center;margin-top:5px}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-error,.auth-message{padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.5}
+.auth-error{color:#9a3030;background:#fff0ef;border:1px solid #f2d0cc}
+.auth-message{color:#28623c;background:#edf8ef;border:1px solid #cfe8d3}
+.auth-links{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;color:#9aa69d;font-size:12px}
+.auth-links button{padding:4px 0;border:0;background:none;color:#39724a;font:inherit;font-weight:700;cursor:pointer}
+.auth-privacy{margin-top:24px;padding-top:17px;border-top:1px solid #edf1ed;color:#89968d;font-size:11px;line-height:1.55;text-align:center}
+.signout-mini{border:0;background:transparent;color:#6d8273;font-size:11px;cursor:pointer;padding:4px}
+@media(max-width:520px){.auth-screen{padding:15px}.auth-card{padding:26px 21px;border-radius:20px}.auth-card h1{font-size:25px}}
