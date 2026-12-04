@@ -1,5 +1,6 @@
 name: Build VerdeOS Android APK
 # Builds an installable debug APK for Android devices.
+# This workflow validates native plugins and the field GPS flow.
 
 on:
   workflow_dispatch:
