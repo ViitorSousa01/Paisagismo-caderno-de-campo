@@ -79,6 +79,29 @@ begin
     raise exception 'SECURITY DEFINER function found in exposed public schema';
   end if;
 
+  if not exists (
+    select 1 from storage.buckets
+    where id = 'verdeos-files' and public = false
+      and file_size_limit <= 10485760
+  ) then
+    raise exception 'Private VerdeOS Storage bucket is missing or has an unexpected size limit';
+  end if;
+
+  if (
+    select count(*) from pg_policies
+    where schemaname = 'storage'
+      and tablename = 'objects'
+      and policyname in (
+        'VerdeOS workspace files read',
+        'VerdeOS workspace files upload',
+        'VerdeOS workspace files update',
+        'VerdeOS workspace files delete'
+      )
+      and 'authenticated' = any(roles)
+  ) <> 4 then
+    raise exception 'Expected four authenticated workspace-scoped Storage policies';
+  end if;
+
   if exists (
     select 1
     from pg_proc p
