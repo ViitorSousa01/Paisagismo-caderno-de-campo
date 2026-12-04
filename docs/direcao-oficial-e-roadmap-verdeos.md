@@ -132,7 +132,7 @@ Este inventário separa o que foi observado no código/documentação do que ain
 | App web/React | Base existente e build anterior aprovado | Testes funcionais e regressão |
 | Capacitor/Android | Integração e build debug existentes | Instalar e testar no Android físico |
 | GPS/permissões | Integração inicial existente | Validar concessão, recusa e revogação |
-| Dados locais | Namespacing por usuário implementado nesta linha de trabalho | Completar escopo por workspace e testes com duas contas |
+| Dados locais | Namespacing por usuário implementado; JSON ainda em localStorage e sem namespace por workspace | Criptografia/armazenamento protegido, escopo por workspace e migração segura (issue #13) |
 | Migração legado | Fluxo explícito e backup documentado/implementado | Testar cenários reais sem perda de dados |
 | Supabase/Auth | Integração preparada; autenticação ficou desabilitada no CI | Validar login, sessão, logout e recuperação em projeto de teste |
 | Multi-workspace | Tabelas e membership existentes | Seleção explícita e persistência do workspace ativo |
@@ -141,7 +141,7 @@ Este inventário separa o que foi observado no código/documentação do que ain
 | Sincronização | Pull/push inicial e controle de versões existentes | Fila robusta, retry, conflitos, idempotência e telemetria |
 | Exclusões | Não há propagação completa de deletes confirmada | Tombstones e testes offline/multidispositivo |
 | Paginação | Pull sem paginação foi identificado | Paginação estável e teste de volume |
-| Integridade de FKs | Risco de relações entre workspaces foi identificado | Constraints compostas ou validações equivalentes |
+| Integridade de FKs | 11 relações tenant-scoped agora usam FKs compostas `(workspace_id, id)`; baseline SQL aprovado | Testes negativos autenticados e revisão contínua de novas relações |
 | Permissões UI/RLS | Divergências foram identificadas | Matriz de papéis e atribuição de ordens |
 | Clientes e locais | Modelo/tabelas parciais; cobertura de sync incompleta | Inventário e integração completa ao fluxo |
 | Ordens/diário/rotinas | Funcionalidades e tabelas existentes | Testes E2E, histórico e atribuição |
@@ -162,6 +162,9 @@ Este inventário separa o que foi observado no código/documentação do que ain
 - O teste com emulador falhou por timeout de inicialização/dispositivo não encontrado, não por um teste funcional concluído.
 - O CI anterior utilizou autenticação desabilitada; portanto, não validou login real nem isolamento de sessões.
 - A correção de isolamento local está em revisão na PR #11. Não considerar aprovada/produção até CI e testes reais.
+- A auditoria de segurança do banco está em `docs/auditoria-seguranca-verdeos-2026-12-04.md`; o baseline SQL passou e o bucket de Storage foi confirmado privado. O armazenamento operacional no cliente ainda é texto puro em `localStorage` e está bloqueado para dados reais (issue #13).
+- O modelo de ameaças e os critérios de liberação estão em `docs/modelo-ameacas-e-requisitos-seguranca.md`; controles pendentes permanecem bloqueadores, não promessas de implementação.
+- A auditoria de segurança do banco em 04/12/2026 está em `docs/auditoria-seguranca-verdeos-2026-12-04.md`; as 11 FKs tenant-scoped foram endurecidas e o baseline SQL passou. Isolamento local por workspace, tombstones, testes RLS/Storage com duas identidades e validação física ainda são bloqueios.
 
 ## 6. Roadmap oficial e ordem de execução
 
