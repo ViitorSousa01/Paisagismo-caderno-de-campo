@@ -141,7 +141,7 @@ Este inventário separa o que foi observado no código/documentação do que ain
 | Sincronização | Pull/push inicial e controle de versões existentes | Fila robusta, retry, conflitos, idempotência e telemetria |
 | Exclusões | Não há propagação completa de deletes confirmada | Tombstones e testes offline/multidispositivo |
 | Paginação | Pull sem paginação foi identificado | Paginação estável e teste de volume |
-| Integridade de FKs | Risco de relações entre workspaces foi identificado | Constraints compostas ou validações equivalentes |
+| Integridade de FKs | 11 relações tenant-scoped agora usam FKs compostas `(workspace_id, id)`; baseline SQL aprovado | Testes negativos autenticados e revisão contínua de novas relações |
 | Permissões UI/RLS | Divergências foram identificadas | Matriz de papéis e atribuição de ordens |
 | Clientes e locais | Modelo/tabelas parciais; cobertura de sync incompleta | Inventário e integração completa ao fluxo |
 | Ordens/diário/rotinas | Funcionalidades e tabelas existentes | Testes E2E, histórico e atribuição |
@@ -162,6 +162,7 @@ Este inventário separa o que foi observado no código/documentação do que ain
 - O teste com emulador falhou por timeout de inicialização/dispositivo não encontrado, não por um teste funcional concluído.
 - O CI anterior utilizou autenticação desabilitada; portanto, não validou login real nem isolamento de sessões.
 - A correção de isolamento local está em revisão na PR #11. Não considerar aprovada/produção até CI e testes reais.
+- A auditoria de segurança do banco em 04/12/2026 está em `docs/auditoria-seguranca-verdeos-2026-12-04.md`; as 11 FKs tenant-scoped foram endurecidas e o baseline SQL passou. Isolamento local por workspace, tombstones, testes RLS/Storage com duas identidades e validação física ainda são bloqueios.
 
 ## 6. Roadmap oficial e ordem de execução
 
