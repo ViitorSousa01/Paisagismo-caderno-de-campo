@@ -113,3 +113,6 @@ revoke execute on function private.handle_new_user() from public, anon, authenti
 create trigger on_auth_user_created
 after insert on auth.users
 for each row execute procedure private.handle_new_user();
+
+-- Remove the superseded exposed SECURITY DEFINER trigger function.
+drop function if exists public.handle_new_user();
