@@ -1,6 +1,7 @@
 name: Build VerdeOS Android APK
 # Builds an installable debug APK for Android devices.
 # This workflow validates native plugins and the field GPS flow.
+# Triggered after pinning a published Capacitor geolocation plugin version.
 
 on:
   workflow_dispatch:
