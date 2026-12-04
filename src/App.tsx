@@ -250,11 +250,11 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  useEffect(()=>{
   if(!userId)return
   const onOnline=()=>{
-   if(!migrationPrompt&&!cloudBusy&&(cloudReady||!localWorkspaceHasData(db,quotes)))void runCloudSync(false,!cloudReady)
+   if(!migrationPrompt&&!cloudBusy&&cloudConflicts.length===0&&(cloudReady||!localWorkspaceHasData(db,quotes)))void runCloudSync(false,!cloudReady)
   }
   window.addEventListener('online',onOnline)
   return ()=>window.removeEventListener('online',onOnline)
- },[userId,cloudReady,migrationPrompt,cloudBusy,db,quotes])
+ },[userId,cloudReady,migrationPrompt,cloudBusy,cloudConflicts,db,quotes])
 
  const areaName=(id:string)=>db.areas.find(a=>a.id===id)?.name||'Área não definida'
  const openJobs=db.jobs.filter(j=>j.status!=='Concluída')
