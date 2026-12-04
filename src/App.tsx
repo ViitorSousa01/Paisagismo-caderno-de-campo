@@ -28,7 +28,9 @@ const KEY='verdeos-data-v2'
 const today=()=>new Date().toLocaleDateString('en-CA')
 const uid=()=>crypto.randomUUID?.() ?? String(Date.now()+Math.random())
 const blank:AppData={areas:[],jobs:[],visits:[],routines:[],stock:[]}
-function load():AppData{try{const raw=localStorage.getItem(KEY);if(!raw)return blank;const parsed=JSON.parse(raw);return {...blank,...parsed}}catch{return blank}}
+function storageKey(key:string,userId?:string){return userId?key+':user:'+userId:key}
+function load(userId?:string):AppData{try{const raw=localStorage.getItem(storageKey(KEY,userId));if(!raw)return blank;const parsed=JSON.parse(raw);return {...blank,...parsed}}catch{return blank}}
+function loadQuotes(userId?:string):Quote[]{try{return JSON.parse(localStorage.getItem(storageKey('verdeos-quotes',userId))||'[]')}catch{return []}}
 const money=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const num=(v:number)=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const dateLabel=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data'
@@ -86,7 +88,7 @@ function App(){
  if(!ready)return <div className="auth-screen"><div className="auth-card"><div className="auth-mark"><Sprout size={27}/></div><h1>VerdeOS</h1><p>Preparando seu espaço de trabalho…</p></div></div>
  if(!session)return <AuthScreen/>
  if(passwordRecovery)return <PasswordRecoveryScreen onComplete={()=>setPasswordRecovery(false)}/>
- return <WorkspaceApp userId={session.user.id} onSignOut={()=>supabase?.auth.signOut()}/>
+ return <WorkspaceApp key={session.user.id} userId={session.user.id} onSignOut={()=>supabase?.auth.signOut()}/>
 }
 
 function PasswordRecoveryScreen({onComplete}:{onComplete:()=>void}){
@@ -175,8 +177,8 @@ function AuthScreen(){
 }
 
 function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
- const [db,setDb]=useState<AppData>(load)
- const [quotes,setQuotes]=useState<Quote[]>(()=>{try{return JSON.parse(localStorage.getItem('verdeos-quotes')||'[]')}catch{return []}})
+ const [db,setDb]=useState<AppData>(()=>load(userId))
+ const [quotes,setQuotes]=useState<Quote[]>(()=>loadQuotes(userId))
  const [tab,setTab]=useState<Tab>('inicio')
  const [mobileNav,setMobileNav]=useState(false)
  const [query,setQuery]=useState('')
@@ -213,13 +215,13 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  const [quoteName,setQuoteName]=useState('Serviço de paisagismo')
  const [quoteSaved,setQuoteSaved]=useState(false)
 
- useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db])
- useEffect(()=>{try{localStorage.setItem('verdeos-quotes',JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes])
+ useEffect(()=>{try{localStorage.setItem(storageKey(KEY,userId),JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db,userId])
+ useEffect(()=>{try{localStorage.setItem(storageKey('verdeos-quotes',userId),JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes,userId])
  function notify(message:string){setToast(message);window.setTimeout(()=>setToast(''),2800)}
  async function resolveSyncConflicts(strategy:'cloud'|'local'){
   if(!supabase||!workspaceId||!cloudConflicts.length)return
   try{
-   await resolveCloudConflicts(supabase,workspaceId,cloudConflicts,strategy)
+   await resolveCloudConflicts(supabase,workspaceId,cloudConflicts,strategy,userId)
    setCloudConflicts([])
    notify(strategy==='cloud'?'Versões da nuvem selecionadas.':'Suas versões locais serão enviadas agora.')
    void runCloudSync()
@@ -229,18 +231,19 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   if(!supabase||!userId||syncLock.current)return
   syncLock.current=true;setCloudBusy(true);setCloudState('Sincronizando…')
   try{
-   if(initialImport)await exportData(true)
-   const sourceData=replaceLocal?blank:db
-   const sourceQuotes=replaceLocal?[]:quotes
+   if(initialImport)await exportData(true,load(),loadQuotes())
+   if(replaceLocal&&localWorkspaceHasData(load(),loadQuotes()))await exportData(true,load(),loadQuotes())
+   const sourceData=initialImport?load():replaceLocal?blank:db
+   const sourceQuotes=initialImport?loadQuotes():replaceLocal?[]:quotes
    const result=await syncLocalData(supabase,userId,sourceData,sourceQuotes,{initialImport,replaceLocal})
    setDb(current=>{
     const mergeCurrent=<T extends {id:string}>(local:T[],remote:T[],kind:'areas'|'jobs'|'visits'|'routines'|'stock')=>{
      const byId=new Map(remote.map(item=>[item.id,item]))
-     for(const item of local)if(isCloudDirty(kind,item.id))byId.set(item.id,item)
+     for(const item of local)if(isCloudDirty(kind,item.id,userId))byId.set(item.id,item)
      return [...byId.values()]
     }
     return {areas:mergeCurrent(current.areas,result.data.areas,'areas'),jobs:mergeCurrent(current.jobs,result.data.jobs,'jobs'),visits:mergeCurrent(current.visits,result.data.visits,'visits'),routines:mergeCurrent(current.routines,result.data.routines,'routines'),stock:mergeCurrent(current.stock,result.data.stock,'stock')}
-   });setQuotes(current=>{const byId=new Map(result.quotes.map(item=>[item.id,item]));for(const item of current)if(isCloudDirty('quotes',item.id))byId.set(item.id,item);return [...byId.values()]});setWorkspaceId(result.workspaceId);setCloudReady(true);setMigrationPrompt(false);setAccountMismatch(false);setCloudConflicts(result.conflicts)
+   });setQuotes(current=>{const byId=new Map(result.quotes.map(item=>[item.id,item]));for(const item of current)if(isCloudDirty('quotes',item.id,userId))byId.set(item.id,item);return [...byId.values()]});setWorkspaceId(result.workspaceId);setCloudReady(true);setMigrationPrompt(false);setAccountMismatch(false);setCloudConflicts(result.conflicts)
    setCloudState(result.conflicts.length?result.conflicts.length+' conflito(s) para revisar':'Sincronizado')
    notify(result.conflicts.length?'Alguns registros mudaram em outro aparelho. Mantive suas alterações locais para evitar perda.':result.pushed+' envio(s) · '+result.pulled+' registro(s) na nuvem.')
   }catch(err){setCloudState('Sincronização pendente');notify(err instanceof Error?err.message:'Não foi possível sincronizar. Seus dados locais foram preservados.')}
@@ -249,11 +252,13 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  useEffect(()=>{
   if(!userId||!supabase)return
   const previousUser=currentSyncUser()
+  const legacyData=load(),legacyQuotes=loadQuotes()
   if(localWorkspaceHasData(db,quotes)&&previousUser!==userId){setMigrationPrompt(true);setAccountMismatch(Boolean(previousUser&&previousUser!==userId));setCloudState('Escolha como unir os dados')}
+  else if(!localWorkspaceHasData(db,quotes)&&localWorkspaceHasData(legacyData,legacyQuotes)){setMigrationPrompt(true);setAccountMismatch(Boolean(previousUser&&previousUser!==userId));setCloudState('Migração local disponível')}
   else{void runCloudSync(false,previousUser!==userId)}
  },[userId])
  useEffect(()=>{
-  if(!userId||!cloudReady||migrationPrompt||cloudBusy||cloudConflicts.length>0||!hasPendingCloudChanges())return
+  if(!userId||!cloudReady||migrationPrompt||cloudBusy||cloudConflicts.length>0||!hasPendingCloudChanges(userId))return
   const timer=window.setTimeout(()=>{void runCloudSync()},900)
   return ()=>window.clearTimeout(timer)
  },[db,quotes,userId,cloudReady,migrationPrompt,cloudBusy])
@@ -276,13 +281,13 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   setDb(old=>{
    const before=old[key] as Array<{id:string}>,after=items as Array<{id:string}>
    const kind=key==='areas'?'areas':key==='jobs'?'jobs':key==='visits'?'visits':key==='routines'?'routines':key==='stock'?'stock':null
-   if(kind)for(const item of after){const prior=before.find(x=>x.id===item.id);if(!prior||JSON.stringify(prior)!==JSON.stringify(item))markCloudDirty(kind,item.id)}
+   if(kind)for(const item of after){const prior=before.find(x=>x.id===item.id);if(!prior||JSON.stringify(prior)!==JSON.stringify(item))markCloudDirty(kind,item.id,userId)}
    return {...old,[key]:items}
   })
  }
  function changeJob(id:string,patch:Partial<Job>){update('jobs',db.jobs.map(j=>j.id===id?{...j,...patch}:j))}
- async function exportData(requireConfirmation=false){
-  const content=JSON.stringify({app:'VerdeOS',version:2,exportedAt:new Date().toISOString(),data:{...db,quotes}},null,2)
+ async function exportData(requireConfirmation=false,sourceDb:AppData=db,sourceQuotes:Quote[]=quotes){
+  const content=JSON.stringify({app:'VerdeOS',version:2,exportedAt:new Date().toISOString(),data:{...sourceDb,quotes:sourceQuotes}},null,2)
   const filename='verdeos-backup-'+today()+'.json'
   if(isNativeAndroid()){
    const file=await Filesystem.writeFile({path:filename,data:content,directory:Directory.Cache,encoding:Encoding.UTF8})
@@ -293,7 +298,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   if(requireConfirmation&&!window.confirm('Você conseguiu salvar o arquivo de backup? A migração só continuará depois dessa confirmação.'))throw new Error('Migração cancelada. Seus dados locais continuam intactos.')
   notify('Backup exportado. Guarde o arquivo em local seguro.')
 }
- async function importData(file?:File){if(!file)return;try{const value=JSON.parse(await file.text());const incoming=value.data??value;if(!Array.isArray(incoming.areas)||!Array.isArray(incoming.jobs))throw new Error('Arquivo inválido');if(confirm('Importar este backup e substituir os dados atuais neste aparelho?')){const {quotes:importedQuotes,...importedData}=incoming;const restored={...blank,...importedData};setDb(restored);setQuotes(Array.isArray(importedQuotes)?importedQuotes:[]);for(const kind of ['areas','jobs','visits','routines','stock'] as const)for(const item of restored[kind])markCloudDirty(kind,item.id);if(Array.isArray(importedQuotes))for(const item of importedQuotes)markCloudDirty('quotes',item.id);notify('Backup importado.')}}catch{notify('Não foi possível importar. Confira se é um backup VerdeOS.')}if(importRef.current)importRef.current.value=''}
+ async function importData(file?:File){if(!file)return;try{const value=JSON.parse(await file.text());const incoming=value.data??value;if(!Array.isArray(incoming.areas)||!Array.isArray(incoming.jobs))throw new Error('Arquivo inválido');if(confirm('Importar este backup e substituir os dados atuais neste aparelho?')){const {quotes:importedQuotes,...importedData}=incoming;const restored={...blank,...importedData};setDb(restored);setQuotes(Array.isArray(importedQuotes)?importedQuotes:[]);for(const kind of ['areas','jobs','visits','routines','stock'] as const)for(const item of restored[kind])markCloudDirty(kind,item.id,userId);if(Array.isArray(importedQuotes))for(const item of importedQuotes)markCloudDirty('quotes',item.id,userId);notify('Backup importado.')}}catch{notify('Não foi possível importar. Confira se é um backup VerdeOS.')}if(importRef.current)importRef.current.value=''}
  function clearData(){if(confirm('Apagar todos os dados locais deste aparelho? Faça um backup antes.')){setDb(blank);setQuotes([]);notify('Dados locais apagados.')}}
  async function captureGps(target:'area'|'visit'){try{setGpsBusy(true);const pos=await captureFieldLocation();const point={latitude:pos.latitude,longitude:pos.longitude,accuracy:pos.accuracy};if(target==='area')setAreaGps(point);else setVisitGps(point);notify('Localização registrada com precisão de '+Math.round(pos.accuracy)+' m.')}catch(err){notify(err instanceof Error?err.message:'Não foi possível obter a localização.')}finally{setGpsBusy(false)}}
  function submitArea(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const a:Area={id:uid(),name:String(f.get('name')),kind:String(f.get('kind')),size:Number(f.get('size'))||0,light:String(f.get('light')),irrigation:String(f.get('irrigation')),notes:String(f.get('notes')),latitude:areaGps?.latitude,longitude:areaGps?.longitude,gpsAccuracy:areaGps?.accuracy};update('areas',[a,...db.areas]);setAreaGps(null);setAreaForm(false);notify('Área cadastrada.')}
@@ -302,7 +307,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
  function submitRoutine(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const start=String(f.get('next'));const r:Routine={id:uid(),title:String(f.get('title')),areaId:String(f.get('areaId')),interval:Number(f.get('interval'))||7,next:start,active:true};update('routines',[r,...db.routines]);setRoutineForm(false);notify('Rotina adicionada ao plano.')}
  function submitStock(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const s:Stock={id:uid(),name:String(f.get('name')),unit:String(f.get('unit')),qty:Number(f.get('qty'))||0,minimum:Number(f.get('minimum'))||0};update('stock',[s,...db.stock]);setStockForm(false);notify('Material cadastrado.')}
  function finishRoutine(r:Routine){update('routines',db.routines.map(x=>x.id===r.id?{...x,next:addDays(today(),x.interval)}:x));notify('Rotina concluída. Próxima data calculada.')}
- function saveQuote(){const area=Number(calcArea),depth=Number(calcDepth),margin=1+Number(calcMargin)/100;const volume=area*(depth/100)*margin;const subtotal=Number(calcHours)*Number(calcLabor)+Number(calcOther);const total=subtotal*(1+Number(calcMarkup)/100);const item={id:uid(),name:quoteName,created:today(),area,volume:Number(volume.toFixed(2)),total:Number(total.toFixed(2)),hours:Number(calcHours),labor:Number(calcLabor),markup:Number(calcMarkup)};setQuotes(old=>[item,...old]);markCloudDirty('quotes',item.id);setQuoteSaved(true);notify('Estimativa guardada no histórico deste aparelho.')}
+ function saveQuote(){const area=Number(calcArea),depth=Number(calcDepth),margin=1+Number(calcMargin)/100;const volume=area*(depth/100)*margin;const subtotal=Number(calcHours)*Number(calcLabor)+Number(calcOther);const total=subtotal*(1+Number(calcMarkup)/100);const item={id:uid(),name:quoteName,created:today(),area,volume:Number(volume.toFixed(2)),total:Number(total.toFixed(2)),hours:Number(calcHours),labor:Number(calcLabor),markup:Number(calcMarkup)};setQuotes(old=>[item,...old]);markCloudDirty('quotes',item.id,userId);setQuoteSaved(true);notify('Estimativa guardada no histórico deste aparelho.')}
  const statsArea=db.areas.reduce((s,a)=>s+a.size,0)
  const nextJobs=[...openJobs].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5)
  const overdueJobs=openJobs.filter(j=>j.due&&j.due<today())
@@ -353,7 +358,7 @@ function WorkspaceApp({onSignOut,userId}:{onSignOut?:()=>void;userId?:string}){
   {visitForm&&<Modal title="Registrar visita de campo" subtitle="Registre evidências e intervenções sem confundir observação com diagnóstico." close={()=>setVisitForm(false)}><form onSubmit={submitVisit} className="modal-form"><div className="form-two"><Field label="Data"><input name="date" type="date" defaultValue={today()} required/></Field><Field label="Área"><select name="areaId" defaultValue=""><option value="">Sem área vinculada</option>{db.areas.map(a=><option value={a.id} key={a.id}>{a.name}</option>)}</select></Field></div><Field label="Tipo de visita"><select name="type"><option>Inspeção</option><option>Plantio</option><option>Manutenção</option><option>Irrigação</option><option>Gramado</option><option>Poda</option><option>Ocorrência</option></select></Field><Field label="O que foi observado?"><textarea name="finding" rows={3} placeholder="Descreva sinais e condições que você realmente viu..." required/></Field><Field label="O que foi feito?"><textarea name="action" rows={3} placeholder="Intervenção, ferramenta, material ou decisão tomada..."/></Field><Field label="O que precisa acompanhar?"><textarea name="next" rows={2} placeholder="Ex.: verificar pegamento das mudas na próxima visita."/></Field><div className="gps-capture"><button type="button" className="btn btn-outline" disabled={gpsBusy} onClick={()=>captureGps("visit")}><MapPin size={15}/>{gpsBusy?'Obtendo GPS…':visitGps?'Atualizar localização':'Anexar localização desta visita'}</button>{visitGps&&<small>Coordenadas registradas · precisão ±{Math.round(visitGps.accuracy)} m</small>}</div><ModalActions cancel={()=>{setVisitGps(null);setVisitForm(false)}}/></form></Modal>}
   {routineForm&&<Modal title="Nova rotina de manutenção" subtitle="Programe uma atividade recorrente por área." close={()=>setRoutineForm(false)}><form onSubmit={submitRoutine} className="modal-form"><Field label="Atividade"><input name="title" required placeholder="Ex.: Inspeção do sistema de irrigação"/></Field><Field label="Área"><select name="areaId" defaultValue=""><option value="">Todas / sem vínculo</option>{db.areas.map(a=><option value={a.id} key={a.id}>{a.name}</option>)}</select></Field><div className="form-two"><Field label="Repetir a cada (dias)"><input name="interval" type="number" min="1" defaultValue="7" required/></Field><Field label="Próxima execução"><input name="next" type="date" defaultValue={today()} required/></Field></div><ModalActions cancel={()=>setRoutineForm(false)}/></form></Modal>}
   {stockForm&&<Modal title="Cadastrar material" subtitle="Defina unidade, saldo atual e limite mínimo de reposição." close={()=>setStockForm(false)}><form onSubmit={submitStock} className="modal-form"><Field label="Nome do material"><input name="name" required placeholder="Ex.: Adubo orgânico"/></Field><div className="form-two"><Field label="Unidade"><select name="unit"><option>un</option><option>kg</option><option>saco</option><option>L</option><option>m³</option><option>m²</option><option>rolo</option></select></Field><Field label="Quantidade atual"><input name="qty" type="number" min="0" step=".1" defaultValue="0"/></Field></div><Field label="Estoque mínimo"><input name="minimum" type="number" min="0" step=".1" defaultValue="0"/></Field><ModalActions cancel={()=>setStockForm(false)}/></form></Modal>}
-  {migrationPrompt&&<div className="modal-backdrop"><div className="modal cloud-migration"><div className="modal-head"><div><h2>{accountMismatch?'Esta instalação pertence a outra conta':'Seus dados já estão neste aparelho'}</h2><p>{accountMismatch?'Para proteger os dados da conta anterior, não vou abrir esses registros automaticamente. Faça um backup e escolha explicitamente se deseja copiá-los para esta conta ou substituí-los pelos dados da nuvem.':'Antes de sincronizar, escolha como deseja iniciar seu espaço na nuvem. Um backup será exportado antes da migração.'}</p></div></div><div className="migration-options"><button className="btn btn-primary" disabled={cloudBusy} onClick={()=>void runCloudSync(true,false)}><Upload size={16}/> Migrar estes registros para a nuvem</button><button className="btn btn-outline" disabled={cloudBusy} onClick={async()=>{try{await exportData(true);void runCloudSync(false,true)}catch(err){notify(err instanceof Error?err.message:'Backup não confirmado.')}}}><Cloud size={16}/> Substituir pelos dados da nuvem</button>{!accountMismatch&&<button className="migration-later" disabled={cloudBusy} onClick={()=>setMigrationPrompt(false)}>Continuar somente neste aparelho por enquanto</button>}</div><small>Se o espaço na nuvem já tiver registros, a migração será interrompida para evitar sobrescrever informações. O backup local continua preservado.</small></div></div>}
+  {migrationPrompt&&<div className="modal-backdrop"><div className="modal cloud-migration"><div className="modal-head"><div><h2>{accountMismatch?'Esta instalação pertence a outra conta':'Seus dados já estão neste aparelho'}</h2><p>{accountMismatch?'Para proteger os dados da conta anterior, não vou abrir esses registros automaticamente. Faça um backup e escolha explicitamente se deseja copiá-los para esta conta ou substituí-los pelos dados da nuvem.':'Antes de sincronizar, escolha como deseja iniciar seu espaço na nuvem. Um backup será exportado antes da migração.'}</p></div></div><div className="migration-options"><button className="btn btn-primary" disabled={cloudBusy} onClick={()=>void runCloudSync(true,false)}><Upload size={16}/> Migrar estes registros para a nuvem</button><button className="btn btn-outline" disabled={cloudBusy} onClick={async()=>{try{await exportData(true,load(),loadQuotes());void runCloudSync(false,true)}catch(err){notify(err instanceof Error?err.message:'Backup não confirmado.')}}}><Cloud size={16}/> Substituir pelos dados da nuvem</button>{!accountMismatch&&<button className="migration-later" disabled={cloudBusy} onClick={()=>setMigrationPrompt(false)}>Continuar somente neste aparelho por enquanto</button>}</div><small>Se o espaço na nuvem já tiver registros, a migração será interrompida para evitar sobrescrever informações. O backup local continua preservado.</small></div></div>}
   {cloudConflicts.length>0&&<div className="cloud-conflict-note" role="status"><AlertTriangle size={15}/><span>{cloudConflicts.length} registro(s) mudaram em mais de um aparelho.</span><button onClick={()=>void resolveSyncConflicts('cloud')}>Usar nuvem</button><button onClick={()=>void resolveSyncConflicts('local')}>Manter este aparelho</button></div>}
   {toast&&<div className="toast"><CheckCircle2 size={17}/>{toast}</div>}
  </div>
