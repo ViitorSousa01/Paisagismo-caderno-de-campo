@@ -4,9 +4,6 @@
 
 O VerdeOS está evoluindo de um caderno técnico para uma ferramenta operacional de jardinagem e paisagismo. A proposta é diminuir retrabalho, desperdício de material e perda de informação entre uma visita e outra.
 
-<p align="center">
-  <img src="./assets/profile-banner.svg" alt="Paisagismo e tecnologia" width="100%" />
-</p>
 
 ## Aplicativo
 
