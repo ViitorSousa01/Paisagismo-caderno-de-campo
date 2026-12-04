@@ -163,6 +163,7 @@ Este inventário separa o que foi observado no código/documentação do que ain
 - O CI anterior utilizou autenticação desabilitada; portanto, não validou login real nem isolamento de sessões.
 - A correção de isolamento local está em revisão na PR #11. Não considerar aprovada/produção até CI e testes reais.
 - A auditoria de segurança do banco está em `docs/auditoria-seguranca-verdeos-2026-12-04.md`; o baseline SQL passou e o bucket de Storage foi confirmado privado. O armazenamento operacional no cliente ainda é texto puro em `localStorage` e está bloqueado para dados reais (issue #13).
+- O modelo de ameaças e os critérios de liberação estão em `docs/modelo-ameacas-e-requisitos-seguranca.md`; controles pendentes permanecem bloqueadores, não promessas de implementação.
 - A auditoria de segurança do banco em 04/12/2026 está em `docs/auditoria-seguranca-verdeos-2026-12-04.md`; as 11 FKs tenant-scoped foram endurecidas e o baseline SQL passou. Isolamento local por workspace, tombstones, testes RLS/Storage com duas identidades e validação física ainda são bloqueios.
 
 ## 6. Roadmap oficial e ordem de execução
