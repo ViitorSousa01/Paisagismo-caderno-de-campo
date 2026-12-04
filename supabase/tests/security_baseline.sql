@@ -97,7 +97,7 @@ begin
         'VerdeOS workspace files update',
         'VerdeOS workspace files delete'
       )
-      and 'authenticated' = any(roles)
+      and 'authenticated'::name = any(roles)
   ) <> 4 then
     raise exception 'Expected four authenticated workspace-scoped Storage policies';
   end if;
