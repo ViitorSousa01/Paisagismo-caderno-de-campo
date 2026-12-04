@@ -3,6 +3,13 @@ import { readFile, writeFile } from 'node:fs/promises'
 const manifestPath = 'android/app/src/main/AndroidManifest.xml'
 let manifest = await readFile(manifestPath, 'utf8')
 
+manifest = manifest.replace(/<application\\b([^>]*)>/, (match, attributes) => {
+  const safeAttributes = attributes.includes('android:allowBackup')
+    ? attributes.replace(/android:allowBackup="[^"]*"/, 'android:allowBackup="false"')
+    : attributes + ' android:allowBackup="false"'
+  return '<application' + safeAttributes + '>'
+})
+
 if (!manifest.includes('br.com.verdeos.app')) {
   const activity = /(<activity\b[^>]*android:name="\.MainActivity"[^>]*>)([\s\S]*?)(<\/activity>)/m
   if (!activity.test(manifest)) throw new Error('MainActivity não encontrada no AndroidManifest.xml')
