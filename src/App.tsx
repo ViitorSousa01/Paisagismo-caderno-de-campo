@@ -54,11 +54,12 @@ const nav:{id:Tab;label:string;icon:any;group:string}[]=[
 
 function App(){
  const [session,setSession]=useState<any>(null)
+ const [passwordRecovery,setPasswordRecovery]=useState(false)
  const [ready,setReady]=useState(!isAuthEnabled)
  useEffect(()=>{
   if(!isAuthEnabled||!supabase){setReady(true);return}
   supabase.auth.getSession().then(({data})=>{setSession(data.session);setReady(true)})
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setReady(true)})
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,next)=>{setSession(next);if(event==='PASSWORD_RECOVERY')setPasswordRecovery(true);setReady(true)})
   return ()=>subscription.unsubscribe()
  },[])
  useEffect(()=>{
@@ -82,7 +83,27 @@ function App(){
  if(!isAuthEnabled)return <WorkspaceApp/>
  if(!ready)return <div className="auth-screen"><div className="auth-card"><div className="auth-mark"><Sprout size={27}/></div><h1>VerdeOS</h1><p>Preparando seu espaço de trabalho…</p></div></div>
  if(!session)return <AuthScreen/>
+ if(passwordRecovery)return <PasswordRecoveryScreen onComplete={()=>setPasswordRecovery(false)}/>
  return <WorkspaceApp userId={session.user.id} onSignOut={()=>supabase?.auth.signOut()}/>
+}
+
+function PasswordRecoveryScreen({onComplete}:{onComplete:()=>void}){
+ const [password,setPassword]=useState('')
+ const [confirmPassword,setConfirmPassword]=useState('')
+ const [busy,setBusy]=useState(false)
+ const [message,setMessage]=useState('')
+ const [error,setError]=useState('')
+ async function save(e:FormEvent){
+  e.preventDefault();setError('');setMessage('')
+  if(password.length<12){setError('Use uma senha com pelo menos 12 caracteres.');return}
+  if(password!==confirmPassword){setError('As senhas não coincidem.');return}
+  if(!supabase){setError('Serviço de contas não configurado.');return}
+  setBusy(true)
+  try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;setMessage('Senha atualizada com sucesso.');window.setTimeout(onComplete,900)}
+  catch(err){setError(err instanceof Error?err.message:'Não foi possível atualizar a senha.')}
+  finally{setBusy(false)}
+ }
+ return <main className="auth-screen"><div className="auth-card"><div className="auth-brand"><div className="auth-mark"><Sprout size={27}/></div><span>VerdeOS</span></div><div className="auth-kicker">SEGURANÇA DA CONTA</div><h1>Defina uma nova senha</h1><p className="auth-description">Escolha uma senha forte com pelo menos 12 caracteres.</p><form onSubmit={save} className="auth-form"><label>Nova senha<input type="password" required minLength={12} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><label>Confirmar nova senha<input type="password" required minLength={12} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)}/></label>{error&&<div className="auth-error" role="alert">{error}</div>}{message&&<div className="auth-message" role="status">{message}</div>}<button className="btn btn-primary auth-submit" disabled={busy}>{busy?'Salvando…':'Atualizar senha'}</button></form></div></main>
 }
 
 function AuthScreen(){
