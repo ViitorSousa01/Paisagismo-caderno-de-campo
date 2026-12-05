@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type LocalArea = { id:string; name:string; kind:string; size:number; light:string; irrigation:string; notes:string; latitude?:number; longitude?:number; gpsAccuracy?:number }
 export type LocalJob = { id:string; title:string; areaId:string; due:string; priority:string; status:'Planejada'|'Em andamento'|'Concluída'; hours:number; notes:string; created:string }
-export type LocalVisit = { id:string; date:string; areaId:string; type:string; finding:string; action:string; next:string; latitude?:number; longitude?:number; gpsAccuracy?:number }
+export type LocalVisit = { id:string; date:string; areaId:string; type:string; finding:string; action:string; next:string; latitude?:number; longitude?:number; gpsAccuracy?:number; photoDataUrl?:string }
 export type LocalRoutine = { id:string; title:string; areaId:string; interval:number; next:string; active:boolean }
 export type LocalStock = { id:string; name:string; unit:string; qty:number; minimum:number }
 export type LocalQuote = { id:string; name:string; created:string; area:number; volume:number; total:number; hours:number; labor:number; markup:number }
