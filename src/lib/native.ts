@@ -43,8 +43,10 @@ export async function captureFieldPhoto() {
   if (permission.camera !== 'granted') throw new Error('Permissão da câmera não concedida.')
   return Camera.getPhoto({
     source: CameraSource.Camera,
-    resultType: CameraResultType.Uri,
-    quality: 85,
+    resultType: CameraResultType.DataUrl,
+    quality: 65,
+    width: 1280,
+    height: 1280,
     correctOrientation: true,
     saveToGallery: false
   })
