@@ -64,7 +64,7 @@
 /* VerdeOS 2.3 — Android safe areas, adaptive settings and field media */
 #root{min-height:100dvh}
 body{overflow-x:hidden}
-.app-shell{min-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.app-shell{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
 .sidebar{padding-top:calc(23px + env(safe-area-inset-top));padding-bottom:calc(15px + env(safe-area-inset-bottom))}
 .topbar{height:calc(67px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .main-area,.page-content{min-width:0}
