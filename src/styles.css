@@ -63,3 +63,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .app-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
 @media(max-width:540px){.mobile-bottom-nav button{font-size:9px;min-height:49px}}
+
+/* Readability tuning for real-world field use */
+@media(max-width:800px){
+ .breadcrumb{font-size:12px}
+ .welcome-row p,.page-head p{font-size:14px;line-height:1.65}
+ .overline{font-size:10px}
+ .nav-item{font-size:13px}
+ .field>span,.field>label{font-size:12px}
+ .field input,.field select,.field textarea{font-size:16px;min-height:46px;padding:11px 12px}
+ .btn{font-size:12px;min-height:44px}
+ .metric-card>span{font-size:11px}
+ .metric-card small{font-size:10px}
+ .surface-head p,.preview-main span,.routine-info span{font-size:11px}
+ .modal-head h2{font-size:20px}
+ .modal-head p{font-size:12px;line-height:1.5}
+}
