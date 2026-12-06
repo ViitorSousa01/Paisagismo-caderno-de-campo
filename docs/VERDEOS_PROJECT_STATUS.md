@@ -244,14 +244,12 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - Dados locais do caderno e estimativas separados por usuário + workspace. Dados globais antigos permanecem intactos e podem ser exportados; não há importação automática.
 - Capacidades de papel descritas em helper e políticas RLS existentes no backend; o helper de UI não substitui RLS.
 - Testes unitários cobrem namespace e capacidades básicas.
-- Build web, typecheck e testes unitários passaram na execução `47596222356`.
 - CodeQL, Gitleaks e auditoria npm sem advisories high/critical passaram na execução `47596222319`. Permanecem três advisories moderados transitivos em Workbox.
-- Build Android debug, build web e testes unitários passaram na execução `47596222356`.
+- Build web, typecheck, testes unitários e build Android debug passaram na execução `47596222356` (commit de código `77cd2db`). O head atual contém apenas atualizações documentais.
 - O lockfile ainda é gerado temporariamente no CI e não está versionado.
 
 ### Critérios ainda pendentes para encerrar a Fase 3
 
-1. Concluir o build Android na cabeça atual da PR #21.
 2. Criar/usar ambiente isolado para testes positivos e negativos de RLS com duas identidades e múltiplos workspaces.
 3. Recuperar e reconciliar os 13 arquivos SQL de migration aplicados com o histórico versionado; não fabricar migrations nem aplicar baseline sem revisão.
 4. Validar confirmação de e-mail, reset, redirect URLs, SMTP e retorno ao app Android.
