@@ -77,3 +77,16 @@ O script `supabase/tests/tenant_isolation_transaction.sql` cria duas identidades
 ## Proteção de propriedade do workspace
 
 As migrations `20261206021859_protect_workspace_owner_invariant` e `20261206021941_allow_workspace_owner_cascade_delete` impedem transferência direta de `owner_id` e remoção/rebaixamento da membership do proprietário primário, sem bloquear exclusão legítima do workspace em cascata. O teste transacional valida esses bloqueios.
+
+
+## Configuração operacional pendente no painel Supabase
+
+A integração de código define os redirects, mas o conector Supabase disponível nesta sessão não expõe leitura/alteração da configuração Auth, URL Configuration ou SMTP. Antes de liberar cadastro público, conferir no Dashboard:
+
+1. Authentication → URL Configuration → Site URL: `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/`.
+2. Additional Redirect URLs: incluir exatamente a URL acima e `http://localhost:5173/**` para desenvolvimento local. Não adicionar curingas amplos sem necessidade.
+3. Authentication → Providers → Email: confirmar cadastro por e-mail habilitado e templates de confirmação/recuperação usando `{{ .ConfirmationURL }}`.
+4. Configurar SMTP próprio para entrega confiável e limites adequados antes de convidar usuários externos. Credenciais SMTP ficam somente no Dashboard/Secrets, nunca em `.env.example` ou no cliente.
+5. Android usa fallback web hospedado para confirmação/recuperação; após concluir no navegador, o usuário abre o app e entra novamente. Deep link nativo ainda não faz parte desta entrega.
+
+Essa configuração é um requisito de ativação operacional, não uma alteração de schema. Não afirmar e-mail funcional em produção até validar com um endereço real.
