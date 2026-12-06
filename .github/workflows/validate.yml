@@ -36,8 +36,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Generate lockfile until it is committed
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run build
         env:
