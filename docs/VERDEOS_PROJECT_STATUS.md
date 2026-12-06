@@ -211,13 +211,13 @@ Em andamento:
 
 ## 12. Próxima tarefa exata
 
-Concluir a documentação arquitetural nesta branch, validar links e consistência entre documentos, conferir execuções pós-merge e abrir PR de documentação para revisão.
+Acompanhar os checks da PR #20, confirmar o retry do workflow Android e a correção do artefato Pages, revisar a documentação e solicitar revisão antes de incorporar a PR #20.
 
 Após a incorporação dessa PR, a próxima fase será a Fase 3: Core, autenticação, organizações e segurança, começando por especificação/testes de identidade e workspace e reconciliação segura das migrations. Nenhuma migration de produção ou ativação de autenticação será executada sem revisão e autorização específicas.
 
 ## 13. Autorizações
 
 - PR #19: autorização concedida e executada; merge confirmado.
-- PR de documentação da Fase 2: pode ser preparada nesta branch e submetida para revisão.
+- PR #20 de documentação e correção de CI: aberta para revisão; merge aguarda checks e revisão.
 - Incorporação das PRs #1 e #12: não autorizada por esta etapa; requer revisão individual.
 - Migrations, alteração de dados, Auth/RLS em produção, publicação comercial e release: exigem autorização específica.
