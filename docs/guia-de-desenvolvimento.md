@@ -27,7 +27,7 @@ cp .env.example .env.local
 
 No arquivo `.env.local`, preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. A chave publishable é própria para clientes web/mobile e fica visível no bundle; nunca use `service_role` ou uma chave `sb_secret_*` no aplicativo.
 
-Os workflows de Android, validação e publicação web recebem a configuração pública do projeto durante o build. O script `prebuild` agora interrompe a compilação se essas variáveis estiverem ausentes ou inválidas, evitando gerar outro APK sem autenticação.
+Os workflows de Android, validação e publicação web recebem a configuração pública do projeto durante o build. O Vite agora interrompe qualquer build de produção se essas variáveis estiverem ausentes ou inválidas, evitando gerar outro APK sem autenticação.
 
 ## Executar em desenvolvimento
 
