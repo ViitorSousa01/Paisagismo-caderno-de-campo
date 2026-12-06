@@ -48,7 +48,7 @@ const nav:{id:Tab;label:string;icon:any;group:string}[]=[
  {id:'estoque',label:'Materiais',icon:Package,group:'OPERAÇÃO'},
  {id:'documentos',label:'Base técnica',icon:Leaf,group:'OPERAÇÃO'}
 ]
-export function MainApp({ workspace, onSwitchWorkspace, onSignOut }: { workspace: WorkspaceSummary; userId: string; onSwitchWorkspace: () => void; onSignOut: () => void }){
+export function MainApp({ workspace, userId, onSwitchWorkspace, onSignOut }: { workspace: WorkspaceSummary; userId: string; onSwitchWorkspace: () => void; onSignOut: () => void }){
  const storageKeys = getWorkspaceStorageKeys(userId, workspace.id)
  const dataKey = storageKeys.data
  const quotesKey = storageKeys.quotes
@@ -164,4 +164,4 @@ function ModalActions({cancel}:{cancel:()=>void}){return <div className="modal-a
 function CalcTitle({icon:Icon,title,desc}:{icon:any;title:string;desc:string}){return <div className="calc-title"><div className="calc-title-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{desc}</p></div></div>}
 function ResultBox({label,value,note}:{label:string;value:string;note:string}){return <div className="result-box"><span>{label}</span><b>{value}</b><p>{note}</p></div>}
 function SunIcon(){return <span className="sun-icon">☼</span>}
-export default App
+export default MainApp

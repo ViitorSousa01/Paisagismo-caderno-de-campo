@@ -45,3 +45,10 @@
 - [ ] Revisão de segurança e aprovação final antes do merge.
 
 **Conclusão:** implementação de cliente substancialmente concluída, mas Fase 3 permanece em validação e bloqueada para merge/liberação até os critérios pendentes serem comprovados.
+
+
+## Resultados de CI observados na primeira execução
+
+- Build web e Android falharam no primeiro check por dois erros TypeScript no adaptador da aplicação (`userId` ausente no destructuring e export default antigo). Correção aplicada na branch; aguarda novo CI.
+- A auditoria npm identificou vulnerabilidades transitivas no Vitest 3.2.4, incluindo advisories críticos em `tinypool`. Vitest atualizado para 3.2.7; nova auditoria precisa confirmar resolução.
+- A análise de segredos passou. A análise estática ainda não concluiu no run observado.
