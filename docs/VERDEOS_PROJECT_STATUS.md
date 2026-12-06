@@ -59,9 +59,10 @@ Projeto: `moigudfkdovasmthsoty`, `ACTIVE_HEALTHY`, PostgreSQL 17.
 
 No commit `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`:
 - Build web e deploy GitHub Pages: **PASS** (run `47598246368`).
-- Validate VerdeOS: build web/testes passaram; build Android debug ainda estava em execução na última consulta (run `47598246380`).
-- VerdeOS Security: Gitleaks e npm audit passaram; CodeQL ainda estava em execução na última consulta (run `47598246449`).
-- Build APK Android separado ainda estava em execução na última consulta (run `47598246365`).
+- Validate VerdeOS: build web, testes unitários e build Android debug **PASS** (run `47598246380`).
+- VerdeOS Security: CodeQL, Gitleaks e npm audit **PASS** (run `47598246449`).
+- Build e deploy GitHub Pages **PASS** (run `47598246368`).
+- Build APK Android separado **PASS** (run `47598246365`).
 
 ## Segurança e dependências
 
