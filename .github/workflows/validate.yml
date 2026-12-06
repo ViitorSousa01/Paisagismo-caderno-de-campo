@@ -1,33 +1,45 @@
 name: Validate VerdeOS
+
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   web-build:
+    name: Web production build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 20
-      - run: npm install
+          node-version: 22
+      - name: Generate lockfile until it is committed
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm ci
       - run: npm run build
+
   android-debug:
+    name: Android debug build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 20
-      - uses: actions/setup-java@v4
+          node-version: 22
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: '17'
-      - run: npm install
+          java-version: '21'
+      - name: Generate lockfile until it is committed
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm ci
       - run: npm run build
         env:
           CAPACITOR_BUILD: '1'
