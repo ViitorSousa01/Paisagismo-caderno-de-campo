@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
         env:
           VITE_SUPABASE_URL: https://moigudfkdovasmthsoty.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy # gitleaks:allow — Supabase publishable key, intentionally public
       - run: npm run test
 
   android-debug:
@@ -44,7 +44,7 @@ jobs:
         env:
           CAPACITOR_BUILD: '1'
           VITE_SUPABASE_URL: https://moigudfkdovasmthsoty.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy # gitleaks:allow — Supabase publishable key, intentionally public
       - run: npx cap add android
       - run: npx cap sync android
       - run: ./gradlew assembleDebug
