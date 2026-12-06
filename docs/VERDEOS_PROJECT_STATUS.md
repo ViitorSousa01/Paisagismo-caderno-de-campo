@@ -76,7 +76,8 @@ Limites: não foram realizados testes de penetração, testes automatizados com 
 | Referência | Estado observado | Tratamento |
 |---|---|---|
 | `main` | Branch principal | Preservada; recebeu apenas o merge autorizado da PR #19 |
-| `security/phase-3-workflow-alignment` / PR #19 | Incorporada | Squash merge em `4303e740` |\n| `docs/phase-2-architecture-governance` / PR #20 | Aberta, CI em execução | Documentação da Fase 2 e correção do caminho do artefato Pages |
+| `security/phase-3-workflow-alignment` / PR #19 | Incorporada | Squash merge em `4303e740` |
+| `docs/phase-2-architecture-governance` / PR #20 | Aberta, CI em execução | Documentação da Fase 2 e correção do caminho do artefato Pages |
 | `evolution/native-platform-foundation` | Divergente: 107 commits à frente e 15 atrás da `main` na comparação anterior ao merge da PR #19 | Não incorporar em bloco; reconciliar e revisar por partes |
 | `refactor/architecture` | Branch de trabalho existente | Cinco testes aprovados e um teste de fumaça reprovado na execução examinada |
 | PR #1 | Aberta, Draft na consulta anterior | Não incorporar sem revisão de escopo e reconciliação |
@@ -203,8 +204,10 @@ Concluído e verificado:
 
 ### Fase 2 — Arquitetura e documentação
 
-Em andamento:
+Em andamento (PR #20 aberta para revisão):
 - consolidação da arquitetura modular de destino;
+- correção do workflow Pages para publicar `dist/`;
+- retry e diagnóstico do erro HTTP 429 no workflow Android;
 - documentação dos limites entre implementado e planejado;
 - definição dos contratos de domínio, multiempresa e sincronização;
 - atualização do status oficial e guias técnicos.
