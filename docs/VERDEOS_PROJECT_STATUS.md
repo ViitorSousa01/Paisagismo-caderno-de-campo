@@ -77,7 +77,7 @@ Limites: não foram realizados testes de penetração, testes automatizados com 
 |---|---|---|
 | `main` | Branch principal | Preservada; recebeu apenas o merge autorizado da PR #19 |
 | `security/phase-3-workflow-alignment` / PR #19 | Incorporada | Squash merge em `4303e740` |
-| `docs/phase-2-architecture-governance` / PR #20 | Aberta, CI em execução | Documentação da Fase 2 e correção do caminho do artefato Pages |
+| PR #20 | Mesclada em 2026-12-06 | Documentação da Fase 2 e correção do caminho do artefato Pages incorporadas à `main` |
 | `evolution/native-platform-foundation` | Divergente: 107 commits à frente e 15 atrás da `main` na comparação anterior ao merge da PR #19 | Não incorporar em bloco; reconciliar e revisar por partes |
 | `refactor/architecture` | Branch de trabalho existente | Cinco testes aprovados e um teste de fumaça reprovado na execução examinada |
 | PR #1 | Aberta, Draft na consulta anterior | Não incorporar sem revisão de escopo e reconciliação |
@@ -90,16 +90,16 @@ Estados de PR e branches devem ser reconsultados antes de decisões futuras.
 
 ### Bloqueadores de produto e segurança
 
-1. A versão pública persiste dados operacionais em `localStorage`; isso não oferece criptografia local nem isolamento por identidade/workspace.
-2. A sincronização da branch de evolução cobre apenas parte das entidades e não demonstra sincronização integral de anexos, exclusões/tombstones e recuperação após falhas.
-3. A seleção de workspace precisa ser explícita e persistida com validação no servidor; não se deve selecionar arbitrariamente a primeira associação.
+1. A versão atual em `main` persiste dados em `localStorage` global. Na PR #21, os namespaces são separados por usuário/workspace, mas `localStorage` não é criptografia nem barreira contra acesso ao dispositivo.
+2. A sincronização da branch de evolução anterior cobre apenas parte das entidades e não demonstra sincronização integral de anexos, exclusões/tombstones e recuperação após falhas; PR #21 não habilita sincronização cloud.
+3. A seleção explícita de workspace e a revalidação de membership foram implementadas na PR #21; falta validação ponta a ponta com contas reais em ambiente isolado.
 4. Não há suíte completa demonstrando isolamento entre duas organizações com testes positivos e negativos.
 5. Autenticação e provedores OAuth precisam de configuração e validação ponta a ponta antes de liberação.
 6. Upload, download, autorização e ciclo de vida de anexos precisam de testes reais com Storage privado.
 7. Não há lockfile versionado na `main`; workflows geram lockfile temporário, o que não assegura instalações reproduzíveis entre ambientes.
 8. A aplicação principal permanece concentrada em `src/App.tsx`; a modularização ainda não foi executada.
 9. A branch `refactor/architecture` possui um teste de fumaça reprovado e não deve ser incorporada sem diagnóstico.
-10. O workflow Android pós-merge falhou por limitação HTTP 429 do Maven Central; retry em andamento. Não há evidência de falha de código Gradle até o ponto observado.
+10. Um workflow Android anterior na `main` falhou por HTTP 429 do Maven Central. A validação da PR #21 já concluiu um build Android com sucesso em um commit anterior; o rerun com a versão atual do Vitest está em andamento.
 11. Exclusão de workspace pode propagar exclusões em cascata; retenção, confirmação e recuperação precisam ser definidas antes de disponibilizar a operação.
 12. Não foi possível confirmar as regras de proteção da branch `main`.
 
@@ -107,7 +107,7 @@ Estados de PR e branches devem ser reconsultados antes de decisões futuras.
 
 - Existem índices não utilizados no banco observado; não removê-los sem evidência de uso e análise de plano.
 - Foram observados avisos informativos de índices ausentes para algumas chaves estrangeiras; avaliar com consultas reais antes de criar índices.
-- Foram observadas três vulnerabilidades moderadas em dependências transitivas do Workbox na auditoria anterior; reexecutar auditoria após consolidar lockfile.
+- A auditoria atual reporta três vulnerabilidades moderadas transitivas em `workbox-build` (`glob` e `minimatch`); nenhuma high/critical foi reportada. Não forçar overrides incompatíveis sem correção upstream.
 - CI estática não substitui testes funcionais, de autorização e em dispositivo físico.
 
 ## 7. Decisões arquiteturais vigentes
@@ -224,42 +224,39 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - Incorporação das PRs #1 e #12: não autorizada por esta etapa; requer revisão individual.
 - Migrations, alteração de dados, Auth/RLS em produção, publicação comercial e release: exigem autorização específica.
 
-## 12. Fase 3 — diagnóstico inicial (2026-12-06)
+## 12. Histórico e estado atual da Fase 3 (2026-12-06)
 
-Branch de trabalho: `security/phase-3-core-auth-workspaces`, alinhada diretamente à `main` após o merge da PR #20. PR #21 permanece Draft e não foi mesclada.
+### Auditoria inicial do backend
 
-Auditoria somente leitura registrada em `docs/auditoria-fase-3-identidade-workspaces.md`.
+- Projeto Supabase conectado: PostgreSQL 17, estado ativo/saudável.
+- Foram observadas 14 tabelas públicas, todas com RLS habilitado, 13 migrations registradas, bucket privado `verdeos-files`, funções privadas de segurança e trigger de cadastro que cria profile, workspace, membership owner e assinatura.
+- A consulta inicial encontrou zero usuários, workspaces e memberships. Nenhum usuário de teste foi criado.
+- A árvore atual do repositório não contém `supabase/migrations`; os 13 registros aplicados no projeto não têm arquivos SQL correspondentes versionados na branch. Não executar DDL até reconciliar esse histórico.
+- Nenhuma alteração em Auth, banco, Storage, políticas, chaves ou dados de produção foi realizada.
 
-Verificado no projeto Supabase conectado: PostgreSQL 17, 14 tabelas públicas com RLS habilitado, 13 migrations registradas, bucket privado `verdeos-files`, trigger de cadastro que cria perfil/workspace/membership owner/assinatura e zero usuários/workspaces/memberships no momento da consulta. Nenhuma alteração em Auth, banco, Storage, políticas, chaves ou dados foi realizada nesta etapa.
+### Entrega atual — PR #21 (Draft)
 
-Bloqueadores principais: a `main` ainda não inclui `@supabase/supabase-js` nem fluxo de autenticação; dados locais permanecem em chaves globais de `localStorage`; o sync encontrado em branch de evolução seleciona automaticamente a primeira associação de workspace; PR #11 e PR #12 são Drafts encadeadas sobre branches de evolução e não devem ser mescladas em bloco.
+- Branch: `security/phase-3-core-auth-workspaces`, alinhada à `main`.
+- PR: https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21
+- Cliente Supabase tipado com tipos TypeScript gerados do schema público.
+- Fluxos de login, cadastro, logout, recuperação e atualização de senha.
+- Seleção explícita de workspace e validação de memberships com identidade autenticada.
+- Dados locais do caderno e estimativas separados por usuário + workspace. Dados globais antigos permanecem intactos e podem ser exportados; não há importação automática.
+- Capacidades de papel descritas em helper e políticas RLS existentes no backend; o helper de UI não substitui RLS.
+- Testes unitários cobrem namespace e capacidades básicas.
+- Build web, typecheck e testes unitários passaram na execução `47596222356`.
+- CodeQL, Gitleaks e auditoria npm sem advisories high/critical passaram na execução `47596222319`. Permanecem três advisories moderados transitivos em Workbox.
+- Build Android da execução mais recente ainda está em andamento; um build Android anterior na mesma branch passou.
+- O lockfile ainda é gerado temporariamente no CI e não está versionado.
 
-Próxima tarefa: implementar cliente Supabase seguro, camada de sessão/autenticação e carregamento de memberships com seleção explícita de workspace, em branch isolada. Testes de duas identidades devem ocorrer em ambiente local/branch de desenvolvimento, nunca criando usuários de teste no projeto de produção. Alterações de Auth/RLS/Storage/migrations em produção exigem autorização específica.
+### Critérios ainda pendentes para encerrar a Fase 3
 
-### Primeira entrega de implementação — PR #21 (Draft)
+1. Concluir o build Android na cabeça atual da PR #21.
+2. Criar/usar ambiente isolado para testes positivos e negativos de RLS com duas identidades e múltiplos workspaces.
+3. Recuperar e reconciliar os 13 arquivos SQL de migration aplicados com o histórico versionado; não fabricar migrations nem aplicar baseline sem revisão.
+4. Validar confirmação de e-mail, reset, redirect URLs, SMTP e retorno ao app Android.
+5. Testar Storage privado com autorização e isolamento de anexos.
+6. Versionar lockfile e revisar as três dependências transitivas moderadas quando houver atualização upstream compatível.
+7. Revisão final de segurança e autorização específica para merge da PR #21.
 
-- Branch: `security/phase-3-core-auth-workspaces`.
-- PR #21 aberta como Draft, agora direcionada à `main` após o merge da Fase 2: https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21.
-- Adicionado `@supabase/supabase-js@2.120.0` fixado em versão exata.
-- Criado cliente browser/mobile usando somente `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`; criado `.env.example` sem credenciais.
-- Criado `AuthProvider` com observação de sessão e métodos de login, cadastro, logout e recuperação de senha; provider montado no bootstrap React.
-- Criado serviço que lista workspaces pelas memberships da identidade autenticada e revalida membership, sem selecionar automaticamente o primeiro workspace.
-- Nenhuma UI de login/cadastro/seletor foi ligada ao fluxo principal ainda. Dados locais continuam sem isolamento por identidade; não habilitar sincronização nem multiusuário até resolver esse bloqueio.
-- Após o merge da PR #20, a PR #21 foi redirecionada para `main`. Os workflows Validate VerdeOS e VerdeOS Security foram disparados para o commit de merge da Fase 2; a validação da PR #21 deve ser conferida no head atual antes de qualquer merge.
-- Nenhuma alteração em produção no Supabase; nenhum usuário de teste; nenhuma migration; nenhuma configuração de Auth/RLS/Storage alterada.
-
-
-### Fechamento da Fase 2 — 2026-12-06
-
-- Autorização do usuário recebida para merge da PR #20.
-- PR #20 incorporada à `main` por squash; commit: `d9ae3460eafa02a8754261779eed664603e60025`.
-- Checks da PR #20: Validate VerdeOS e VerdeOS Security concluídos com sucesso.
-- PR #21 redirecionada de `docs/phase-2-architecture-governance` para `main`.
-- Workflows de push na `main` disparados após o merge e estavam em execução na última consulta; publicação do Pages e build pós-merge ainda precisam de confirmação.
-
-
-## 14. Fase 3 — implementação e bloqueios atuais
-
-Consultar [auditoria e entrega da Fase 3](./fase-3-identidade-workspaces.md). PR #21 adiciona login/cadastro/reset, seleção de workspace, namespace local por usuário/workspace, tipos gerados do schema público e testes unitários de isolamento. O build web, typecheck e testes passaram na execução `47596222356`; CodeQL, Gitleaks e auditoria de dependências passaram na execução `47596222319`. O build Android dessa execução ainda está em andamento; um build Android anterior na mesma branch passou. A auditoria npm ainda reporta três vulnerabilidades moderadas transitivas em `workbox-build` (`glob`/`minimatch`), sem advisories high/critical. O lockfile ainda é gerado temporariamente no CI e não está versionado.
-
-A Fase 3 não está concluída: faltam teste RLS com duas identidades em ambiente isolado, reconciliação das 13 migrations aplicadas (sem arquivos `supabase/migrations` no repositório), validação de redirect/SMTP/Auth em preview e Android, e aprovação final. Nenhuma alteração em produção foi realizada.
+**Estado:** Fase 3 permanece em andamento. Nenhuma alteração em produção foi realizada. PR #21 continua Draft e não foi mesclada.
