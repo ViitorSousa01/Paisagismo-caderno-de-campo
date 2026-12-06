@@ -88,3 +88,17 @@ Na execução do commit `a372aeaf0021a1c006d79e43a2673913802d787a`, o `package-l
 Permanecem **3 vulnerabilidades moderadas**, concentradas em `workbox-build` → `glob@11.1.0` e `minimatch@10.2.6`. Não foi aplicado override de major nessa cadeia porque a faixa publicada do Workbox ainda restringe a versão do glob; o upstream mantém um problema aberto sobre a atualização dessas faixas. São dependências de build/PWA, não evidência de exploração no app publicado, mas continuam registradas e monitoradas.
 
 O override de `tar@8.1.3` é limitado a `@capacitor/cli`. O teste `npx cap add android` passou no CI; `cap sync` e o build Gradle ainda precisam concluir antes de aceitar a alteração.
+
+
+## 7. Atualização após inspeção do Supabase conectado — 06/12/2026
+
+A leitura do banco conectado refinou os achados estáticos:
+
+- **VOS-SEC-001:** confirmado nas policies remotas de `field_entries` e `attachments`. Corrigido no banco pela migração `20261206002744_verdeos_immutable_workspace_id`, com triggers BEFORE UPDATE em todas as 12 tabelas multi-tenant. Teste transacional isolado confirmou a rejeição da mudança de tenant.
+- **VOS-SEC-002:** a hipótese de FKs sem escopo estava correta para a árvore de migrações versionada, mas o banco remoto já tinha constraints compostas aplicadas pela migração `20261204031707_verdeos_cross_workspace_fk_integrity`. Essa migração estava ausente do GitHub e foi recuperada para a branch de evolução.
+- **VOS-SEC-007:** confirmado e mais grave do que a leitura isolada da migração 0006 sugeria. O ACL efetivo do papel `authenticated` incluía TRUNCATE, REFERENCES, TRIGGER e MAINTAIN por privilégios padrão do papel `postgres`. Corrigido no banco pela migração `20261206002713_verdeos_least_privilege_table_grants`; CRUD permanece disponível e os privilégios adicionais foram removidos.
+- **VOS-SEC-003:** continua pendente. Ainda não existe uma suíte automatizada completa de testes multiusuário/RLS.
+
+Consulte [Auditoria operacional do banco Supabase](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/evolution/native-platform-foundation/docs/auditoria-banco-supabase.md) para evidências, limites e histórico das correções.
+
+**Estado:** os dois riscos de alta prioridade observados no banco conectado foram mitigados; a sincronização do histórico de migrações está em revisão na PR #18. Isso não substitui os testes multiusuário nem uma auditoria independente.
