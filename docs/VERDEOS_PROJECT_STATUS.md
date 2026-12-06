@@ -271,3 +271,10 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - Não há usuários nem dados operacionais no projeto conectado. Não foram criadas contas de teste ou registros persistentes. Testes positivos/negativos com duas identidades seguem pendentes por falta de ambiente isolado; branches Supabase não foram criadas porque podem gerar custo.
 - O lockfile foi gerado no CI e preservado em artifact, mas não está versionado; workflows ainda o geram temporariamente.
 - Conclusão: Fase 3 permanece em validação operacional. Código e CI estão aprovados; antes de encerrar faltam confirmação do painel de Auth/SMTP/redirects, teste ponta a ponta de confirmação/reset e isolamento Storage/RLS em ambiente de teste, além de lockfile versionado.
+
+
+## Evidência adicional de segurança — 2026-12-06
+
+- Executado `supabase/tests/tenant_isolation_transaction.sql` no banco conectado. Duas identidades sintéticas foram criadas apenas dentro de uma transação e revertidas com `ROLLBACK`.
+- Resultado: `VerdeOS tenant isolation transaction test: PASS (all fixtures rolled back)`. O teste validou workspace_type vindo dos metadados de cadastro, associação owner pelo trigger, leitura entre tenants, bloqueio de insert cruzado, imutabilidade de workspace_id e bloqueio de insert para viewer.
+- Consulta posterior confirmou zero usuários, workspaces e clientes de teste persistidos.

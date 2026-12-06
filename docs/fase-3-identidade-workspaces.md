@@ -67,3 +67,8 @@
 - O lockfile foi gerado no CI e preservado como artifact para inspeção, mas ainda não está versionado. CI continua gerando-o temporariamente; isso permanece como dívida de reprodutibilidade.
 - Corrigido o redirect de confirmação de cadastro e recuperação de senha: web respeita `BASE_URL`; Android usa o endereço web hospedado, concluindo confirmação/reset no navegador e permitindo novo login no app. Configurar `VITE_AUTH_REDIRECT_URL` apenas quando for necessário substituir esse padrão.
 - Permanecem pendentes os testes de ponta a ponta com contas distintas, a confirmação da allowlist/Site URL/SMTP no painel Supabase e a validação de e-mail em Android. Não criar contas de teste no projeto sem ambiente isolado.
+
+
+## Teste transacional de isolamento
+
+O script `supabase/tests/tenant_isolation_transaction.sql` cria duas identidades sintéticas dentro de uma transação, valida criação de workspace e papel owner pelo trigger, leitura isolada entre workspaces, bloqueio de escrita cruzada, imutabilidade de `workspace_id` e restrição de escrita para papel viewer. A transação termina em `ROLLBACK`, não deixa usuários nem registros de teste persistidos. Execução no projeto conectado em 2026-12-06: `VerdeOS tenant isolation transaction test: PASS (all fixtures rolled back)`. Esse teste exercita RLS no Postgres com `SET LOCAL ROLE authenticated`; não substitui confirmação de e-mail, reset, Storage ou testes de interface com duas contas reais.
