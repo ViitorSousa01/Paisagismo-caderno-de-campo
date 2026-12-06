@@ -14,6 +14,17 @@ Bem-vindo à central de documentação do **VerdeOS**. Este índice separa a doc
 | Instalar e executar localmente | [Guia de desenvolvimento](./guia-de-desenvolvimento.md) |
 | Entender os cuidados com dados | [Segurança e privacidade](./seguranca-e-privacidade.md) |
 
+## Segurança e engenharia de confiança
+
+| Objetivo | Documento |
+|---|---|
+| Consultar os riscos identificados no código | [Auditoria inicial de segurança](./auditoria-seguranca.md) |
+| Entender atores, ativos e ameaças | [Modelo de ameaças](./modelo-de-ameacas.md) |
+| Conferir os testes exigidos antes de liberar | [Plano de validação de segurança](./plano-de-validacao-seguranca.md) |
+| Responder a vazamentos e incidentes | [Resposta a incidentes](./resposta-a-incidentes.md) |
+| Acompanhar correções e fases de segurança | [Roadmap de segurança](./roadmap-seguranca.md) |
+| Reportar vulnerabilidade com responsabilidade | [Política de segurança](../SECURITY.md) |
+
 ## 🌿 Conhecimento técnico de campo
 
 | Tema | Documento |
@@ -37,7 +48,9 @@ flowchart TD
     B --> C[Arquitetura]
     C --> D[Desenvolvimento]
     D --> E[Segurança e privacidade]
-    E --> F[Guias técnicos e checklists]
+    E --> F[Auditoria e modelo de ameaças]
+    F --> G[Plano de validação]
+    G --> H[Guias técnicos e checklists]
 ```
 
 ## Convenções
