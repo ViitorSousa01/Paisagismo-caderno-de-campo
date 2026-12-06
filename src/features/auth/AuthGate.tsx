@@ -14,7 +14,7 @@ function exportLegacyData() {
     const quotes = localStorage.getItem('verdeos-quotes')
     if (!data && !quotes) return false
     const payload = {
-      app: 'VerdeOS',
+      app: 'Arboris',
       version: 2,
       exportedAt: new Date().toISOString(),
       data: data ? JSON.parse(data) : {},
@@ -89,7 +89,7 @@ function AuthPanel() {
 
   return <main className="auth-page">
     <section className="auth-card" aria-labelledby="auth-title">
-      <div className="auth-brand"><span><Leaf size={24}/></span><div><strong>VerdeOS</strong><small>GESTÃO PROFISSIONAL DE ÁREAS VERDES</small></div></div>
+      <div className="auth-brand"><span><Leaf size={24}/></span><div><strong>Arboris</strong><small>GESTÃO PROFISSIONAL DE ÁREAS VERDES</small></div></div>
       <div className="auth-intro">
         <span className="auth-kicker"><ShieldCheck size={14}/> ACESSO PROTEGIDO</span>
         <h1 id="auth-title">{passwordRecovery ? 'Crie uma nova senha' : screen === 'signup' ? 'Crie sua conta' : screen === 'forgot' ? 'Recuperar acesso' : 'Bem-vindo de volta'}</h1>
@@ -170,13 +170,13 @@ export default function AuthGate() {
   }
 
   if (status === 'loading') return <div className="auth-loading"><LoaderCircle className="spin" size={24}/> Verificando sessão segura…</div>
-  if (status === 'unconfigured') return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span><Leaf size={24}/></span><div><strong>VerdeOS</strong><small>CONFIGURAÇÃO NECESSÁRIA</small></div></div><h1>Conecte o ambiente de autenticação</h1><p>O aplicativo não está conectado ao Supabase. Configure as variáveis públicas no ambiente de execução. Nenhuma chave administrativa deve ser usada no cliente.</p><pre>VITE_SUPABASE_URL=…<br/>VITE_SUPABASE_PUBLISHABLE_KEY=…</pre><div className="auth-foot">Os dados locais antigos não serão carregados automaticamente em uma conta.</div><button className="auth-secondary" onClick={()=>{if(!exportLegacyData()) alert('Não foram encontrados dados locais antigos para exportar.')}}>Exportar backup dos dados antigos</button></section></main>
+  if (status === 'unconfigured') return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span><Leaf size={24}/></span><div><strong>Arboris</strong><small>CONFIGURAÇÃO NECESSÁRIA</small></div></div><h1>Conecte o ambiente de autenticação</h1><p>O aplicativo não está conectado ao Supabase. Configure as variáveis públicas no ambiente de execução. Nenhuma chave administrativa deve ser usada no cliente.</p><pre>VITE_SUPABASE_URL=…<br/>VITE_SUPABASE_PUBLISHABLE_KEY=…</pre><div className="auth-foot">Os dados locais antigos não serão carregados automaticamente em uma conta.</div><button className="auth-secondary" onClick={()=>{if(!exportLegacyData()) alert('Não foram encontrados dados locais antigos para exportar.')}}>Exportar backup dos dados antigos</button></section></main>
   if (status === 'anonymous' || passwordRecovery) return <AuthPanel/>
   if (!user) return <div className="auth-loading"><LoaderCircle className="spin" size={24}/> Validando identidade…</div>
   if (loadingWorkspaces) return <div className="auth-loading"><LoaderCircle className="spin" size={24}/> Carregando seus espaços de trabalho…</div>
   if (workspaceError) return <main className="auth-page"><section className="auth-card"><h1>Não foi possível validar seu acesso</h1><p>{workspaceError}</p><button className="auth-submit" onClick={()=>void refreshWorkspaces()}>Tentar novamente</button><button className="auth-secondary" onClick={()=>void signOut()}>Sair da conta</button></section></main>
   if (!workspaces.length) return <main className="auth-page"><section className="auth-card"><h1>Nenhum espaço disponível</h1><p>Sua conta está autenticada, mas não possui uma associação ativa. Um administrador precisa convidar você ou o cadastro precisa ser revisado.</p><button className="auth-submit" onClick={()=>void refreshWorkspaces()}>Atualizar</button><button className="auth-secondary" onClick={()=>void signOut()}>Sair da conta</button></section></main>
-  if (!selectedId) return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span><Building2 size={24}/></span><div><strong>VerdeOS</strong><small>SELEÇÃO DE ORGANIZAÇÃO</small></div></div><h1>Escolha seu espaço de trabalho</h1><p>Se você participa de mais de uma organização, selecione onde deseja operar agora. Os dados locais ficam separados por conta e organização.</p><div className="workspace-options">{workspaces.map(item=><button key={item.id} className="workspace-option" onClick={()=>chooseWorkspace(item.id)}><span><Building2 size={18}/></span><div><b>{item.name}</b><small>{item.workspaceType} · {item.role}</small></div><ChevronDown size={16}/></button>)}</div><button className="auth-secondary" onClick={()=>void signOut()}><LogOut size={16}/> Sair da conta</button></section></main>
+  if (!selectedId) return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span><Building2 size={24}/></span><div><strong>Arboris</strong><small>SELEÇÃO DE ORGANIZAÇÃO</small></div></div><h1>Escolha seu espaço de trabalho</h1><p>Se você participa de mais de uma organização, selecione onde deseja operar agora. Os dados locais ficam separados por conta e organização.</p><div className="workspace-options">{workspaces.map(item=><button key={item.id} className="workspace-option" onClick={()=>chooseWorkspace(item.id)}><span><Building2 size={18}/></span><div><b>{item.name}</b><small>{item.workspaceType} · {item.role}</small></div><ChevronDown size={16}/></button>)}</div><button className="auth-secondary" onClick={()=>void signOut()}><LogOut size={16}/> Sair da conta</button></section></main>
   const active = workspaces.find(item => item.id === selectedId)
   if (!active) return <div className="auth-loading">Validando espaço de trabalho…</div>
   return <MainApp key={`${user?.id}:${active.id}`} workspace={active} userId={user.id} onSwitchWorkspace={leaveWorkspace} onSignOut={()=>void signOut()}/>
