@@ -19,12 +19,13 @@
 - [ ] Revisão independente dos achados de alta gravidade.
 
 ### Fase 1 — Corrigir isolamento e integridade
-- [ ] Corrigir políticas UPDATE para impedir alteração de tenant.
-- [ ] Garantir integridade de FKs dentro do mesmo workspace.
+- [x] Revogar privilégios excessivos de tabela e corrigir defaults SQL (CRUD apenas para authenticated).
+- [x] Impedir alteração de `workspace_id` em UPDATE com triggers nas 12 tabelas multi-tenant.
+- [x] Confirmar e versionar FKs compostas por workspace (migração remota reconciliada).
 - [ ] Revisar todas as policies, grants, views e funções.
 - [ ] Criar testes RLS para todos os papéis e workspaces.
 - [ ] Criar testes de Storage por workspace.
-- [ ] Executar Supabase Security Advisors e revisar findings.
+- [x] Executar Security Advisors e complementar com revisão manual do catálogo PostgreSQL.
 
 ### Fase 2 — Proteção do cliente e dados
 - [ ] Separar armazenamento local por usuário/workspace.
@@ -38,9 +39,9 @@
 ### Fase 3 — Pipeline e cadeia de suprimentos
 - [ ] Gerar e versionar package-lock.json.
 - [ ] Substituir npm install por npm ci em CI.
-- [ ] Adicionar CodeQL e secret scanning.
-- [ ] Adicionar auditoria de dependências com bloqueio por severidade.
-- [ ] Fixar Actions de terceiros por SHA.
+- [x] Adicionar CodeQL e Gitleaks ao CI.
+- [x] Adicionar `npm audit --audit-level=high`; 3 findings moderados de Workbox permanecem monitorados.
+- [x] Fixar Actions críticas do pipeline por SHA.
 - [ ] Proteger branches e exigir revisão/checks.
 - [ ] Assinar e proteger artefatos de release.
 
@@ -67,4 +68,4 @@ A autenticação e sincronização multiusuário só poderão ser habilitadas qu
 
 ## Status
 
-A documentação e o diagnóstico inicial foram estabelecidos nesta fase. As correções de código, infraestrutura, testes reais e auditoria independente permanecem pendentes e serão acompanhadas por PRs separados.
+Governança, pipeline inicial e duas correções críticas do banco conectado foram implementadas. O histórico de migrações foi reconciliado na branch de evolução. Permanecem pendentes lockfile versionado, testes RLS multiusuário/Storage, revisão integral de privilégios e views, proteção do armazenamento local, backups/recuperação, monitoramento e auditoria independente. A autenticação continua desabilitada por padrão.
