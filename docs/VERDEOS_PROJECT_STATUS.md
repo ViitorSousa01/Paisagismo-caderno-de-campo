@@ -1,6 +1,8 @@
 # VERDEOS — Estado oficial do projeto
 
-**Atualizado em:** 2026-12-06  
+**Atualizado em:** 2026-12-06
+**Nome do produto:** Arboris (nome anterior: VerdeOS)
+**Identidade visual:** Botanical Premium — paleta oficial registrada em `docs/ARBORIS_BRAND_GUIDELINES.md`  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
 
 ## Visão do produto
@@ -9,11 +11,11 @@ Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiro
 
 ## Estado atual
 
-- **Fase atual:** Fase 3 tecnicamente concluída e incorporada à `main`; ativação operacional de Auth ainda requer configuração no Dashboard Supabase.
-- **Fases 1 e 2:** concluídas.
-- **Fase 3:** concluída em código, schema, isolamento e hardening; PR #21 mesclada em 2026-12-06.
+- **Fase atual:** Fase 4 — experiência mobile e identidade visual Arboris.
+- **Fases 1, 2 e 3:** concluídas e incorporadas à `main`; Fase 3 ainda depende da configuração operacional de Auth/SMTP no Dashboard Supabase para confirmação/reset de e-mail real.
+- **Fase 4:** em andamento na PR #24, branch `product/phase-4-mobile-experience` (Draft, não mesclada).
 - **Última fase concluída:** Fase 3 — Core, autenticação, organizações e segurança.
-- **Próxima fase planejada:** Fase 4 — UX/interface mobile, após a validação operacional de confirmação/reset de e-mail.
+- **Escopo imediato:** consolidar design system Arboris, completar formulários/fluxos operacionais, estados e feedbacks, onboarding/ações rápidas e validação responsiva em dispositivos reais.
 
 ## Branches e PRs
 
@@ -85,3 +87,11 @@ O projeto não tinha usuários reais; portanto, esses fluxos de e-mail ainda nã
 ## Próxima tarefa
 
 Concluir e registrar os workflows da `main` (Android debug, CodeQL e APK). Depois, finalizar a configuração Auth/SMTP no Supabase e validar e-mail real. Com isso, iniciar a Fase 4. Não iniciar sincronização cloud/offline antes das fases correspondentes.
+
+
+## Fase 4 — progresso da identidade visual
+
+- Paleta Botanical Premium aprovada pelo usuário e registrada em `docs/ARBORIS_BRAND_GUIDELINES.md`.
+- Tokens e tons de interface aplicados em `src/styles.css`; cor de tema do navegador e PWA alinhadas ao Verde Floresta `#183C32` e fundo Off-white `#F7F8F4`.
+- Alterações feitas exclusivamente na branch `product/phase-4-mobile-experience`; PR #24 continua em Draft.
+- A aplicação da paleta ainda precisa de revisão visual em execução, auditoria de contraste WCAG por combinação real, e validação em Android/telas pequenas antes de ser considerada concluída.
