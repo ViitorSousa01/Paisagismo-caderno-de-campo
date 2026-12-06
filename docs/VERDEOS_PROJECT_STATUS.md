@@ -1,226 +1,83 @@
 # VERDEOS — Estado oficial do projeto
 
-**Revisado em:** 2026-12-06  
-**Fase atual:** 2 — Arquitetura, documentação e organização técnica  
-**Última fase concluída:** 1 — Auditoria e consolidação inicial  
-**Branch pública de referência:** `main`  
-**Branch desta etapa:** `docs/phase-2-architecture-governance`  
+**Atualizado em:** 2026-12-06  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
 
-> Este documento é a fonte operacional de continuidade. Distingue código presente, evidência verificada, trabalho em branches e planejamento. A presença de uma tabela, migration, tela ou documento não comprova por si só que um fluxo esteja pronto para usuários.
+## Visão do produto
 
-## 1. Visão e objetivo
+Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiros autônomos, paisagistas, empresas, condomínios, clubes e equipes de manutenção. A arquitetura prevista é React + TypeScript + Vite, Capacitor Android, Supabase/Postgres, Auth, RLS, Storage privado, multiempresa/multiusuário, experiência mobile e evolução offline-first.
 
-O VerdeOS é uma plataforma integrada para jardinagem, paisagismo e gestão de áreas verdes, destinada a profissionais autônomos, paisagistas, empresas, condomínios, clubes, equipes de manutenção e gestores.
+## Estado atual
 
-A plataforma deve conectar operação de campo e gestão empresarial em uma experiência mobile-first, com suporte multiempresa, multiusuário, permissões por função, armazenamento confiável, modo offline e sincronização controlada.
+- **Fase atual:** 3 — Core, autenticação, organizações e segurança.
+- **Fase 1:** auditoria inicial concluída; consolidação contínua do diagnóstico.
+- **Fase 2:** documentação e governança concluídas e mescladas na PR #20.
+- **Fase 3:** implementação e hardening realizados na branch abaixo; validação de CI atual em andamento após os últimos ajustes.
+- **Última fase concluída:** Fase 2.
+- **Próxima fase:** Fase 4 — UX/interface mobile, somente após fechar a Fase 3.
 
-Ciclo operacional: cadastrar local e área → inspecionar → planejar → programar → executar → registrar evidências → acompanhar custos, materiais e resultados.
+## Branches e PRs
 
-## 2. Estado executivo
+- `main`: contém as Fases 1 e 2; não contém ainda a fundação de Auth/Workspaces da Fase 3.
+- PR #20: documentação/governança da Fase 2, mesclada em 2026-12-06.
+- PR #21: [feat(auth): establish Supabase identity and workspace foundation](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21).
+- Branch da Fase 3: `security/phase-3-core-auth-workspaces`, base `main`, Draft até conclusão final de CI e revisão.
 
-- A versão em `main` é uma aplicação React + TypeScript + Vite com experiência web/PWA e persistência local baseada em `localStorage`.
-- A aplicação pública contém painel, áreas verdes, ordens de serviço, diário de campo, calculadoras, rotinas, materiais e backup/restauração JSON.
-- A fundação Android/Capacitor e a integração Supabase foram desenvolvidas em branches de evolução, mas não estão consolidadas integralmente em `main`.
-- O projeto Supabase conectado está ativo. Foram observadas 14 tabelas públicas, todas com RLS habilitado, 13 migrations aplicadas, bucket privado `verdeos-files` e zero registros nas tabelas públicas no momento da consulta.
-- O Supabase Advisor não retornou findings de segurança, performance ou saúde nas consultas realizadas. Isso não substitui testes próprios de autorização, auditoria de Storage ou testes de aplicação.
-- O banco ativo e as migrations da branch de evolução não devem ser considerados automaticamente iguais ao estado versionado em `main`.
+## Implementado na Fase 3
 
-## 3. Fases e andamento
+- Cliente Supabase com `@supabase/supabase-js` pinado em versão exata e apenas URL/publishable key no cliente; nenhuma `service_role` no frontend.
+- Tipos TypeScript gerados a partir do schema público conectado.
+- AuthProvider com inicialização de sessão, login, cadastro, logout, recuperação e atualização de senha.
+- Telas de login/cadastro/recuperação e estados de carregamento/erro.
+- Cadastro cria workspace com tipo validado e membership owner via trigger no banco.
+- Seleção explícita de workspace e revalidação das memberships; não seleciona automaticamente a primeira associação.
+- Isolamento de dados locais por usuário e workspace; dados legados globais não são importados automaticamente e devem ser exportados antes de qualquer migração.
+- Helpers de capacidades por papel; autorização final permanece no RLS/backend.
+- Redirect explícito de confirmação e recuperação: web respeita `BASE_URL`; Android conclui o fluxo no navegador hospedado e permite novo login no app.
+- `package-lock.json` versionado; workflows de validação usam `npm ci`.
 
-| Fase | Descrição | Estado |
-|---|---|---|
-| 1 | Auditoria e consolidação do projeto | Concluída como auditoria inicial; pendências registradas |
-| 2 | Arquitetura, documentação e organização técnica | Em andamento nesta branch |
-| 3 | Core, autenticação, organizações e segurança | Pendente |
-| 4 | Experiência mobile e interface | Pendente |
-| 5 | Caderno de campo e paisagismo | Pendente |
-| 6 | Operações e equipes | Pendente |
-| 7 | Offline e sincronização | Pendente |
-| 8 | Materiais, estoque e equipamentos | Pendente |
-| 9 | Inteligência, relatórios e financeiro operacional | Pendente |
-| 10 | Preparação comercial, monitoramento e evolução inteligente | Pendente |
+## Supabase — estado verificado
 
-A Fase 1 está concluída apenas como diagnóstico inicial. Consolidação de branches, revisão de testes e reconciliação da fundação de nuvem continuam pendentes. Isso não autoriza incorporar automaticamente a branch de evolução.
+Projeto conectado: `moigudfkdovasmthsoty`, status `ACTIVE_HEALTHY`, PostgreSQL 17.
 
-## 4. Entregas verificadas
+- 14 tabelas públicas, todas com RLS habilitado.
+- 15 migrations aplicadas no banco e 15 arquivos versionados na PR #21; os pares `version/name` coincidem com `supabase_migrations.schema_migrations`.
+- Bucket `verdeos-files` privado, limite de 10 MiB e políticas de Storage restritas a memberships/papéis do workspace.
+- Security Advisor: zero findings de segurança na consulta mais recente.
+- Migrations adicionais `20261206021859_protect_workspace_owner_invariant` e `20261206021941_allow_workspace_owner_cascade_delete` protegem `owner_id` e a membership do proprietário primário sem bloquear exclusão legítima em cascata.
+- Nenhum usuário, workspace, cliente ou objeto de teste ficou persistido no projeto.
 
-### GitHub e CI
+## Testes e evidências
 
-- Repositório oficial localizado e acessível com permissões administrativas.
-- Branch principal identificada como `main`.
-- PR #19 revisada e incorporada por squash em 2026-12-06.
-- Commit de merge: `4303e740f7651be42838c5dcde949475fb9c6688`.
-- Workflows Android e Pages alinhados a Node 22 e `npm ci`, gerando temporariamente o lockfile no runner até que um lockfile seja versionado.
-- Actions de terceiros alteradas na PR #19 fixadas em SHAs.
-- Execuções de validação e segurança na cabeça da PR #19 terminaram com sucesso.
-- A execução Android antiga na `main` havia falhado com Node 20; a correção foi incorporada, mas deve ser confirmada por execução pós-merge.
+- `supabase/tests/security_baseline.sql`: **PASS** no projeto conectado.
+- `supabase/tests/tenant_isolation_transaction.sql`: **PASS** com três identidades sintéticas, dentro de transação revertida.
+- O teste transacional validou criação de workspace e membership owner, isolamento de leitura entre tenants, bloqueio de escrita cruzada, imutabilidade de `workspace_id`, isolamento de Storage, restrições do papel viewer, proteção do proprietário primário e exclusão em cascata.
+- Consulta posterior confirmou zero fixtures persistidas em Auth, workspaces, clientes e Storage.
+- Testes unitários cobrem isolamento de namespace e capacidades básicas.
 
-### Supabase
+## Segurança e dependências
 
-Verificado por consultas somente de leitura ao projeto conectado:
+- CodeQL e Gitleaks passaram nas execuções completas mais recentes observadas.
+- `npm audit --audit-level=high` não reportou advisories high/critical.
+- Permanecem três advisories moderados transitivos em `workbox-build` (`glob`/`minimatch`). Não foram aplicados overrides incompatíveis; acompanhar atualização upstream.
+- O lockfile foi gerado e versionado. Os workflows não geram lockfile temporário.
 
-- 14 tabelas no schema `public`, todas com RLS habilitado.
-- 13 migrations aplicadas no projeto conectado.
-- Bucket `verdeos-files` privado, limite de 10 MB, JPEG, PNG, WebP e PDF.
-- Políticas RLS presentes em tabelas públicas e Storage.
-- Funções privilegiadas examinadas usam schema privado e `search_path` vazio.
-- Triggers de imutabilidade de `workspace_id` em tabelas multiempresa.
-- Nenhum finding retornado pelo Supabase Advisor nas consultas de segurança, performance e saúde.
-- Nenhum registro nas tabelas públicas no momento da auditoria.
+## Pendências reais para fechar a Fase 3
 
-Limites: não foram realizados testes de penetração, testes automatizados com dois usuários/workspaces, validação completa de Auth/OAuth, nem testes reais de upload/download. Não foi feita alteração de dados ou configuração em produção.
+1. Confirmar no painel Supabase a Site URL, a allowlist de redirects compatível com `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/` e SMTP operacional.
+2. Validar ponta a ponta confirmação de e-mail e recuperação de senha com um endereço real, tanto no navegador quanto no Android. O projeto conectado não tinha usuários e não foi criado usuário real de teste.
+3. Concluir os workflows da cabeça atual da PR #21 e revisar os resultados finais de build web, testes, build Android, CodeQL, Gitleaks e npm audit.
+4. Retirar a PR de Draft, revisar o diff final e mesclar na `main` após todos os checks passarem.
 
-## 5. Branches e pull requests relevantes
+## Decisões e limites
 
-| Referência | Estado observado | Tratamento |
-|---|---|---|
-| `main` | Branch principal | Preservada; recebeu apenas o merge autorizado da PR #19 |
-| `security/phase-3-workflow-alignment` / PR #19 | Incorporada | Squash merge em `4303e740` |
-| `docs/phase-2-architecture-governance` / PR #20 | Aberta, CI em execução | Documentação da Fase 2 e correção do caminho do artefato Pages |
-| `evolution/native-platform-foundation` | Divergente: 107 commits à frente e 15 atrás da `main` na comparação anterior ao merge da PR #19 | Não incorporar em bloco; reconciliar e revisar por partes |
-| `refactor/architecture` | Branch de trabalho existente | Cinco testes aprovados e um teste de fumaça reprovado na execução examinada |
-| PR #1 | Aberta, Draft na consulta anterior | Não incorporar sem revisão de escopo e reconciliação |
-| PR #12 | Aberta na consulta anterior | Revisar sobreposição e histórico antes de qualquer decisão |
-| PR #18 | Incorporada na frente de evolução / histórico do repositório | Preservar migrations e correções; reconciliar com a linha principal |
+- Não trabalhar diretamente na `main`; usar PR/branch.
+- Não expor secrets nem colocar `service_role` no cliente.
+- Não desativar RLS para facilitar testes.
+- Migrations aplicadas devem permanecer versionadas e nunca ser reaplicadas sem comparar o histórico.
+- Não iniciar Fase 4 antes de fechar a Fase 3.
+- O usuário autorizou a conclusão autônoma da Fase 3, incluindo ajustes necessários e merge quando a validação estiver aprovada. Alterações destrutivas ou serviços pagos continuam fora do escopo.
 
-Estados de PR e branches devem ser reconsultados antes de decisões futuras.
+## Próxima tarefa
 
-## 6. Problemas conhecidos e riscos
-
-### Bloqueadores de produto e segurança
-
-1. A versão pública persiste dados operacionais em `localStorage`; isso não oferece criptografia local nem isolamento por identidade/workspace.
-2. A sincronização da branch de evolução cobre apenas parte das entidades e não demonstra sincronização integral de anexos, exclusões/tombstones e recuperação após falhas.
-3. A seleção de workspace precisa ser explícita e persistida com validação no servidor; não se deve selecionar arbitrariamente a primeira associação.
-4. Não há suíte completa demonstrando isolamento entre duas organizações com testes positivos e negativos.
-5. Autenticação e provedores OAuth precisam de configuração e validação ponta a ponta antes de liberação.
-6. Upload, download, autorização e ciclo de vida de anexos precisam de testes reais com Storage privado.
-7. Não há lockfile versionado na `main`; workflows geram lockfile temporário, o que não assegura instalações reproduzíveis entre ambientes.
-8. A aplicação principal permanece concentrada em `src/App.tsx`; a modularização ainda não foi executada.
-9. A branch `refactor/architecture` possui um teste de fumaça reprovado e não deve ser incorporada sem diagnóstico.
-10. O workflow Android pós-merge falhou por limitação HTTP 429 do Maven Central; retry em andamento. Não há evidência de falha de código Gradle até o ponto observado.
-11. Exclusão de workspace pode propagar exclusões em cascata; retenção, confirmação e recuperação precisam ser definidas antes de disponibilizar a operação.
-12. Não foi possível confirmar as regras de proteção da branch `main`.
-
-### Qualidade e manutenção
-
-- Existem índices não utilizados no banco observado; não removê-los sem evidência de uso e análise de plano.
-- Foram observados avisos informativos de índices ausentes para algumas chaves estrangeiras; avaliar com consultas reais antes de criar índices.
-- Foram observadas três vulnerabilidades moderadas em dependências transitivas do Workbox na auditoria anterior; reexecutar auditoria após consolidar lockfile.
-- CI estática não substitui testes funcionais, de autorização e em dispositivo físico.
-
-## 7. Decisões arquiteturais vigentes
-
-1. Manter monólito modular enquanto os limites de domínio e escala não justificarem serviços separados.
-2. Manter React + TypeScript + Vite no cliente e Capacitor para Android.
-3. Usar Supabase Auth, PostgreSQL e Storage privado como serviços de backend.
-4. Tratar workspace como limite de tenant; leituras e escritas multiempresa devem ser validadas no backend com RLS e integridade referencial.
-5. Nunca expor `service_role`, segredos administrativos ou credenciais privadas no cliente, APK ou variáveis `VITE_*`.
-6. Separar apresentação, casos de uso, domínio e adaptadores de infraestrutura.
-7. Offline-first exige banco local estruturado, fila de operações, identificadores estáveis, idempotência, controle de versão, tombstones e resolução explícita de conflitos. `localStorage` não será a solução final para dados operacionais.
-8. Preservar exportação/restauração e criar migração local→conta/nuvem com backup, prévia, consentimento e rollback.
-9. Solicitar permissões nativas (câmera, localização e arquivos) no contexto de uso e com finalidade explícita.
-10. Toda funcionalidade deve demonstrar persistência, autorização, responsividade, tratamento de erro, testes e documentação antes de ser declarada pronta.
-
-## 8. Estrutura modular de destino
-
-A estrutura abaixo é direção arquitetural, não descrição da estrutura já implementada:
-
-```text
-src/
-  app/                 # bootstrap, rotas, providers e composição
-  core/                # identidade, workspace, permissões e utilitários
-  modules/
-    field-journal/
-    plant-catalog/
-    green-areas/
-    maintenance/
-    work-orders/
-    scheduling/
-    customers-contracts/
-    teams/
-    inventory/
-    equipment/
-    operational-finance/
-    reports/
-    administration/
-    intelligence/
-  shared/
-    ui/
-    forms/
-    validation/
-    errors/
-  infrastructure/
-    local/
-    supabase/
-    storage/
-    sync/
-    native/
-  test/
-```
-
-Regras: módulos não importam internals de outros módulos; integração ocorre por contratos e serviços de aplicação. `core` não depende de módulos de negócio. `infrastructure` implementa interfaces consumidas pelos casos de uso. A interface não acessa Supabase diretamente em componentes.
-
-## 9. Entidades de domínio previstas
-
-- Identidade: profile, workspace, workspace_member, role/permission.
-- Relacionamento comercial: client, contract, site/unit.
-- Paisagismo: green_area, plant/species, inspection, maintenance_plan.
-- Execução: work_order, field_entry, attachment, schedule/event.
-- Recursos: material, material_movement, tool/equipment, maintenance_record.
-- Gestão: quote, operational_cost, productivity_metric, report.
-- Plataforma: subscription, audit_event, sync_operation, device_installation.
-
-O schema atual não cobre todas as entidades previstas. Evoluções devem ocorrer por migrations rastreáveis e testadas, sem supor que cada entidade planejada já exista.
-
-## 10. Estratégia de validação
-
-Antes de cada PR relevante:
-- instalação limpa com lockfile versionado;
-- typecheck e build;
-- lint e testes unitários/integrados;
-- testes de regras de domínio e validação;
-- testes RLS com usuários e workspaces distintos;
-- testes de Storage e autorização de arquivos;
-- testes de migração, backup e restauração;
-- testes de sincronização com rede intermitente, repetição, conflito e exclusão;
-- responsividade em viewports móveis e desktop;
-- testes Android físico para recursos nativos;
-- revisão de dependências, segredos e permissões de CI.
-
-Um check verde de CI não significa que o produto esteja comercialmente pronto.
-
-## 11. Histórico desta etapa
-
-### Fase 1 — Auditoria inicial
-
-Concluído e verificado:
-- inventário do repositório, branch principal, branches e PRs;
-- leitura dos arquivos centrais, scripts e workflows;
-- consulta ao estado do Supabase, tabelas, RLS, funções, triggers, Storage e migrations;
-- identificação dos riscos de armazenamento local, workspace, sincronização, testes e CI;
-- merge autorizado da PR #19.
-
-### Fase 2 — Arquitetura e documentação
-
-Em andamento (PR #20 aberta para revisão):
-- consolidação da arquitetura modular de destino;
-- correção do workflow Pages para publicar `dist/`;
-- retry e diagnóstico do erro HTTP 429 no workflow Android;
-- documentação dos limites entre implementado e planejado;
-- definição dos contratos de domínio, multiempresa e sincronização;
-- atualização do status oficial e guias técnicos.
-
-## 12. Próxima tarefa exata
-
-Acompanhar os checks da PR #20, confirmar o retry do workflow Android e a correção do artefato Pages, revisar a documentação e solicitar revisão antes de incorporar a PR #20.
-
-Após a incorporação dessa PR, a próxima fase será a Fase 3: Core, autenticação, organizações e segurança, começando por especificação/testes de identidade e workspace e reconciliação segura das migrations. Nenhuma migration de produção ou ativação de autenticação será executada sem revisão e autorização específicas.
-
-## 13. Autorizações
-
-- PR #19: autorização concedida e executada; merge confirmado.
-- PR #20 de documentação e correção de CI: aberta para revisão; merge aguarda checks e revisão.
-- Incorporação das PRs #1 e #12: não autorizada por esta etapa; requer revisão individual.
-- Migrations, alteração de dados, Auth/RLS em produção, publicação comercial e release: exigem autorização específica.
+Aguardar os checks da cabeça atual da PR #21, corrigir qualquer falha, validar Auth redirects no painel Supabase quando possível e concluir a revisão/merge. Depois atualizar este arquivo com o SHA mesclado, resultados finais e estado da Fase 3.

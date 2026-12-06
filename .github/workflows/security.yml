@@ -64,14 +64,5 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
-      - name: Generate lockfile until it is committed
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Preserve lockfile for review
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: verdeos-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 3
       - name: Fail on high or critical advisories
         run: npm audit --audit-level=high

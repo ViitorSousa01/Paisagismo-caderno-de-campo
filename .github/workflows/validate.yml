@@ -19,10 +19,9 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
-      - name: Generate lockfile until it is committed
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run build
+      - run: npm run test
 
   android-debug:
     name: Android debug build
@@ -37,8 +36,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Generate lockfile until it is committed
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run build
         env:
