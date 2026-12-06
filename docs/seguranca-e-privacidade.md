@@ -24,25 +24,29 @@ Na branch `main`, os dados são armazenados localmente no navegador.
 
 Riscos e cuidados:
 - Limpar dados do site pode apagar registros.
-- Backup manual deve ser exportado e guardado fora do aparelho.
-- Arquivos JSON podem conter informações comerciais: proteja-os como documentos privados.
-- Não utilize dispositivos compartilhados sem encerrar a sessão do navegador e proteger o aparelho.
-- A aplicação local não oferece isolamento multiusuário.
+- Backup manual é exportado como JSON legível e deve ser guardado em local seguro.
+- Quem obtiver acesso ao perfil do navegador/aparelho ou ao arquivo exportado poderá ler os registros.
+- Não utilize dispositivos compartilhados sem proteger o aparelho e controlar o perfil do navegador.
+- A aplicação local não oferece isolamento multiusuário nem sincronização automática.
 
 ## 3. Regras para a evolução em nuvem
 
-Na branch `evolution/native-platform-foundation`, a estrutura Supabase prevê workspaces, membros, papéis, RLS e Storage privado.
+Na branch `evolution/native-platform-foundation`, a estrutura Supabase prevê workspaces, membros, papéis, RLS e Storage privado. A configuração mantém autenticação desabilitada por padrão até que o fluxo seja validado.
 
-Antes de habilitar acesso externo:
+**A fundação de nuvem não está aprovada para produção.** A [auditoria inicial](./auditoria-seguranca.md) identificou pontos de alta prioridade nas políticas de atualização e integridade referencial. Antes de habilitar acesso externo:
+
+- Corrigir a possibilidade de reatribuição de `workspace_id` em registros existentes.
+- Garantir que relações entre clientes, locais, áreas, ordens, materiais e anexos permaneçam no mesmo workspace.
 - Revisar RLS em todas as tabelas expostas.
 - Testar leitura, inserção, atualização e exclusão com usuários de workspaces diferentes.
-- Garantir que um usuário não consiga alterar o `workspace_id` para acessar dados de outra organização.
 - Validar políticas de Storage para leitura, upload, atualização e remoção.
-- Conferir privilégios SQL e funções `SECURITY DEFINER`.
+- Conferir privilégios SQL, views e funções `SECURITY DEFINER`.
 - Ativar confirmação de e-mail e recuperação segura.
 - Configurar MFA para contas administrativas quando disponível.
 - Restringir URLs de retorno OAuth.
 - Definir limites contra abuso e automação indevida.
+
+Consulte também o [modelo de ameaças](./modelo-de-ameacas.md), o [plano de validação](./plano-de-validacao-seguranca.md) e o [roadmap](./roadmap-seguranca.md).
 
 ## 4. Segredos e configuração
 
@@ -75,12 +79,15 @@ Qualquer migração de dados locais para nuvem deve:
 5. Informar o resultado e os registros que falharam.
 6. Permitir exportar os dados após a migração.
 
+Backups locais devem ser tratados como documentos privados. A evolução deve implementar validação estrita e opção de backup criptografado antes do uso comercial.
+
 Exclusões devem ser explícitas, auditáveis quando apropriado e cobertas por testes. A política de retenção e exclusão definitiva precisa ser definida antes da operação comercial.
 
 ## 7. Checklist de liberação
 
 - [ ] RLS revisada em todas as tabelas e testada com usuários distintos.
 - [ ] Testes negativos de acesso entre workspaces aprovados.
+- [ ] Integridade de todas as relações entre tenants comprovada.
 - [ ] Storage privado validado para todos os papéis.
 - [ ] Nenhum segredo administrativo incluído em artefatos cliente.
 - [ ] Autenticação, confirmação, recuperação e logout testados.
@@ -91,9 +98,10 @@ Exclusões devem ser explícitas, auditáveis quando apropriado e cobertas por t
 - [ ] Política de privacidade, termos e canal de contato publicados.
 - [ ] Logs revisados para evitar dados pessoais e tokens.
 - [ ] Plano de resposta a incidentes definido.
+- [ ] Revisão independente proporcional ao risco concluída.
 
 ## 8. Reporte responsável de falhas
 
-Ao relatar uma vulnerabilidade, não publique tokens, dados de clientes, screenshots com informações pessoais ou instruções que exponham usuários. Abra uma comunicação privada ao mantenedor quando houver canal apropriado.
+Ao relatar uma vulnerabilidade, não publique tokens, dados de clientes, screenshots com informações pessoais ou instruções que exponham usuários. Siga a [política de segurança](../SECURITY.md).
 
 **Regra de liberação:** um build aprovado comprova compilação; não comprova segurança, privacidade, integridade de dados nem prontidão para produção.
