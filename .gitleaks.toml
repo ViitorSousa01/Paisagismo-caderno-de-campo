@@ -5,7 +5,6 @@ useDefault = true
 
 [[allowlists]]
 description = "Supabase publishable API keys are public client identifiers, not secrets."
-regexTarget = "line"
-regexes = [
-  '''VITE_SUPABASE_PUBLISHABLE_KEY:\s*sb_publishable_[A-Za-z0-9_-]+'''
+stopwords = [
+  '''sb_publishable_'''
 ]
