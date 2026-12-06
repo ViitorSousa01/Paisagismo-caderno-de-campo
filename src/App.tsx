@@ -20,7 +20,8 @@ type Tab = 'inicio'|'servicos'|'areas'|'campo'|'calculadoras'|'rotinas'|'estoque
 import type { WorkspaceSummary } from './features/workspaces/workspaceService'
 import { getWorkspaceStorageKeys } from './features/workspaces/workspaceAccess'
 
-const today=()=>new Date().toLocaleDateString('en-CA')
+const dateInputValue=(date:Date)=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
+const today=()=>dateInputValue(new Date())
 const uid=()=>crypto.randomUUID?.() ?? String(Date.now()+Math.random())
 const blank:AppData={areas:[],jobs:[],visits:[],routines:[],stock:[]}
 function isRecord(value:unknown):value is Record<string,unknown>{return typeof value==='object'&&value!==null&&!Array.isArray(value)}
@@ -29,7 +30,7 @@ function loadQuotes(key:string):Quote[]{try{const value:unknown=JSON.parse(local
 const money=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const num=(v:number)=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const dateLabel=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data'
-const addDays=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toLocaleDateString('en-CA')}
+const addDays=(date:string,days:number)=>{const [year,month,day]=date.split('-').map(Number);const d=new Date(year,month-1,day,12);d.setDate(d.getDate()+days);return dateInputValue(d)}
 const docs=[
  {title:'Diagnóstico e preparo do solo',desc:'Inspeção, limpeza, compactação e acabamento.',path:'docs/preparo-do-solo.md',icon:Shovel},
  {title:'Plantio e espaçamento',desc:'Planejamento, marcação, covas e pós-plantio.',path:'docs/plantio-e-espacamento.md',icon:Sprout},
@@ -193,7 +194,7 @@ function Empty({icon:Icon,title,text,action,onClick}:{icon:any;title:string;text
 function StatusPill({status}:{status:Status}){return <span className={'status-pill '+(status==='Concluída'?'done':status==='Em andamento'?'progressing':'planned')}>{status}</span>}
 function Priority({value}:{value:string}){return <span className={'priority '+value.toLowerCase()}><i/>{value}</span>}
 function Field({label,children}:{label:string;children:ReactNode}){return <label className="field"><span>{label}</span>{children}</label>}
-function Modal({title,subtitle,close,children}:{title:string;subtitle:string;close:()=>void;children:ReactNode}){return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modal"><div className="modal-head"><div><h2>{title}</h2><p>{subtitle}</p></div><button className="icon-btn" onClick={close}><X size={19}/></button></div>{children}</div></div>}
+function Modal({title,subtitle,close,children}:{title:string;subtitle:string;close:()=>void;children:ReactNode}){const dialogRef=useRef<HTMLDivElement>(null);const titleId=useId();useEffect(()=>{const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;const dialog=dialogRef.current;const focusable=()=>dialog?.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');const first=focusable()?.[0];(first||dialog)?.focus();function onKeyDown(event:KeyboardEvent){if(event.key==='Escape'){event.preventDefault();close();return}if(event.key!=='Tab')return;const items=focusable();if(!items?.length){event.preventDefault();dialog?.focus();return}const firstItem=items[0],lastItem=items[items.length-1];if(event.shiftKey&&document.activeElement===firstItem){event.preventDefault();lastItem.focus()}else if(!event.shiftKey&&document.activeElement===lastItem){event.preventDefault();firstItem.focus()}}document.addEventListener('keydown',onKeyDown);return()=>{document.removeEventListener('keydown',onKeyDown);previous?.focus()}},[close]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modal" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}><div className="modal-head"><div><h2 id={titleId}>{title}</h2><p>{subtitle}</p></div><button type="button" className="icon-btn" aria-label="Fechar janela" onClick={close}><X size={19}/></button></div>{children}</div></div>}
 function ModalActions({cancel}:{cancel:()=>void}){return <div className="modal-actions"><button type="button" className="btn btn-outline" onClick={cancel}>Cancelar</button><button type="submit" className="btn btn-primary"><Check size={15}/> Salvar registro</button></div>}
 function CalcTitle({icon:Icon,title,desc}:{icon:any;title:string;desc:string}){return <div className="calc-title"><div className="calc-title-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{desc}</p></div></div>}
 function ResultBox({label,value,note}:{label:string;value:string;note:string}){return <div className="result-box"><span>{label}</span><b>{value}</b><p>{note}</p></div>}
