@@ -60,3 +60,21 @@ Um achado só pode ser marcado como resolvido quando houver:
 - atualização deste registro.
 
 **Status geral:** auditoria inicial realizada; riscos relevantes identificados; plataforma multiusuário ainda não aprovada para produção.
+
+## 6. Resultado da primeira análise automatizada de dependências
+
+**Execução:** GitHub Actions, 05/12/2026, após o baseline de segurança entrar na branch principal.
+
+O comando `npm audit --audit-level=high` encontrou **6 advisories no grafo de dependências: 1 crítica, 1 alta e 4 moderadas**. A árvore inclui dependências de build, não somente código enviado ao navegador.
+
+- O caminho do Capacitor 6 utiliza uma versão de CLI fora de suporte e dependências transitivas afetadas. Não aplicar `npm audit fix --force` nem forçar `tar` 7/8 por override sem validar compatibilidade: há relato técnico do próprio ecossistema Capacitor de que o override quebra `npx cap add android`.
+- O caminho de Workbox usado pelo plugin PWA mantém dependências `glob`/`minimatch` com faixas que ainda não selecionam todas as versões corrigidas. O upstream Workbox registra esse problema como aberto; um override major sem testes pode quebrar a geração do precache.
+
+### Remediação iniciada
+
+- Atualização proposta de `@capacitor/core`, `@capacitor/android` e `@capacitor/cli` para a mesma versão 8.6.3.
+- Atualização do pipeline para Node.js 22 e Java 21, requisitos compatíveis com a linha Capacitor 8.
+- Remoção de opção antiga de configuração que não existe mais nos tipos do Capacitor 8.
+- Lockfile gerado temporariamente no CI para análise; será versionado somente após validar o grafo e os builds.
+
+**Status:** remediação em validação. O finding só será encerrado após `npm audit`, build web e build Android passarem no mesmo commit. Os findings moderados do Workbox permanecem acompanhados até que exista correção upstream compatível e testada.
