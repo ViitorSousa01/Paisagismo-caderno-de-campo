@@ -8,7 +8,9 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { Capacitor } from '@capacitor/core'
 import { isSupabaseConfigured, requireSupabase, supabase } from '../../lib/supabase/client'
+import { resolveAuthRedirectUrl } from './authRedirect'
 
 export type WorkspaceType = 'individual' | 'company' | 'condominium' | 'club'
 
@@ -35,6 +37,15 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
+
+function getAuthRedirectUrl(): string {
+  return resolveAuthRedirectUrl({
+    origin: window.location.origin,
+    baseUrl: import.meta.env.BASE_URL,
+    configuredUrl: import.meta.env.VITE_AUTH_REDIRECT_URL,
+    isNative: Capacitor.isNativePlatform(),
+  })
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
@@ -72,6 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: input.email.trim(),
       password: input.password,
       options: {
+        emailRedirectTo: getAuthRedirectUrl(),
         data: {
           full_name: input.fullName.trim(),
           workspace_name: input.workspaceName?.trim() || undefined,
@@ -91,7 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const sendPasswordReset = useCallback(async (email: string, redirectTo?: string) => {
     const { error } = await requireSupabase().auth.resetPasswordForEmail(email.trim(), {
-      redirectTo,
+      redirectTo: redirectTo ?? getAuthRedirectUrl(),
     })
     if (error) throw error
   }, [])
