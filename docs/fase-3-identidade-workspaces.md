@@ -50,5 +50,5 @@
 ## Resultados de CI observados na primeira execução
 
 - Build web e Android falharam no primeiro check por dois erros TypeScript no adaptador da aplicação (`userId` ausente no destructuring e export default antigo). Correção aplicada na branch; aguarda novo CI.
-- A auditoria npm identificou vulnerabilidades transitivas no Vitest 3.2.4, incluindo advisories críticos em `tinypool`. Vitest atualizado para 3.2.7; nova auditoria precisa confirmar resolução.
+- A auditoria npm identificou vulnerabilidades transitivas no Vitest 3.2.7, incluindo advisories críticos em `tinypool`. Vitest atualizado para 5.1.2 após confirmar requisito Vite >=6.4 e Node >=22.12; nova auditoria precisa confirmar resolução.
 - A análise de segredos passou. A análise estática ainda não concluiu no run observado.
