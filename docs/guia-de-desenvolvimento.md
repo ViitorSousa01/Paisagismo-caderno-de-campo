@@ -3,9 +3,9 @@
 ## Requisitos
 
 - Git.
-- Node.js 20 ou superior.
+- Node.js 22 (alinhado aos workflows Android e GitHub Pages).
 - npm.
-- Android Studio e JDK compatível apenas para trabalho nativo local.
+- Android Studio e JDK 21 para desenvolvimento Android com Capacitor 8.
 
 ## Clonar e instalar
 
@@ -15,13 +15,15 @@ cd Paisagismo-caderno-de-campo
 npm install
 ```
 
+> O repositório ainda não possui lockfile versionado na `main`. Até a inclusão de um `package-lock.json` revisado, `npm install` resolve versões conforme os intervalos declarados. Os workflows geram um lockfile temporário no runner e executam `npm ci`; isso é uma mitigação transitória, não substitui versionar o lockfile.
+
 ## Executar em desenvolvimento
 
 ```bash
 npm run dev
 ```
 
-O Vite informa no terminal o endereço local. Abra-o no navegador e teste também em viewport móvel.
+O Vite informa no terminal o endereço local. Teste em viewports móveis e desktop.
 
 ## Validar antes de enviar alterações
 
@@ -29,50 +31,56 @@ O Vite informa no terminal o endereço local. Abra-o no navegador e teste també
 npm run build
 ```
 
-O script executa a verificação TypeScript e gera o bundle de produção. Para visualizar o bundle:
+O script atual executa `tsc -b` e `vite build`. Ainda não existem scripts oficiais de lint ou testes na `main`; não os considere executados sem configurar e rodar as ferramentas.
+
+Para visualizar o bundle:
 
 ```bash
 npm run preview
 ```
 
-## Estrutura principal
+## Estrutura principal atual
 
 ```text
 .
-├── assets/                 # Identidade visual e recursos do repositório
-├── checklists/             # Listas operacionais de campo
-├── docs/                   # Documentação do produto e técnica
-├── exercicios/             # Exercícios de estudo e diagnóstico
-├── public/                 # Arquivos públicos da aplicação
-├── src/                    # Código da aplicação React
-├── .github/workflows/      # CI, validação e publicação
-├── capacitor.config.ts     # Configuração do Capacitor
-└── package.json            # Dependências e scripts
+├── assets/
+├── checklists/
+├── docs/
+├── exercicios/
+├── public/
+├── src/
+├── .github/workflows/
+├── capacitor.config.ts
+└── package.json
 ```
+
+A aplicação atual ainda concentra boa parte da interface e da persistência em `src/App.tsx`. Consulte [Arquitetura](./arquitetura.md) para a estrutura modular de destino. Não crie pastas de módulos vazias como se fossem implementações.
 
 ## Fluxo recomendado
 
-1. Abra uma issue descrevendo problema ou melhoria.
-2. Crie uma branch curta a partir da branch de trabalho apropriada.
-3. Faça uma alteração pequena e focada.
-4. Execute `npm run build`.
-5. Teste em viewport móvel e desktop.
-6. Atualize documentação e estado do projeto.
-7. Abra Pull Request explicando motivação, comportamento e limitações.
+1. Consulte o estado oficial em [VERDEOS_PROJECT_STATUS.md](./VERDEOS_PROJECT_STATUS.md).
+2. Abra ou atualize uma issue com escopo e critérios de aceite.
+3. Crie uma branch curta a partir da base apropriada.
+4. Faça uma alteração pequena e focada.
+5. Execute build, typecheck e testes disponíveis.
+6. Revise segurança, acessibilidade e regressões.
+7. Atualize documentação e estado do projeto.
+8. Abra PR com motivação, comportamento, testes e limitações.
 
 ## Regras para alterações sensíveis
 
-- Não alterar a estratégia de armazenamento sem plano de migração.
+- Não alterar a estratégia de armazenamento sem plano de migração e backup.
 - Não remover nem sobrescrever dados existentes silenciosamente.
 - Não ativar autenticação ou sincronização apenas porque o build passou.
 - Não incluir segredos em arquivos versionados ou variáveis `VITE_*`.
 - Não alterar políticas RLS sem testes positivos e negativos.
+- Não executar migrations de produção sem revisão e autorização.
 - Não introduzir dependências sem necessidade clara.
 - Não declarar uma funcionalidade como pronta sem teste reproduzível.
 
-## Android na branch de evolução
+## Android e Capacitor
 
-A branch `evolution/native-platform-foundation` contém a fundação Capacitor e o workflow de APK de depuração.
+O projeto usa Capacitor 8 nas configurações e workflows atuais. O APK gerado pelo workflow é um artefato debug para avaliação, não um release comercial.
 
 Para sincronizar um projeto Android já inicializado localmente:
 
@@ -81,15 +89,15 @@ npm run android:sync
 npm run android:open
 ```
 
-O projeto Android pode exigir configuração de SDK, JDK, permissões e credenciais locais. Não versione keystores, arquivos de assinatura ou segredos.
+O ambiente local pode exigir SDK Android, JDK 21, permissões e configurações próprias. Não versione keystores, arquivos de assinatura ou segredos.
 
-O APK debug é artefato de teste. Publicação na Play Store exige AAB release, assinatura segura, política de privacidade, ficha da loja e testes adicionais.
+Publicação na Play Store exige AAB release, assinatura segura, política de privacidade, ficha da loja e testes adicionais.
 
 ## CI e publicação
 
-Workflows disponíveis no repositório:
-- `Validate VerdeOS`: validação e build.
-- `Build and deploy VerdeOS`: publicação web no GitHub Pages.
-- `Build VerdeOS Android APK`: geração de APK de depuração na branch de evolução.
+Workflows existentes:
+- `Validate VerdeOS`: validação/build.
+- `Build and deploy VerdeOS`: build e publicação web no GitHub Pages.
+- `Build VerdeOS Android APK`: geração de APK debug.
 
-Consulte a aba **Actions** para os resultados reais. Não confunda workflow verde com validação completa de uso, segurança ou integridade de dados.
+A PR #19 alinhou os workflows Android e Pages a Node 22, `npm ci` e Actions fixadas por SHA. Consulte a aba Actions para verificar cada execução. Não confunda workflow verde com validação completa de uso, segurança ou integridade de dados.
