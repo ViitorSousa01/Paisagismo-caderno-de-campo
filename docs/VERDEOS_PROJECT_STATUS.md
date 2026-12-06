@@ -98,7 +98,7 @@ Estados de PR e branches devem ser reconsultados antes de decisões futuras.
 7. Não há lockfile versionado na `main`; workflows geram lockfile temporário, o que não assegura instalações reproduzíveis entre ambientes.
 8. A aplicação principal permanece concentrada em `src/App.tsx`; a modularização ainda não foi executada.
 9. A branch `refactor/architecture` possui um teste de fumaça reprovado e não deve ser incorporada sem diagnóstico.
-10. O workflow Android deve ser revalidado após o merge da PR #19.
+10. O workflow Android pós-merge falhou por limitação HTTP 429 do Maven Central; retry em andamento. Não há evidência de falha de código Gradle até o ponto observado.
 11. Exclusão de workspace pode propagar exclusões em cascata; retenção, confirmação e recuperação precisam ser definidas antes de disponibilizar a operação.
 12. Não foi possível confirmar as regras de proteção da branch `main`.
 
