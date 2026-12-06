@@ -33,19 +33,19 @@ A fundação Capacitor 8, Supabase Auth, seleção de workspace e migrations da 
 - Auditoria inicial de GitHub, CI, código e Supabase.
 - PR #19 incorporada em 2026-12-06 por squash: `4303e740f7651be42838c5dcde949475fb9c6688`.
 - Workflows Android e Pages alinhados a Node 22 e `npm ci`.
-- A branch principal ainda não possui `package-lock.json` versionado.
+- `package-lock.json` está versionado; os workflows usam `npm ci` para instalação reproduzível.
 
 ## Bloqueadores
 
 1. [P0] Dados operacionais ainda não têm criptografia local validada; issue #13 aberta. Namespacing não substitui criptografia em repouso.
 2. Modularização do código ainda não foi executada.
 3. Configuração Auth operacional pendente: recuperação de senha, SMTP próprio, URL allowlist e proteção contra senhas comprometidas.
-4. Testes RLS com múltiplos usuários/workspaces pendentes.
+4. Testes transacionais automatizados de isolamento multi-tenant passaram; teste independente de intrusão e validação operacional em ambiente multiusuário ainda pendentes.
 5. Sincronização integral, tombstones, anexos, conflitos e recuperação pendentes.
 6. Testes de recuperação de senha, SMTP externo e redirect web/Android pendentes.
 7. Testes reais de Storage pendentes.
-8. Lockfile versionado e `npm ci` estão implementados; validar continuamente nos workflows.
-9. Revalidar workflow Android pós-merge da PR #19.
+8. Manter lockfile e instalação `npm ci` reproduzíveis nos workflows; a base atual já está versionada.
+9. Validar APK em aparelho Android físico e manter testes de release separados do build debug.
 10. Testes automatizados abrangentes, lint e E2E pendentes.
 
 ## Critério para declarar uma capacidade disponível
