@@ -1,0 +1,13 @@
+title = "Arboris secret scanning configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Supabase publishable API keys are public client identifiers, not secrets."
+  stopwords = [
+    '''sb_publishable_'''
+  ]
