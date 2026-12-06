@@ -9,11 +9,11 @@ Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiro
 
 ## Estado atual
 
-- **Fase atual:** Fase 3 tecnicamente concluída e incorporada à `main`; ativação operacional de Auth ainda requer configuração no Dashboard Supabase.
+- **Fase atual:** fechamento operacional da Fase 3. A base de código e banco foi integrada; confirmação de e-mail e primeiro login foram testados com sucesso pelo usuário. Recuperação de senha, SMTP próprio e endurecimento final de Auth ainda precisam ser validados.
 - **Fases 1 e 2:** concluídas.
 - **Fase 3:** concluída em código, schema, isolamento e hardening; PR #21 mesclada em 2026-12-06.
 - **Última fase concluída:** Fase 3 — Core, autenticação, organizações e segurança.
-- **Próxima fase planejada:** Fase 4 — UX/interface mobile, após a validação operacional de confirmação/reset de e-mail.
+- **Próxima fase planejada:** Fase 4 — UX/interface mobile, em branch separada. A PR #24 ainda não foi incorporada à versão publicada.
 
 ## Branches e PRs
 
@@ -43,9 +43,9 @@ Projeto: `moigudfkdovasmthsoty`, `ACTIVE_HEALTHY`, PostgreSQL 17.
 - 14 tabelas públicas, todas com RLS habilitado.
 - 15 migrations aplicadas no banco e versionadas na PR #21; os pares `version/name` coincidem com `supabase_migrations.schema_migrations`.
 - Bucket `verdeos-files` privado, limite de 10 MiB, políticas de Storage escopadas por workspace e papel.
-- Security Advisor: zero findings de segurança na última consulta.
+- Consulta atual do Supabase Security Advisor (`get_issues`, 2026-12-06): um alerta de segurança — **Leaked Password Protection Disabled**. A proteção contra senhas comprometidas ainda precisa ser habilitada no Dashboard.
 - Migrations de propriedade impedem alteração direta de `owner_id` e remoção/rebaixamento da membership primária, sem bloquear exclusão legítima em cascata.
-- Nenhum usuário, workspace, cliente ou objeto de teste persistiu no projeto.
+- Os testes automatizados usaram fixtures transacionais revertidas; não houve persistência dessas fixtures. Após a validação inicial, o usuário confirmou que conseguiu concluir a confirmação de e-mail e entrar no app. Não foi feita inspeção de dados pessoais da conta.
 
 ## Testes e evidências
 
@@ -72,16 +72,21 @@ No commit `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`:
 
 ## Ativação operacional pendente
 
-O conector Supabase disponível não expõe as configurações Auth/URL Configuration/SMTP. Antes de abrir cadastro a usuários reais:
+O conector Supabase disponível nesta sessão não expõe as configurações Auth/URL Configuration/SMTP. O teste reportado pelo usuário confirma que **um fluxo de confirmação e login funcionou**, mas não comprova entregabilidade geral nem recuperação de senha.
+
+Pendências operacionais:
 
 1. Authentication → URL Configuration → Site URL: `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/`.
 2. Additional Redirect URLs: incluir essa URL e `http://localhost:5173/**`; evitar curingas amplos.
-3. Confirmar Email Provider habilitado e templates de confirmação/recuperação usando `{{ .ConfirmationURL }}`.
-4. Configurar SMTP próprio, guardando credenciais somente no Dashboard/Secrets.
-5. Testar confirmação e recuperação com endereço real em web e Android. No Android, o fluxo conclui no navegador hospedado e o usuário retorna ao app para login.
+3. Conferir templates de confirmação e recuperação usando `{{ .ConfirmationURL }}` e testar recuperação de senha ponta a ponta.
+4. Habilitar **Leaked Password Protection** nas configurações de segurança de Auth.
+5. Configurar SMTP próprio (Resend foi escolhido como provedor), guardando credenciais somente no Dashboard/Secrets.
+6. Testar confirmação e recuperação com endereços externos reais em web e Android. No Android, a confirmação/recuperação conclui no navegador hospedado e o usuário retorna ao app para login.
 
-O projeto não tinha usuários reais; portanto, esses fluxos de e-mail ainda não foram comprovados ponta a ponta. Não declarar cadastro público pronto antes desse teste.
+O SMTP padrão do Supabase é limitado a destinatários autorizados da equipe, baixa taxa de envio e sem SLA; é adequado para testes, não para cadastro público. Consulte [Custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp), [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) e [Email Templates](https://supabase.com/docs/guides/auth/auth-email-templates).
+
+**Bloqueio P0 separado da ativação de Auth:** a issue [#13 — proteger dados locais em repouso](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/issues/13) continua aberta. O namespace por usuário/workspace reduz mistura acidental, mas os registros operacionais ainda não têm criptografia local validada. Não usar a versão atual para dados reais/sensíveis de clientes nem anunciar produção multiempresa antes de resolver esse bloqueio.
 
 ## Próxima tarefa
 
-Concluir e registrar os workflows da `main` (Android debug, CodeQL e APK). Depois, finalizar a configuração Auth/SMTP no Supabase e validar e-mail real. Com isso, iniciar a Fase 4. Não iniciar sincronização cloud/offline antes das fases correspondentes.
+Concluir o teste de recuperação de senha; corrigir URL Configuration e habilitar Leaked Password Protection no Dashboard; configurar SMTP próprio e testar com endereço externo. Em paralelo, tratar a issue #13 como gate P0 para uso com dados reais. A Fase 4 segue isolada na PR #24 e não deve ser considerada publicada. Não iniciar sincronização cloud/offline antes das fases correspondentes.
