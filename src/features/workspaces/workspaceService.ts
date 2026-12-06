@@ -1,5 +1,4 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js'
-import type { Database } from '../../lib/supabase/database.types'
 
 export type WorkspaceRole = 'owner' | 'admin' | 'supervisor' | 'worker' | 'viewer'
 export type WorkspaceType = 'individual' | 'company' | 'condominium' | 'club'
@@ -25,7 +24,7 @@ function isWorkspaceType(value: string): value is WorkspaceType {
  * to select a workspace when more than one membership exists.
  */
 export async function listMyWorkspaces(
-  client: SupabaseClient<Database>,
+  client: SupabaseClient,
 ): Promise<WorkspaceSummary[]> {
   const { data: userData, error: userError } = await client.auth.getUser()
   if (userError) throw userError

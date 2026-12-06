@@ -10,6 +10,7 @@
 - Dados legados globais (`verdeos-data-v2` e `verdeos-quotes`) não são importados automaticamente. A tela de configuração oferece exportação do backup legado; a migração/importação deve ser uma ação posterior explícita.
 - Interface exibe o workspace e oferece troca; o botão de perfil encerra a sessão.
 - Cliente browser/mobile usa apenas URL e publishable key; não contém service_role/secret.
+- Tipos TypeScript do schema público foram gerados a partir do projeto Supabase conectado e vinculados ao cliente e ao serviço de workspaces. Eles refletem o schema consultado, mas não substituem migrations versionadas.
 - Testes unitários para namespace e matriz básica de capacidades de papel.
 
 ## Modelo de autorização observado no Supabase

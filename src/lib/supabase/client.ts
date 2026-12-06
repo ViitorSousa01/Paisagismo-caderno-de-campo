@@ -11,7 +11,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKe
  * service_role or secret keys in VITE_* variables, source code, or the APK.
  */
 export const supabase: SupabaseClient<Database> | null = isSupabaseConfigured
-  ? createClient(supabaseUrl!, supabasePublishableKey!, {
+  ? createClient<Database>(supabaseUrl!, supabasePublishableKey!, {
       auth: {
         autoRefreshToken: true,
         persistSession: true,
