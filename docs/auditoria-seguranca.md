@@ -60,3 +60,45 @@ Um achado só pode ser marcado como resolvido quando houver:
 - atualização deste registro.
 
 **Status geral:** auditoria inicial realizada; riscos relevantes identificados; plataforma multiusuário ainda não aprovada para produção.
+
+## 6. Resultado da primeira análise automatizada de dependências
+
+**Execução:** GitHub Actions, 05/12/2026, após o baseline de segurança entrar na branch principal.
+
+O comando `npm audit --audit-level=high` encontrou **6 advisories no grafo de dependências: 1 crítica, 1 alta e 4 moderadas**. A árvore inclui dependências de build, não somente código enviado ao navegador.
+
+- O caminho do Capacitor 6 utiliza uma versão de CLI fora de suporte e dependências transitivas afetadas. Não aplicar `npm audit fix --force` nem forçar `tar` 7/8 por override sem validar compatibilidade: há relato técnico do próprio ecossistema Capacitor de que o override quebra `npx cap add android`.
+- O caminho de Workbox usado pelo plugin PWA mantém dependências `glob`/`minimatch` com faixas que ainda não selecionam todas as versões corrigidas. O upstream Workbox registra esse problema como aberto; um override major sem testes pode quebrar a geração do precache.
+
+### Remediação iniciada
+
+- Atualização proposta de `@capacitor/core`, `@capacitor/android` e `@capacitor/cli` para a mesma versão 8.6.3.
+- Atualização do pipeline para Node.js 22 e Java 21, requisitos compatíveis com a linha Capacitor 8.
+- Override estritamente escopado a `@capacitor/cli` para `tar@8.1.3`; a CLI 8 usa a API nomeada `extract`, que é documentada na API atual do tar. A compatibilidade só será aceita se `cap add`, `cap sync` e o build Android passarem no CI.
+- Remoção de opção antiga de configuração que não existe mais nos tipos do Capacitor 8.
+- Lockfile gerado temporariamente no CI para análise; será versionado somente após validar o grafo e os builds.
+
+**Status:** remediação em validação. O finding só será encerrado após `npm audit`, build web e build Android passarem no mesmo commit. Os findings moderados do Workbox permanecem acompanhados até que exista correção upstream compatível e testada.
+
+
+### Segunda análise automatizada — branch de correção
+
+Na execução do commit `a372aeaf0021a1c006d79e43a2673913802d787a`, o `package-lock` temporário resolveu `tar@8.1.3` para a dependência da CLI do Capacitor e o comando `npm audit --audit-level=high` passou.
+
+Permanecem **3 vulnerabilidades moderadas**, concentradas em `workbox-build` → `glob@11.1.0` e `minimatch@10.2.6`. Não foi aplicado override de major nessa cadeia porque a faixa publicada do Workbox ainda restringe a versão do glob; o upstream mantém um problema aberto sobre a atualização dessas faixas. São dependências de build/PWA, não evidência de exploração no app publicado, mas continuam registradas e monitoradas.
+
+O override de `tar@8.1.3` é limitado a `@capacitor/cli`. O teste `npx cap add android` passou no CI; `cap sync` e o build Gradle ainda precisam concluir antes de aceitar a alteração.
+
+
+## 7. Atualização após inspeção do Supabase conectado — 06/12/2026
+
+A leitura do banco conectado refinou os achados estáticos:
+
+- **VOS-SEC-001:** confirmado nas policies remotas de `field_entries` e `attachments`. Corrigido no banco pela migração `20261206002744_verdeos_immutable_workspace_id`, com triggers BEFORE UPDATE em todas as 12 tabelas multi-tenant. Teste transacional isolado confirmou a rejeição da mudança de tenant.
+- **VOS-SEC-002:** a hipótese de FKs sem escopo estava correta para a árvore de migrações versionada, mas o banco remoto já tinha constraints compostas aplicadas pela migração `20261204031707_verdeos_cross_workspace_fk_integrity`. Essa migração estava ausente do GitHub e foi recuperada para a branch de evolução.
+- **VOS-SEC-007:** confirmado e mais grave do que a leitura isolada da migração 0006 sugeria. O ACL efetivo do papel `authenticated` incluía TRUNCATE, REFERENCES, TRIGGER e MAINTAIN por privilégios padrão do papel `postgres`. Corrigido no banco pela migração `20261206002713_verdeos_least_privilege_table_grants`; CRUD permanece disponível e os privilégios adicionais foram removidos.
+- **VOS-SEC-003:** continua pendente. Ainda não existe uma suíte automatizada completa de testes multiusuário/RLS.
+
+Consulte [Auditoria operacional do banco Supabase](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/blob/evolution/native-platform-foundation/docs/auditoria-banco-supabase.md) para evidências, limites e histórico das correções.
+
+**Estado:** os dois riscos de alta prioridade observados no banco conectado foram mitigados; a sincronização do histórico de migrações está em revisão na PR #18. Isso não substitui os testes multiusuário nem uma auditoria independente.
