@@ -6,3 +6,49 @@
 @media(max-width:540px){.metric-grid{gap:8px}.metric-card{padding:11px;min-height:110px}.metric-card>b{font-size:20px}.metric-card>span{font-size:9px}.metric-card small{font-size:8px}.hero-panel{min-height:220px}.hero-art{opacity:.22;width:70%}.hero-copy{max-width:100%}.hero-copy h2{font-size:24px}.area-grid,.docs-grid{grid-template-columns:1fr}.area-summary,.routine-summary{gap:7px}.area-summary>div,.routine-summary>div{padding:10px}.area-summary span,.routine-summary span{font-size:8px}.area-summary b,.routine-summary b{font-size:17px}.visit-card{grid-template-columns:1fr;gap:6px;padding:13px}.visit-content{padding-left:12px}.input-grid,.form-two{grid-template-columns:1fr}.calculator{padding:15px}.routine-line{gap:8px;flex-wrap:wrap}.routine-info{min-width:calc(100% - 65px)}.routine-line .btn{margin-left:48px}.top-right{gap:5px}.page-head h1,.welcome-row h1{font-size:28px}.backup-panel{padding:14px}.backup-actions{align-items:flex-start}.toolbar{align-items:flex-start;flex-direction:column}.searchbox{width:100%}}
 
 .quote-history{margin-top:16px;border-top:1px solid #edf0eb;padding-top:12px}.quote-history>b{display:block;font-size:10px;color:#56685a;margin-bottom:7px}.quote-history>small{font-size:9px;color:#8a968d}.quote-history>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #f1f3ef;font-size:9px;color:#7b887e}.quote-history strong{color:#315a3c;font-size:10px}
+
+
+/* Phase 4 — settings, accessibility and mobile ergonomics */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.settings-card{padding:20px;min-width:0}
+.settings-card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.settings-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:#edf3e9;color:#52765a}
+.settings-card-head h3{font:750 14px Manrope,sans-serif;margin:0 0 4px;color:#2e4335}
+.settings-card-head p,.settings-copy{font-size:12px;line-height:1.6;color:#78877b;margin:0}
+.settings-detail{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1eb;font-size:12px}
+.settings-detail span{color:#839087}.settings-detail b{color:#3b5140;text-align:right}
+.settings-card>.btn{margin-top:15px}
+.settings-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.settings-counts>div{padding:12px 9px;border:1px solid #e8eee6;border-radius:10px;background:#fbfcfa}
+.settings-counts b{display:block;font:800 21px Manrope;color:#31583b}
+.settings-counts span{display:block;margin-top:3px;color:#849087;font-size:11px}
+.settings-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.settings-copy{margin-bottom:3px}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid #f0d8d3;border-radius:9px;background:#fff5f3;color:#a24f45;font-size:12px;font-weight:700}
+.btn-danger:hover{background:#ffebe7}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8baa8c;outline-offset:3px}
+@media(max-width:800px){
+ .settings-grid{grid-template-columns:1fr}
+ .settings-card{padding:17px}
+ .page-content{padding-bottom:calc(38px + env(safe-area-inset-bottom))}
+ .modal-backdrop{padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+ .toast{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-width:540px){
+ .settings-counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .settings-counts>div{padding:10px 7px}
+ .settings-counts b{font-size:19px}
+ .settings-actions{display:grid;grid-template-columns:1fr}
+ .settings-actions .btn{width:100%;justify-content:center}
+ .settings-detail{font-size:12px}
+ .modal{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:17px;border-radius:16px}
+ .modal-form .field input,.modal-form .field select,.modal-form .field textarea{font-size:16px;min-height:44px}
+ .modal-actions{position:sticky;bottom:-17px;background:#fff;padding:12px 0 max(10px,env(safe-area-inset-bottom))}
+ .modal-actions .btn{min-height:44px}
+ .nav-item,.icon-btn,.btn,.calc-menu button,.qty-control button{min-height:42px}
+ .app-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
