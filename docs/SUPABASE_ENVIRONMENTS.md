@@ -79,6 +79,6 @@ O plano Free do Supabase permite até dois projetos ativos por organização, ma
 ## Pendências que exigem acesso ao Dashboard/contas externas
 
 - Confirmar Site URL e Redirect URLs no Auth de produção.
-- Ativar proteção contra senhas vazadas, se disponível no plano atual.
+- A proteção contra senhas vazadas (HaveIBeenPwned) é exclusiva do Pro+. No Free, usar mínimo de 8 caracteres e exigir maiúsculas, minúsculas, números e símbolos em Authentication → Sign In / Providers → Email.
 - Criar conta Resend ou Brevo, verificar domínio e cadastrar SMTP.
 - Executar smoke test de cadastro/login/recuperação com um endereço externo autorizado após SMTP.
