@@ -5,79 +5,82 @@
 
 ## Visão do produto
 
-Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiros autônomos, paisagistas, empresas, condomínios, clubes e equipes de manutenção. A arquitetura prevista é React + TypeScript + Vite, Capacitor Android, Supabase/Postgres, Auth, RLS, Storage privado, multiempresa/multiusuário, experiência mobile e evolução offline-first.
+Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiros autônomos, paisagistas, empresas, condomínios, clubes e equipes de manutenção. Arquitetura: React + TypeScript + Vite, Capacitor Android, Supabase/Postgres, Auth, RLS, Storage privado, multiempresa/multiusuário, experiência mobile e evolução offline-first.
 
 ## Estado atual
 
-- **Fase atual:** 3 — Core, autenticação, organizações e segurança.
-- **Fase 1:** auditoria inicial concluída; consolidação contínua do diagnóstico.
-- **Fase 2:** documentação e governança concluídas e mescladas na PR #20.
-- **Fase 3:** implementação e hardening realizados na branch abaixo; validação de CI atual em andamento após os últimos ajustes.
-- **Última fase concluída:** Fase 2.
-- **Próxima fase:** Fase 4 — UX/interface mobile, somente após fechar a Fase 3.
+- **Fase atual:** Fase 3 tecnicamente concluída e incorporada à `main`; ativação operacional de Auth ainda requer configuração no Dashboard Supabase.
+- **Fases 1 e 2:** concluídas.
+- **Fase 3:** concluída em código, schema, isolamento e hardening; PR #21 mesclada em 2026-12-06.
+- **Última fase concluída:** Fase 3 — Core, autenticação, organizações e segurança.
+- **Próxima fase planejada:** Fase 4 — UX/interface mobile, após a validação operacional de confirmação/reset de e-mail.
 
 ## Branches e PRs
 
-- `main`: contém as Fases 1 e 2; não contém ainda a fundação de Auth/Workspaces da Fase 3.
+- `main`: contém as Fases 1, 2 e 3.
 - PR #20: documentação/governança da Fase 2, mesclada em 2026-12-06.
-- PR #21: [feat(auth): establish Supabase identity and workspace foundation](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21).
-- Branch da Fase 3: `security/phase-3-core-auth-workspaces`, base `main`, Draft até conclusão final de CI e revisão.
+- PR #21: [feat(auth): establish Supabase identity and workspace foundation](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21), mesclada por squash.
+- Commit de merge da PR #21: `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`.
+- Branch `security/phase-3-core-auth-workspaces`: origem da entrega integrada.
 
 ## Implementado na Fase 3
 
-- Cliente Supabase com `@supabase/supabase-js` pinado em versão exata e apenas URL/publishable key no cliente; nenhuma `service_role` no frontend.
-- Tipos TypeScript gerados a partir do schema público conectado.
-- AuthProvider com inicialização de sessão, login, cadastro, logout, recuperação e atualização de senha.
-- Telas de login/cadastro/recuperação e estados de carregamento/erro.
-- Cadastro cria workspace com tipo validado e membership owner via trigger no banco.
-- Seleção explícita de workspace e revalidação das memberships; não seleciona automaticamente a primeira associação.
-- Isolamento de dados locais por usuário e workspace; dados legados globais não são importados automaticamente e devem ser exportados antes de qualquer migração.
-- Helpers de capacidades por papel; autorização final permanece no RLS/backend.
-- Redirect explícito de confirmação e recuperação: web respeita `BASE_URL`; Android conclui o fluxo no navegador hospedado e permite novo login no app.
-- `package-lock.json` versionado; workflows de validação usam `npm ci`.
+- Cliente Supabase com `@supabase/supabase-js` pinado e somente URL/publishable key no frontend; nenhuma `service_role` no cliente.
+- Tipos TypeScript gerados do schema público.
+- AuthProvider, sessão, login, cadastro, logout, recuperação e atualização de senha.
+- Telas de autenticação e seleção explícita de workspace.
+- Trigger de cadastro cria profile, workspace com tipo validado, membership owner e assinatura free.
+- Memberships revalidadas com `auth.getUser()`; sem seleção automática da primeira organização.
+- Dados locais separados por usuário e workspace. Dados globais antigos não são importados automaticamente.
+- Helper de capacidades por papel; RLS/backend continuam como autoridade final.
+- Redirect explícito de confirmação e recuperação: web respeita `BASE_URL`; Android usa URL web hospedada para concluir no navegador e permite novo login no app.
+- `package-lock.json` versionado e workflows usando `npm ci`.
 
 ## Supabase — estado verificado
 
-Projeto conectado: `moigudfkdovasmthsoty`, status `ACTIVE_HEALTHY`, PostgreSQL 17.
+Projeto: `moigudfkdovasmthsoty`, `ACTIVE_HEALTHY`, PostgreSQL 17.
 
 - 14 tabelas públicas, todas com RLS habilitado.
-- 15 migrations aplicadas no banco e 15 arquivos versionados na PR #21; os pares `version/name` coincidem com `supabase_migrations.schema_migrations`.
-- Bucket `verdeos-files` privado, limite de 10 MiB e políticas de Storage restritas a memberships/papéis do workspace.
-- Security Advisor: zero findings de segurança na consulta mais recente.
-- Migrations adicionais `20261206021859_protect_workspace_owner_invariant` e `20261206021941_allow_workspace_owner_cascade_delete` protegem `owner_id` e a membership do proprietário primário sem bloquear exclusão legítima em cascata.
-- Nenhum usuário, workspace, cliente ou objeto de teste ficou persistido no projeto.
+- 15 migrations aplicadas no banco e versionadas na PR #21; os pares `version/name` coincidem com `supabase_migrations.schema_migrations`.
+- Bucket `verdeos-files` privado, limite de 10 MiB, políticas de Storage escopadas por workspace e papel.
+- Security Advisor: zero findings de segurança na última consulta.
+- Migrations de propriedade impedem alteração direta de `owner_id` e remoção/rebaixamento da membership primária, sem bloquear exclusão legítima em cascata.
+- Nenhum usuário, workspace, cliente ou objeto de teste persistiu no projeto.
 
 ## Testes e evidências
 
-- `supabase/tests/security_baseline.sql`: **PASS** no projeto conectado.
-- `supabase/tests/tenant_isolation_transaction.sql`: **PASS** com três identidades sintéticas, dentro de transação revertida.
-- O teste transacional validou criação de workspace e membership owner, isolamento de leitura entre tenants, bloqueio de escrita cruzada, imutabilidade de `workspace_id`, isolamento de Storage, restrições do papel viewer, proteção do proprietário primário e exclusão em cascata.
+- `supabase/tests/security_baseline.sql`: **PASS**.
+- `supabase/tests/tenant_isolation_transaction.sql`: **PASS** com três identidades sintéticas e ROLLBACK completo.
+- Validado: criação de workspace/owner, isolamento entre tenants, bloqueio de escrita cruzada, imutabilidade de `workspace_id`, isolamento do Storage, papel viewer, proteção do proprietário primário e exclusão em cascata.
 - Consulta posterior confirmou zero fixtures persistidas em Auth, workspaces, clientes e Storage.
-- Testes unitários cobrem isolamento de namespace e capacidades básicas.
+- Testes unitários de namespace, papéis e redirects incluídos.
+
+## CI e deploy da main após o merge
+
+No commit `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`:
+- Build web e deploy GitHub Pages: **PASS** (run `47598246368`).
+- Validate VerdeOS: build web/testes passaram; build Android debug ainda estava em execução na última consulta (run `47598246380`).
+- VerdeOS Security: Gitleaks e npm audit passaram; CodeQL ainda estava em execução na última consulta (run `47598246449`).
+- Build APK Android separado ainda estava em execução na última consulta (run `47598246365`).
 
 ## Segurança e dependências
 
-- CodeQL e Gitleaks passaram nas execuções completas mais recentes observadas.
-- `npm audit --audit-level=high` não reportou advisories high/critical.
-- Permanecem três advisories moderados transitivos em `workbox-build` (`glob`/`minimatch`). Não foram aplicados overrides incompatíveis; acompanhar atualização upstream.
-- O lockfile foi gerado e versionado. Os workflows não geram lockfile temporário.
+- CodeQL, Gitleaks e `npm audit --audit-level=high` passaram na PR #21.
+- Permanecem três advisories moderados transitivos em Workbox (`glob`/`minimatch`); nenhum high/critical. Não aplicar overrides de major sem prova de compatibilidade.
+- Lockfile versionado; workflows não geram lockfile temporário.
 
-## Pendências reais para fechar a Fase 3
+## Ativação operacional pendente
 
-1. Confirmar no painel Supabase a Site URL, a allowlist de redirects compatível com `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/` e SMTP operacional.
-2. Validar ponta a ponta confirmação de e-mail e recuperação de senha com um endereço real, tanto no navegador quanto no Android. O projeto conectado não tinha usuários e não foi criado usuário real de teste.
-3. Concluir os workflows da cabeça atual da PR #21 e revisar os resultados finais de build web, testes, build Android, CodeQL, Gitleaks e npm audit.
-4. Retirar a PR de Draft, revisar o diff final e mesclar na `main` após todos os checks passarem.
+O conector Supabase disponível não expõe as configurações Auth/URL Configuration/SMTP. Antes de abrir cadastro a usuários reais:
 
-## Decisões e limites
+1. Authentication → URL Configuration → Site URL: `https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/`.
+2. Additional Redirect URLs: incluir essa URL e `http://localhost:5173/**`; evitar curingas amplos.
+3. Confirmar Email Provider habilitado e templates de confirmação/recuperação usando `{{ .ConfirmationURL }}`.
+4. Configurar SMTP próprio, guardando credenciais somente no Dashboard/Secrets.
+5. Testar confirmação e recuperação com endereço real em web e Android. No Android, o fluxo conclui no navegador hospedado e o usuário retorna ao app para login.
 
-- Não trabalhar diretamente na `main`; usar PR/branch.
-- Não expor secrets nem colocar `service_role` no cliente.
-- Não desativar RLS para facilitar testes.
-- Migrations aplicadas devem permanecer versionadas e nunca ser reaplicadas sem comparar o histórico.
-- Não iniciar Fase 4 antes de fechar a Fase 3.
-- O usuário autorizou a conclusão autônoma da Fase 3, incluindo ajustes necessários e merge quando a validação estiver aprovada. Alterações destrutivas ou serviços pagos continuam fora do escopo.
+O projeto não tinha usuários reais; portanto, esses fluxos de e-mail ainda não foram comprovados ponta a ponta. Não declarar cadastro público pronto antes desse teste.
 
 ## Próxima tarefa
 
-Aguardar os checks da cabeça atual da PR #21, corrigir qualquer falha, validar Auth redirects no painel Supabase quando possível e concluir a revisão/merge. Depois atualizar este arquivo com o SHA mesclado, resultados finais e estado da Fase 3.
+Concluir e registrar os workflows da `main` (Android debug, CodeQL e APK). Depois, finalizar a configuração Auth/SMTP no Supabase e validar e-mail real. Com isso, iniciar a Fase 4. Não iniciar sincronização cloud/offline antes das fases correspondentes.
