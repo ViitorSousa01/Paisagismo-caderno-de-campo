@@ -90,3 +90,8 @@ A integração de código define os redirects, mas o conector Supabase disponív
 5. Android usa fallback web hospedado para confirmação/recuperação; após concluir no navegador, o usuário abre o app e entra novamente. Deep link nativo ainda não faz parte desta entrega.
 
 Essa configuração é um requisito de ativação operacional, não uma alteração de schema. Não afirmar e-mail funcional em produção até validar com um endereço real.
+
+
+## Estado após integração — 2026-12-06
+
+A PR #21 foi mesclada por squash na `main` em `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`. A Fase 3 está concluída tecnicamente: cliente Auth/workspaces, isolamento local, 15 migrations reconciliadas, proteções RLS/Storage e testes transacionais passaram. A ativação pública permanece condicionada à configuração Site URL/redirect allowlist/SMTP no Dashboard Supabase e teste real de confirmação/recuperação. Não havia usuários reais no projeto.
