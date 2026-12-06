@@ -1,14 +1,14 @@
 {
-  "name": "Caderno de Campo — Paisagismo",
-  "short_name": "Caderno Verde",
-  "description": "Biblioteca técnica, fichas de campo e checklists de jardinagem.",
+  "name": "Arboris — Gestão de Paisagismo",
+  "short_name": "Arboris",
+  "description": "Gestão profissional de jardinagem, paisagismo, áreas verdes e manutenção.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4ed",
-  "theme_color": "#183b32",
+  "background_color": "#F7F8F4",
+  "theme_color": "#183C32",
   "icons": [
-    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

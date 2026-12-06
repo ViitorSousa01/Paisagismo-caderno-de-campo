@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'VerdeOS — Gestão de Paisagismo',
-        short_name: 'VerdeOS',
-        description: 'Gestão prática de áreas verdes, serviços e manutenção.',
+        name: 'Arboris — Gestão de Paisagismo',
+        short_name: 'Arboris',
+        description: 'Gestão profissional de áreas verdes, serviços e manutenção.',
         theme_color: '#173d32',
         background_color: '#f4f6f1',
         display: 'standalone',
