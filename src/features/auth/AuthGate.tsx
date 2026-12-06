@@ -71,7 +71,7 @@ function AuthPanel() {
           setNotice('Conta criada. Carregando seus espaços de trabalho…')
         }
       } else {
-        await sendPasswordReset(email, `${window.location.origin}${import.meta.env.BASE_URL}`)
+        await sendPasswordReset(email, window.location.origin)
         setNotice('Se o endereço estiver cadastrado, você receberá as instruções para redefinir a senha.')
       }
     } catch (cause) {
