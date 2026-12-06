@@ -1,134 +1,144 @@
-<!-- README principal do VerdeOS: visão geral, estado real e caminhos da documentação -->
+<!--
+  VerdeOS | GitHub project showcase
+  Keep every capability aligned with the implementation status documented in docs/estado-do-projeto.md.
+-->
 
-<p align="center">
-  <img src="./assets/verdeos-banner.svg" alt="VerdeOS — tecnologia para cuidar e gerir áreas verdes" width="100%" />
-</p>
+<div align="center">
 
-<h1 align="center">VerdeOS</h1>
+<img src="assets/verdeos-banner.svg" alt="VerdeOS — plataforma para operação e gestão de áreas verdes" width="100%" />
 
-<p align="center">
-  <strong>Gestão de jardinagem, paisagismo e manutenção de áreas verdes.</strong><br/>
-  Do planejamento à execução: informação organizada, histórico confiável e decisões melhores no campo.
-</p>
+<br/>
 
-<p align="center">
-  <a href="https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/">
-    <img src="https://img.shields.io/badge/ACESSAR-APLICA%C3%87%C3%83O-246b4a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Acessar aplicação" />
-  </a>
-  <a href="./docs/README.md">
-    <img src="https://img.shields.io/badge/DOCUMENTA%C3%87%C3%83O-CENTRAL-234e70?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Central de documentação" />
-  </a>
-</p>
+# VERDEOS
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-18-20232a?style=flat-square&logo=react" alt="React 18" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite" alt="Vite 6" />
-  <img src="https://img.shields.io/badge/PWA-Mobile%20first-5a8f3d?style=flat-square" alt="PWA mobile first" />
-  <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-d69e2e?style=flat-square" alt="Em desenvolvimento" />
-</p>
+### Gestão profissional de áreas verdes. Do campo à gestão.
+
+**Planeje melhor. Execute com método. Registre o que importa.**
+
+<br/>
+
+<a href="https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/">
+  <img src="https://img.shields.io/badge/ABRIR%20APLICA%C3%87%C3%83O-1F6B4F?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir aplicação" />
+</a>
+<a href="docs/README.md">
+  <img src="https://img.shields.io/badge/EXPLORAR%20DOCUMENTA%C3%87%C3%83O-183B35?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Explorar documentação" />
+</a>
+<a href="https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/issues">
+  <img src="https://img.shields.io/badge/IDEIAS%20E%20SUGEST%C3%95ES-344B46?style=for-the-badge&logo=github&logoColor=white" alt="Ideias e sugestões" />
+</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-D9A441?style=flat-square" alt="Em desenvolvimento" />
+<img src="https://img.shields.io/badge/WEB-REACT%20%2B%20TYPESCRIPT-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="React e TypeScript" />
+<img src="https://img.shields.io/badge/BUILD-VITE-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+<img src="https://img.shields.io/badge/APP-PWA-276749?style=flat-square" alt="PWA" />
+<img src="https://img.shields.io/badge/IDIOMA-PORTUGU%C3%8AS-27865B?style=flat-square" alt="Português" />
+
+</div>
 
 ---
 
-## 🌱 O que é o VerdeOS?
+## 🌿 Uma visão integrada do trabalho com áreas verdes
 
-O **VerdeOS** é um projeto de software para apoiar profissionais autônomos, equipes, empresas, condomínios e clubes na gestão de áreas verdes.
+O **VerdeOS** é uma plataforma em construção para organizar a operação de jardinagem, paisagismo e manutenção de áreas verdes. A ideia é conectar o planejamento à execução e transformar registros de campo em histórico útil para a tomada de decisão.
 
-A proposta é organizar o ciclo de trabalho em um só lugar:
+Não é apenas uma agenda de tarefas: a visão do produto reúne operação de campo, gestão de equipes e recursos, conhecimento técnico e acompanhamento de resultados.
 
-```mermaid
-flowchart LR
-    A[Conhecer a área] --> B[Planejar o serviço]
-    B --> C[Dimensionar recursos]
-    C --> D[Executar]
-    D --> E[Registrar evidências]
-    E --> F[Acompanhar resultados]
-    F --> B
-```
+<div align="center">
+  <img src="assets/verdeos-product-map.svg" alt="Visão do ecossistema VerdeOS: Campo, Gestão, Técnico e Inteligência" width="100%" />
+</div>
 
-O projeto começou como um caderno de campo digital e está evoluindo para uma plataforma operacional. A prioridade não é acumular telas: é reduzir retrabalho, evitar perda de informação, apoiar cálculos transparentes e construir um histórico útil.
+## ✦ O que o projeto reúne
 
-## ✨ Funcionalidades da versão pública
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌱 VerdeOS Campo</h3>
+      <p>O trabalho acontece no local: áreas, vistorias, ordens de serviço, diário, evidências e acompanhamento.</p>
+      <sub><strong>Direção do produto:</strong> uso móvel e operação com conectividade limitada.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📊 VerdeOS Gestão</h3>
+      <p>Organização de clientes, contratos, equipes, materiais, custos, produtividade e relatórios.</p>
+      <sub><strong>Direção do produto:</strong> visão operacional e administrativa integrada.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🪴 VerdeOS Técnico</h3>
+      <p>Referências de manejo, preparo do solo, plantio, irrigação, adubação, gramados e inspeções.</p>
+      <sub><strong>Direção do produto:</strong> conteúdo rastreável e apoio técnico responsável.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧭 VerdeOS Inteligência</h3>
+      <p>Apoio ao planejamento, estimativas e leitura de indicadores com premissas explícitas.</p>
+      <sub><strong>Direção do produto:</strong> decisões explicáveis, sem promessas automáticas.</sub>
+    </td>
+  </tr>
+</table>
 
-A branch `main` contém a aplicação web/PWA com armazenamento local.
+## 🖥️ Versão pública: o que já existe
 
-| Área | O que oferece |
+A branch `main` disponibiliza uma aplicação web/PWA com dados armazenados localmente no navegador.
+
+| Módulo | Recursos da versão pública |
 |---|---|
-| Painel | Visão geral de áreas, serviços, atrasos e rotinas |
-| Áreas verdes | Cadastro de jardins, canteiros, gramados e setores |
-| Ordens de serviço | Atividades, prazos, prioridade, horas e status |
-| Diário de campo | Observações, ações executadas e próximos passos |
-| Calculadoras | Estimativas de solo, grama, mudas, irrigação e orçamento |
-| Manutenção | Rotinas recorrentes e previsão de próxima execução |
-| Materiais | Quantidade, unidade, estoque mínimo e alertas |
-| Backup | Exportação e importação de dados em JSON |
-| Base técnica | Guias de preparo do solo, plantio, irrigação e gramados |
+| **Painel** | Visão geral de áreas, serviços, atrasos e rotinas |
+| **Áreas verdes** | Cadastro de jardins, canteiros, gramados e setores |
+| **Ordens de serviço** | Atividades, prioridades, prazos, horas e status |
+| **Diário de campo** | Observações, ações executadas e próximos passos |
+| **Calculadoras** | Estimativas de solo, grama, mudas, irrigação e orçamento |
+| **Manutenção** | Rotinas recorrentes e previsão de próxima execução |
+| **Materiais** | Quantidades, unidades, estoque mínimo e alertas |
+| **Backup** | Exportação e importação manual em JSON |
+| **Base técnica** | Guias de solo, plantio, irrigação, adubação e gramados |
 
-> **Importante:** esta tabela descreve a versão pública da branch `main`. Recursos de nuvem, autenticação e sincronização pertencem à evolução em desenvolvimento e não devem ser considerados liberados na versão pública.
+> **Transparência:** recursos de nuvem, autenticação, sincronização entre dispositivos e integrações nativas estão em evolução. Não são apresentados como funcionalidades prontas da versão pública.
 
-## 🧭 Evolução da plataforma
+## 🧩 Como o sistema está organizado
 
-A evolução técnica está sendo trabalhada em uma branch separada:
-
-[**Ver branch evolution/native-platform-foundation**](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/tree/evolution/native-platform-foundation)
-
-Essa frente inclui a fundação para:
-- Aplicativo Android com Capacitor.
-- Recursos nativos de câmera, localização e compartilhamento.
-- Backend Supabase/PostgreSQL.
-- Estrutura de workspaces e papéis de acesso.
-- Políticas de Row Level Security (RLS).
-- Preparação de sincronização e resolução de conflitos.
-
-Esses componentes ainda exigem validação integrada, testes em aparelhos reais e revisão de segurança antes de qualquer liberação ampla.
-
-## 🗺️ Mapa do produto
-
-| Frente | Objetivo |
-|---|---|
-| **VerdeOS Campo** | Áreas, vistorias, ordens, diário, fotos, GPS e execução offline |
-| **VerdeOS Gestão** | Clientes, contratos, equipes, custos, estoque, produtividade e relatórios |
-| **VerdeOS Técnico** | Catálogo de espécies, inspeções, manejo e calculadoras com referências |
-| **VerdeOS Inteligência** | Apoio ao planejamento com fontes, limites e dados verificáveis |
-
-Consulte o [roadmap e a visão do produto](./docs/visao-do-produto.md) para acompanhar prioridades e critérios de validação.
-
-## 🧱 Arquitetura em alto nível
-
-### Versão pública — branch `main`
+<div align="center">
 
 ```mermaid
 flowchart TB
-    U[Profissional de campo] --> P[Interface React + TypeScript]
-    P --> V[Vite / PWA]
-    V --> L[(Armazenamento local do navegador)]
-    P --> B[Backup JSON manual]
-    B --> X[Arquivo sob controle do usuário]
+    subgraph CAMPO["VERDEOS CAMPO"]
+      A["Áreas e setores"] --> B["Vistorias e ordens"]
+      B --> C["Execução e diário"]
+      C --> D["Histórico e evidências"]
+    end
+    subgraph GESTAO["VERDEOS GESTÃO"]
+      E["Clientes e contratos"] --> F["Equipes e recursos"]
+      F --> G["Custos e indicadores"]
+    end
+    subgraph CONHECIMENTO["CONHECIMENTO TÉCNICO"]
+      H["Guias e procedimentos"] --> I["Estimativas e planejamento"]
+    end
+    D --> G
+    I --> B
 ```
 
-### Fundação em evolução — branch `evolution/native-platform-foundation`
+</div>
 
-```mermaid
-flowchart TB
-    A[Aplicação React + TypeScript] --> C[Capacitor Android]
-    A --> S[Supabase Client]
-    C --> N[Câmera · GPS · Compartilhamento]
-    S --> AU[Supabase Auth]
-    S --> DB[(PostgreSQL)]
-    S --> ST[Storage privado]
-    DB --> R[RLS por workspace]
-```
+### Arquitetura atual e evolução
 
-A segunda arquitetura representa uma frente de desenvolvimento, não uma declaração de que todos os serviços estão ativos ou prontos para produção. Consulte [Arquitetura e evolução](./docs/arquitetura.md).
+| Camada | Situação |
+|---|---|
+| Aplicação web React + TypeScript + Vite | **Versão pública** |
+| Armazenamento local e backup JSON manual | **Versão pública** |
+| Capacitor para Android | Em evolução |
+| Supabase / PostgreSQL / autenticação | Em evolução |
+| Isolamento por workspace e políticas RLS | Em evolução e sujeito a testes |
+| Sincronização offline e resolução de conflitos | Requer implementação e validação |
 
-## 🚀 Executar localmente
+A arquitetura completa, os limites conhecidos e os bloqueios estão descritos em [Estado do projeto](docs/estado-do-projeto.md) e [Arquitetura](docs/arquitetura.md).
 
-**Requisitos**
-- Node.js 20 ou superior.
-- npm.
-- Git.
+## 🚀 Experimente ou execute localmente
 
-**Instalação**
+**Aplicação publicada:** [viitorsousa01.github.io/Paisagismo-caderno-de-campo](https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/)
+
+**Ambiente de desenvolvimento**
+
 ```bash
 git clone https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo.git
 cd Paisagismo-caderno-de-campo
@@ -136,74 +146,60 @@ npm install
 npm run dev
 ```
 
-**Verificação de produção**
+**Build de produção**
+
 ```bash
 npm run build
 npm run preview
 ```
 
-A aplicação de desenvolvimento será disponibilizada pelo Vite no endereço local informado no terminal.
+Requisitos: Node.js 20 ou superior e npm.
 
-## 📱 Aplicação e publicação
+## 📚 Central de conhecimento
 
-- **Aplicação pública:** [GitHub Pages](https://viitorsousa01.github.io/Paisagismo-caderno-de-campo/).
-- **Publicação web:** workflow `Build and deploy VerdeOS`.
-- **Validação:** workflow `Validate VerdeOS`.
-- **Android:** a geração de APK está sendo trabalhada na branch de evolução; APK de depuração não equivale a uma versão pronta para Play Store.
+A documentação foi organizada para servir tanto a quem utiliza o projeto quanto a quem contribui para seu desenvolvimento.
 
-Consulte o [guia de instalação e desenvolvimento](./docs/guia-de-desenvolvimento.md).
-
-## 🔐 Dados, segurança e privacidade
-
-Na versão pública da branch `main`, os registros ficam no armazenamento local do navegador. Eles não são sincronizados automaticamente entre aparelhos.
-
-- Faça backup JSON regularmente e guarde uma cópia fora do dispositivo.
-- Limpar dados do navegador pode apagar registros locais.
-- Não insira senhas, documentos pessoais ou informações sensíveis de clientes.
-- GPS e câmera devem ser usados somente com ação e permissão explícitas.
-- Chaves administrativas e segredos nunca devem ser incluídos no frontend.
-
-Leia a [documentação de segurança e privacidade](./docs/seguranca-e-privacidade.md) antes de usar o projeto com dados reais.
-
-## 📚 Documentação
-
-| Documento | Conteúdo |
+| Documento | Para que serve |
 |---|---|
-| [Central de documentação](./docs/README.md) | Índice de todos os guias e referências |
-| [Estado do projeto](./docs/estado-do-projeto.md) | O que está pronto, em evolução e pendente |
-| [Visão do produto](./docs/visao-do-produto.md) | Público, problemas, princípios e roadmap |
-| [Arquitetura](./docs/arquitetura.md) | Componentes atuais e arquitetura em evolução |
-| [Segurança e privacidade](./docs/seguranca-e-privacidade.md) | Dados, ameaças, controles e critérios de liberação |
-| [Desenvolvimento](./docs/guia-de-desenvolvimento.md) | Instalação, comandos e fluxo de contribuição |
-| [Preparo do solo](./docs/preparo-do-solo.md) | Avaliação e preparo do solo |
-| [Plantio e espaçamento](./docs/plantio-e-espacamento.md) | Implantação e distribuição de plantas |
-| [Irrigação e adubação](./docs/irrigacao-e-adubacao.md) | Manejo hídrico e nutricional |
-| [Gramados](./docs/gramados.md) | Implantação e manutenção de gramados |
-| [Checklist de implantação](./checklists/implantacao-de-canteiro.md) | Conferência de execução |
-| [Checklist de manutenção](./checklists/manutencao-semanal.md) | Rotina de acompanhamento |
-| [Exercício de diagnóstico](./exercicios/01-diagnostico-de-canteiro.md) | Estudo prático de observação |
+| [📌 Estado do projeto](docs/estado-do-projeto.md) | Distingue o que está implementado, em evolução e pendente |
+| [🧭 Visão do produto e roadmap](docs/visao-do-produto.md) | Objetivos, público e prioridades |
+| [🏗️ Arquitetura](docs/arquitetura.md) | Organização técnica e evolução planejada |
+| [🔐 Segurança e privacidade](docs/seguranca-e-privacidade.md) | Dados, riscos e critérios de liberação |
+| [🛠️ Guia de desenvolvimento](docs/guia-de-desenvolvimento.md) | Instalação, comandos e contribuição |
+| [🌱 Preparo do solo](docs/preparo-do-solo.md) | Avaliação e preparo |
+| [🪴 Plantio e espaçamento](docs/plantio-e-espacamento.md) | Implantação e distribuição de plantas |
+| [💧 Irrigação e adubação](docs/irrigacao-e-adubacao.md) | Manejo hídrico e nutricional |
+| [⚽ Gramados](docs/gramados.md) | Implantação e manutenção |
+| [✅ Checklists](checklists/) | Conferências de implantação e manutenção |
+| [📖 Índice completo](docs/README.md) | Navegação por toda a documentação |
 
-## 🧪 Qualidade e critérios de aceite
+## 🛡️ Segurança, dados e responsabilidade
 
-Uma funcionalidade só deve ser considerada concluída quando:
-1. Resolve um problema operacional identificável.
-2. Funciona em telas pequenas e em condições reais de campo.
-3. Valida entradas e apresenta erros compreensíveis.
-4. Não perde nem sobrescreve dados silenciosamente.
-5. Tem documentação e testes proporcionais ao risco.
-6. Respeita privacidade, permissões e isolamento de dados.
+Na versão pública, os dados permanecem no armazenamento local do navegador. Eles não são sincronizados automaticamente entre aparelhos.
 
-## 🤝 Contribuição e sugestões
+- Exporte backups JSON e mantenha cópias fora do dispositivo.
+- Limpar os dados do navegador pode apagar os registros locais.
+- Não utilize a versão pública para armazenar senhas ou dados pessoais sensíveis.
+- Permissões de câmera e localização devem ser explícitas e justificadas.
+- Segredos administrativos nunca devem ser incluídos no código do frontend.
 
-Sugestões, relatos de falhas e melhorias são bem-vindos por meio das [Issues](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/issues). Ao relatar um problema, informe:
-- O que tentou fazer.
-- O que esperava que acontecesse.
-- O que aconteceu de fato.
-- Navegador/aparelho e versão, quando relevante.
-- Passos para reproduzir, sem incluir dados pessoais.
+Estimativas e calculadoras são ferramentas de apoio. Não substituem medição em campo, projeto, rótulos de produtos, normas ou orientação de profissional habilitado.
 
-## 📌 Estado e responsabilidade
+Consulte [Segurança e privacidade](docs/seguranca-e-privacidade.md).
 
-O VerdeOS é um projeto em desenvolvimento. Estimativas e calculadoras apoiam o planejamento, mas não substituem medição, projeto, rótulo de produto, legislação ou orientação de profissional habilitado.
+## 🤝 Construído com foco na realidade do campo
 
-**Diretriz do projeto:** primeiro confiabilidade, segurança e utilidade em campo; depois expansão de funcionalidades.
+O VerdeOS busca aproximar tecnologia e rotina profissional: manutenção de jardins, implantação de canteiros, gramados, irrigação, materiais, equipes e acompanhamento de serviços.
+
+Sugestões e relatos são bem-vindos em [Issues](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/issues). Ao relatar um problema, descreva o cenário, o resultado esperado e os passos para reproduzi-lo — sem incluir dados pessoais.
+
+---
+
+<div align="center">
+
+**VERDEOS**  
+*Organização para o campo. Clareza para a gestão.*
+
+<sub>Projeto independente em desenvolvimento · Brasil</sub>
+
+</div>
