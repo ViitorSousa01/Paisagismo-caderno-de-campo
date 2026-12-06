@@ -76,5 +76,8 @@ Os limites e preços precisam ser validados com jardineiros e empresas antes de 
 - Fotos privadas por padrão, acesso limitado ao workspace.
 - Política de privacidade, termos, exclusão/exportação de dados e retenção antes de produção.
 
+## Auditoria e estado de segurança
+Consulte [Auditoria operacional do banco Supabase](./auditoria-banco-supabase.md) para o estado real de RLS, privilégios, funções, constraints e migrações. A auditoria encontrou e corrigiu privilégios excessivos de tabela e bloqueou alterações de `workspace_id`; os testes multiusuário e a revisão independente continuam pendentes.
+
 ## Estado atual
 O app publicado é um MVP PWA com armazenamento local. A configuração Capacitor e workflow de APK já existem, mas o APK ainda precisa de build validado. Esta documentação descreve a evolução planejada; não significa que autenticação, sincronização ou pagamentos já estejam ativos.
