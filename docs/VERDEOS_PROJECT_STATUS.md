@@ -22,7 +22,7 @@ Ciclo operacional: cadastrar local e área → inspecionar → planejar → prog
 - `main` preserva a versão pública React + TypeScript + Vite; a PR #21 em branch isolada adiciona Supabase Auth, seleção de workspace e isolamento local por usuário/workspace.
 - A aplicação pública contém painel, áreas verdes, ordens de serviço, diário de campo, calculadoras, rotinas, materiais e backup/restauração JSON.
 - A fundação Android/Capacitor e a integração Supabase estão em validação na PR #21; ainda não foram incorporadas à `main`.
-- O projeto Supabase conectado está ativo. Foram observadas 14 tabelas públicas, todas com RLS habilitado, 13 migrations aplicadas e versionadas na PR #21 com os mesmos pares `version/name`, bucket privado `verdeos-files` e zero registros nas tabelas públicas no momento da consulta.
+- O projeto Supabase conectado está ativo. Foram observadas 14 tabelas públicas, todas com RLS habilitado, 15 migrations aplicadas e versionadas na PR #21 com os mesmos pares `version/name`, bucket privado `verdeos-files` e zero registros nas tabelas públicas no momento da consulta.
 - Supabase Security Advisor não retornou findings nas consultas realizadas. As políticas RLS estão presentes nas 14 tabelas públicas; ainda faltam testes de isolamento com duas identidades.
 - O banco ativo e as migrations da PR #21 foram reconciliados por versão/nome; a suíte estrutural de segurança retornou PASS. O schema ainda precisa de testes de autorização com identidades isoladas.
 
@@ -265,11 +265,11 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - PR #21 continua aberta em Draft, base `main`, branch `security/phase-3-core-auth-workspaces`; head consultado `2b26b1db263837944950a65cfd491f615e06fc80` (13 commits à frente, 0 atrás).
 - Workflows Validate VerdeOS (`47596657541`) e VerdeOS Security (`47596657525`) concluíram com sucesso no head consultado. Build web, testes e build Android foram aprovados; CodeQL, Gitleaks e auditoria npm sem high/critical também passaram.
 - O relatório npm ainda contém três advisories moderados transitivos em Workbox; não foram ignorados nem corrigidos com overrides sem prova de compatibilidade.
-- A lista do Supabase confirmou 13 migrations aplicadas e os mesmos 13 pares versão/nome versionados na PR. A suíte estrutural executada no banco retornou `VerdeOS security baseline: PASS`; Security Advisor sem findings.
+- A lista do Supabase confirmou 15 migrations aplicadas e os mesmos 15 pares versão/nome versionados na PR. A suíte estrutural executada no banco retornou `VerdeOS security baseline: PASS`; Security Advisor sem findings.
 - O bucket `verdeos-files` é privado; as quatro políticas de Storage para usuários autenticados foram conferidas. Ainda falta teste de autorização real com duas identidades.
 - A aplicação usa `emailRedirectTo` explícito em cadastro e recuperação; web respeita o base path e Android usa URL web hospedada para concluir o fluxo no navegador. O painel Supabase ainda precisa ter Site URL/redirect allowlist compatíveis e SMTP operacional verificados.
-- Não há usuários nem dados operacionais no projeto conectado. Não foram criadas contas de teste ou registros persistentes. Testes positivos/negativos com duas identidades seguem pendentes por falta de ambiente isolado; branches Supabase não foram criadas porque podem gerar custo.
-- O lockfile foi gerado no CI e preservado em artifact, mas não está versionado; workflows ainda o geram temporariamente.
+- Não há usuários nem dados operacionais no projeto conectado. Não foram criadas contas de teste ou registros persistentes. Testes transacionais positivos/negativos com três identidades sintéticas passaram em transação revertida; não foram criadas contas persistentes.
+- O `package-lock.json` foi gerado no CI e está versionado. Os workflows agora usam `npm ci` sem gerar lockfile temporário.
 - Conclusão: Fase 3 permanece em validação operacional. Código e CI estão aprovados; antes de encerrar faltam confirmação do painel de Auth/SMTP/redirects, teste ponta a ponta de confirmação/reset e isolamento Storage/RLS em ambiente de teste, além de lockfile versionado.
 
 
@@ -278,3 +278,11 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - Executado `supabase/tests/tenant_isolation_transaction.sql` no banco conectado. Duas identidades sintéticas foram criadas apenas dentro de uma transação e revertidas com `ROLLBACK`.
 - Resultado: `VerdeOS tenant and Storage isolation transaction test: PASS (all fixtures rolled back)`. O teste validou workspace_type vindo dos metadados de cadastro, associação owner pelo trigger, leitura entre tenants, bloqueio de insert cruzado, imutabilidade de workspace_id, isolamento do bucket privado e bloqueio de escrita/upload para viewer.
 - Consulta posterior confirmou zero usuários, workspaces e clientes de teste persistidos.
+
+
+## Hardening adicional de propriedade — 2026-12-06
+
+- Corrigido o risco de o proprietário transferir `workspaces.owner_id` diretamente ou remover/rebaixar a própria membership primária.
+- Aplicadas e versionadas as migrations `20261206021859_protect_workspace_owner_invariant` e `20261206021941_allow_workspace_owner_cascade_delete`.
+- O teste transacional ampliado validou bloqueio de transferência, remoção e rebaixamento do proprietário, além da exclusão normal do workspace com cascata.
+- Resultado: `VerdeOS tenant, ownership and Storage isolation test: PASS (all fixtures rolled back)`. Consulta posterior confirmou zero usuários, workspaces, clientes e objetos Storage de teste persistidos.

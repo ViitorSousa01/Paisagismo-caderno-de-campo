@@ -110,6 +110,11 @@ begin
     raise exception 'Expected four authenticated workspace-scoped Storage policies';
   end if;
 
+  if not exists (select 1 from pg_trigger where tgrelid = 'public.workspaces'::regclass and tgname = 'prevent_workspace_owner_change' and not tgisinternal)
+     or not exists (select 1 from pg_trigger where tgrelid = 'public.workspace_members'::regclass and tgname = 'prevent_primary_owner_membership_change' and not tgisinternal) then
+    raise exception 'Primary workspace owner protections are missing';
+  end if;
+
   if exists (
     select 1
     from pg_proc p
