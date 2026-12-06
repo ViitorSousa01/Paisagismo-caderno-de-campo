@@ -74,6 +74,7 @@ O comando `npm audit --audit-level=high` encontrou **6 advisories no grafo de de
 
 - Atualização proposta de `@capacitor/core`, `@capacitor/android` e `@capacitor/cli` para a mesma versão 8.6.3.
 - Atualização do pipeline para Node.js 22 e Java 21, requisitos compatíveis com a linha Capacitor 8.
+- Override estritamente escopado a `@capacitor/cli` para `tar@8.1.3`; a CLI 8 usa a API nomeada `extract`, que é documentada na API atual do tar. A compatibilidade só será aceita se `cap add`, `cap sync` e o build Android passarem no CI.
 - Remoção de opção antiga de configuração que não existe mais nos tipos do Capacitor 8.
 - Lockfile gerado temporariamente no CI para análise; será versionado somente após validar o grafo e os builds.
 
