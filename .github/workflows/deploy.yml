@@ -38,6 +38,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Build app
+        env:
+          VITE_SUPABASE_URL: https://moigudfkdovasmthsoty.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__2aaT-bhDL95FIg02iRmhg_xgoHd2iy
         run: npm run build
       - name: Upload site
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
