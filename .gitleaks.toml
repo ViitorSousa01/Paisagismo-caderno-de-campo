@@ -3,8 +3,11 @@ title = "Arboris secret scanning configuration"
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Supabase publishable API keys are public client identifiers, not secrets."
-stopwords = [
-  '''sb_publishable_'''
-]
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Supabase publishable API keys are public client identifiers, not secrets."
+  stopwords = [
+    '''sb_publishable_'''
+  ]
