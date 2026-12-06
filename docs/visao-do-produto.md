@@ -1,116 +1,102 @@
 # Visão do produto — VerdeOS
 
-## Problema que queremos resolver
+## 1. Propósito
 
-A manutenção de áreas verdes é frequentemente administrada com informação fragmentada: ordens passadas verbalmente, medidas anotadas em papel, compras calculadas de cabeça, rotinas que dependem da memória e histórico que desaparece quando muda o profissional responsável.
+O VerdeOS é uma plataforma de operação e gestão para jardinagem, paisagismo e manutenção de áreas verdes.
 
-Isso cria custos reais:
+O objetivo é ajudar profissionais autônomos, pequenas empresas, condomínios, clubes e equipes a organizar o trabalho desde a vistoria até o histórico de execução.
 
-- Serviço repetido porque o que foi feito não ficou registrado.
-- Compra excessiva ou insuficiente de terra, grama, mudas e insumos.
-- Falhas de irrigação e manutenção percebidas tarde.
-- Dificuldade para demonstrar o que foi executado.
-- Conhecimento técnico concentrado em uma pessoa e perdido na troca de equipe.
+**Ciclo central:** conhecer a área → planejar → dimensionar → executar → registrar → acompanhar.
+
+## 2. Problemas que queremos resolver
+
+- Ordens transmitidas verbalmente e sem histórico.
+- Medidas e estimativas anotadas em lugares diferentes.
+- Compra excessiva ou insuficiente de materiais.
+- Rotinas que dependem exclusivamente da memória.
+- Dificuldade de comprovar serviços executados.
+- Falta de continuidade quando muda o profissional responsável.
 - Orçamentos sem composição clara de horas, materiais e custos indiretos.
 
-O VerdeOS quer transformar o trabalho de campo em um processo rastreável, simples e mensurável.
+O produto deve reduzir retrabalho e melhorar a qualidade da informação, sem criar burocracia desnecessária para quem está no campo.
 
-## Para quem
+## 3. Público e contexto de uso
 
-1. Jardineiros autônomos que precisam organizar clientes, áreas e serviços.
-2. Pequenas empresas de jardinagem e paisagismo que coordenam equipes.
-3. Condomínios, clubes e gestores de áreas verdes que precisam de histórico de manutenção.
-4. Profissionais em formação que querem documentar procedimentos e aprender com resultados.
+1. Jardineiros autônomos que organizam seus próprios clientes e serviços.
+2. Pequenas empresas que coordenam profissionais e equipes.
+3. Condomínios, clubes e gestores de áreas verdes.
+4. Profissionais em formação que precisam documentar procedimentos e resultados.
 
-## Princípio de produto
+A interface deve funcionar em telas pequenas, com ações rápidas e tolerância a conexão instável.
 
-O fluxo central é:
+## 4. Frentes do produto
 
-1. **Conhecer a área:** cadastro, dimensões, luminosidade, irrigação e observações.
-2. **Planejar o serviço:** ordem, prioridade, prazo, tempo estimado e materiais.
-3. **Dimensionar:** estimativas de quantidades e composição de custos.
-4. **Executar:** registrar observações, ação e responsável.
-5. **Acompanhar:** rotinas recorrentes, vencimentos e ocorrências.
-6. **Comprovar:** histórico, fotos autorizadas, relatórios e exportação.
+### VerdeOS Campo
+Cadastro de áreas, vistorias, ordens, diário, fotos, localização opcional, execução e operação offline.
 
-## O que a versão inicial já entrega
+### VerdeOS Gestão
+Clientes, contratos, locais, equipes, materiais, custos, produtividade, aprovações e relatórios.
 
-- Cadastro local de áreas verdes.
-- Ordens de serviço com prazo, prioridade e status.
-- Diário de campo estruturado.
-- Calculadoras básicas de materiais, irrigação e orçamento.
-- Plano de manutenção recorrente.
-- Controle simples de estoque e alerta de mínimo.
-- Backup e restauração em JSON.
-- Interface responsiva e instalação PWA.
+### VerdeOS Técnico
+Calculadoras, inspeções, catálogo de espécies, planos de manejo e referências técnicas contextualizadas.
 
-## Próximas entregas prioritárias
+### VerdeOS Inteligência
+Apoio ao planejamento e análise, com explicação das fontes, premissas, limites e incertezas. Não substitui responsável técnico.
 
-### P0 — confiabilidade operacional
+## 5. Estado da entrega
 
-- Testes automatizados das fórmulas e dos fluxos de dados.
-- Edição de cadastros e ordens, além de exclusão.
-- Registro de consumo de material vinculado a uma ordem.
-- Histórico de alterações e trilha de execução.
-- Exportação de relatório de serviço em PDF.
-- Melhorias de acessibilidade e validação de formulários.
+A versão pública na branch `main` oferece uma aplicação web/PWA local-first com painel, áreas, ordens, diário, calculadoras, rotinas, materiais e backup JSON.
 
-### P1 — inteligência de manutenção
+A branch `evolution/native-platform-foundation` prepara a fundação Android/Capacitor e Supabase. Autenticação, sincronização, isolamento multiusuário e uso empresarial amplo continuam condicionados a testes e revisão.
 
-- Agenda visual semanal/mensal.
-- Plano de manejo por tipo de área e sazonalidade, sem calendário universal.
-- Registro fotográfico antes/depois com armazenamento local adequado.
-- Comparação da evolução de uma área por visitas.
-- Fichas de inspeção para gramados, irrigação, árvores e canteiros.
-- Indicadores de produtividade: horas, custo estimado e recorrência de ocorrências.
+Consulte [Estado do projeto](./estado-do-projeto.md) para a matriz atualizada de capacidades.
 
-### P2 — trabalho em equipe
+## 6. Roadmap por prioridade
 
-- Contas, permissões e múltiplos usuários.
-- Sincronização segura entre dispositivos.
-- Atribuição de ordens a profissionais.
-- Aprovação de serviços e registro de evidências.
-- Relatórios por cliente, condomínio, setor ou contrato.
+### P0 — Integridade e confiabilidade
+- Testes automatizados de cálculos e fluxos de dados.
+- Edição e exclusão com confirmação e proteção contra perda.
+- Backup, restauração e migração verificáveis.
+- Tratamento consistente de erros e estados vazios.
+- Acessibilidade, responsividade e validação de formulários.
 
-### P3 — dados e inteligência
+### P1 — Experiência de campo
+- Agenda visual e rotinas recorrentes mais completas.
+- Inspeções específicas para gramados, irrigação, árvores e canteiros.
+- Registro fotográfico antes/depois.
+- Relatórios de serviço exportáveis.
+- Histórico de evolução por área.
 
-- Catálogo de espécies com fontes, porte, exigências e alertas contextualizados.
-- Recomendações de manejo com transparência de fonte e limites.
-- Histórico climático integrado, quando houver fonte confiável e localização autorizada.
-- Planejamento de irrigação apoiado por medições reais.
-- Análise de custos e consumo por área ao longo do tempo.
+### P2 — Gestão e equipes
+- Clientes, contratos e múltiplos locais.
+- Membros, atribuição de ordens e papéis.
+- Custos, consumo de materiais e produtividade.
+- Aprovação de serviços e relatórios por contrato.
 
-## Regras para não criar um produto perigoso
+### P3 — Inteligência técnica
+- Catálogo de espécies com fontes e critérios.
+- Recomendações contextualizadas e explicáveis.
+- Planejamento hídrico apoiado por medições reais.
+- Histórico climático apenas com fonte confiável e localização autorizada.
 
-- Não diagnosticar pragas, doenças ou deficiência nutricional apenas por uma foto ou sintoma isolado.
-- Não recomendar dose de fertilizante ou defensivo sem espécie, produto, rótulo, contexto e orientação adequada.
-- Não tratar estimativa de irrigação como projeto hidráulico.
+## 7. Regras de responsabilidade técnica
+
+- Não diagnosticar pragas, doenças ou deficiência nutricional apenas por foto.
+- Não indicar dose de fertilizante ou defensivo sem produto, rótulo, contexto e orientação adequada.
+- Não apresentar estimativa de irrigação como projeto hidráulico.
 - Não substituir responsável técnico, normas, legislação ou treinamento.
-- Não coletar localização, fotos ou dados de clientes sem consentimento.
-- Toda recomendação técnica deve mostrar origem, contexto e incerteza.
+- Toda recomendação deve mostrar origem, contexto, limites e dados ausentes.
+- Fotos, coordenadas e dados de clientes exigem finalidade clara e consentimento.
 
-## Arquitetura atual
+## 8. Como avaliar uma nova funcionalidade
 
-- React + TypeScript + Vite.
-- PWA para instalação e cache da interface.
-- Armazenamento local no navegador.
-- Exportação/importação JSON para backup manual.
-- GitHub como fonte do código e da documentação técnica.
-- GitHub Actions para build e publicação no Pages.
+Antes de desenvolver, responder:
+1. Qual problema operacional ela resolve?
+2. Quem vai utilizá-la e em qual etapa do serviço?
+3. Quais dados são realmente necessários?
+4. Como o usuário confere o resultado?
+5. O que acontece se faltar informação ou conexão?
+6. Qual risco existe de perda, exposição ou cálculo incorreto?
+7. Como será testada e documentada?
 
-### Limite importante
-
-O armazenamento local não sincroniza entre aparelhos, não oferece acesso compartilhado e não é backup automático. A arquitetura foi escolhida para entregar uma primeira ferramenta sem exigir servidor ou custos de hospedagem. Sincronização multiusuário exige backend, autenticação, regras de acesso, política de privacidade e cópias de segurança.
-
-## Como validar se o produto está resolvendo problemas reais
-
-Cada nova função deve responder a uma pergunta operacional:
-
-- Evita qual erro ou retrabalho?
-- Quem vai usar e em que momento do serviço?
-- Qual dado precisa ser registrado?
-- Como o usuário confere se o resultado está correto?
-- O que acontece quando não há informação suficiente?
-- A função economiza tempo ou apenas adiciona preenchimento?
-
-A prioridade é utilidade em campo, inclusive em telas pequenas, com luvas, conexão ruim e pouco tempo para registrar.
+A prioridade é utilidade em campo, confiabilidade e segurança. Novas funções não devem aumentar o número de etapas sem benefício claro.

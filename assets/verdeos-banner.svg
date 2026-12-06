@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">VerdeOS — gestão de áreas verdes</title>
+  <desc id="desc">Banner em verde profundo com linhas topográficas, folhas estilizadas e elementos de planejamento técnico.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102c24"/>
+      <stop offset=".55" stop-color="#17483a"/>
+      <stop offset="1" stop-color="#0c2630"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d1fae5"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#d1fae5" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1400" height="420" rx="28" fill="url(#grid)"/>
+  <g fill="none" stroke="#a7f3d0" stroke-opacity=".17" stroke-width="2">
+    <path d="M-70 320C100 170 220 420 410 270S730 100 920 230s300 170 560-10"/>
+    <path d="M-70 355C100 205 220 455 410 305S730 135 920 265s300 170 560-10"/>
+    <path d="M-70 390C100 240 220 490 410 340S730 170 920 300s300 170 560-10"/>
+  </g>
+  <g transform="translate(1040 75)" opacity=".96">
+    <path d="M112 245C5 190 8 70 112 15c75 66 82 166 0 230Z" fill="url(#leaf)"/>
+    <path d="M112 245C117 150 112 78 112 15" fill="none" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M112 245C215 205 263 110 195 35c-87 30-129 117-83 210Z" fill="#6ee7b7" opacity=".84"/>
+    <path d="M112 245C145 160 172 95 195 35" fill="none" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M112 245v55" stroke="#d1fae5" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="112" cy="310" r="7" fill="#d1fae5"/>
+  </g>
+  <g fill="#ecfdf5" font-family="Arial, Helvetica, sans-serif">
+    <text x="105" y="125" font-size="22" letter-spacing="7" fill="#a7f3d0">CAMPO · PLANEJAMENTO · GESTÃO</text>
+    <text x="100" y="215" font-size="76" font-weight="700">VerdeOS</text>
+    <text x="105" y="265" font-size="27" fill="#d1fae5">Tecnologia para cuidar e gerir áreas verdes.</text>
+    <text x="107" y="325" font-size="17" letter-spacing="2" fill="#a7c9ba">JARDINAGEM  /  PAISAGISMO  /  MANUTENÇÃO</text>
+  </g>
+  <g transform="translate(1250 292)" fill="none" stroke="#a7f3d0" stroke-width="3" opacity=".8">
+    <circle r="34"/>
+    <path d="M-13 0h26M0-13v26M-22-22l44 44"/>
+  </g>
+</svg>
