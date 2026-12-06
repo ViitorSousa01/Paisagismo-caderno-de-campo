@@ -77,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           workspace_name: input.workspaceName?.trim() || undefined,
           workspace_type: input.workspaceType ?? 'individual',
         },
+        emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
       },
     })
     if (error) throw error
