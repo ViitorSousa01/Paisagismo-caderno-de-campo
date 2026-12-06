@@ -4,14 +4,14 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, refactor/architecture]
 
 permissions:
   contents: read
 
 jobs:
   web-build:
-    name: Web production build
+    name: Web tests and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,6 +22,7 @@ jobs:
       - name: Generate lockfile until it is committed
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
+      - run: npm test
       - run: npm run build
 
   android-debug:
@@ -40,6 +41,7 @@ jobs:
       - name: Generate lockfile until it is committed
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
           CAPACITOR_BUILD: '1'
