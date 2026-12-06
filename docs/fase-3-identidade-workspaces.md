@@ -39,7 +39,7 @@
 - [x] Dados globais antigos preservados e exportáveis, sem migração automática.
 - [x] Capacidades de papel explicitadas em helper (não substituem RLS).
 - [x] Build web, typecheck e testes unitários aprovados em CI (execução `47596222356`).
-- [ ] Build Android da execução mais recente; execução anterior na mesma branch passou.
+- [x] Build Android debug passou na execução `47596222356`.
 - [ ] Testes de isolamento positivos e negativos com duas identidades em ambiente de teste.
 - [ ] Reconciliação das migrations aplicadas com arquivos versionados.
 - [ ] Validação de Auth/redirects/Storage em preview e Android.

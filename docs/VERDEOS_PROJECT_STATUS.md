@@ -246,7 +246,7 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 - Testes unitários cobrem namespace e capacidades básicas.
 - Build web, typecheck e testes unitários passaram na execução `47596222356`.
 - CodeQL, Gitleaks e auditoria npm sem advisories high/critical passaram na execução `47596222319`. Permanecem três advisories moderados transitivos em Workbox.
-- Build Android da execução mais recente ainda está em andamento; um build Android anterior na mesma branch passou.
+- Build Android debug, build web e testes unitários passaram na execução `47596222356`.
 - O lockfile ainda é gerado temporariamente no CI e não está versionado.
 
 ### Critérios ainda pendentes para encerrar a Fase 3
