@@ -17,6 +17,18 @@ npm install
 
 > O repositório ainda não possui lockfile versionado na `main`. Até a inclusão de um `package-lock.json` revisado, `npm install` resolve versões conforme os intervalos declarados. Os workflows geram um lockfile temporário no runner e executam `npm ci`; isso é uma mitigação transitória, não substitui versionar o lockfile.
 
+## Configurar autenticação Supabase
+
+O aplicativo precisa das duas variáveis públicas do projeto para inicializar o login. Copie o modelo e preencha com a URL do projeto e a chave **publishable** obtidas no painel Supabase (Connect ou Settings > API Keys):
+
+```bash
+cp .env.example .env.local
+```
+
+No arquivo `.env.local`, preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. A chave publishable é própria para clientes web/mobile e fica visível no bundle; nunca use `service_role` ou uma chave `sb_secret_*` no aplicativo.
+
+Os workflows de Android, validação e publicação web recebem a configuração pública do projeto durante o build. O script `prebuild` agora interrompe a compilação se essas variáveis estiverem ausentes ou inválidas, evitando gerar outro APK sem autenticação.
+
 ## Executar em desenvolvimento
 
 ```bash
