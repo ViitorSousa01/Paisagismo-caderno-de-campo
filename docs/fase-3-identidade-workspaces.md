@@ -59,12 +59,12 @@
 
 ## Atualização de continuidade — 2026-12-06
 
-- A PR #21 contém 13 migrations versionadas; a consulta a `supabase_migrations.schema_migrations` retornou exatamente os mesmos 13 pares de versão/nome.
+- A PR #21 contém 15 migrations versionadas; a consulta a `supabase_migrations.schema_migrations` retornou exatamente os mesmos 15 pares de versão/nome.
 - A suíte estrutural `supabase/tests/security_baseline.sql` foi executada no projeto Supabase conectado e retornou `VerdeOS security baseline: PASS`.
 - Supabase Security Advisor: zero findings de segurança na consulta mais recente; políticas públicas e bucket privado foram verificados. Isso não equivale a pentest nem a testes com duas contas reais.
 - CI da cabeça `2b26b1db263837944950a65cfd491f615e06fc80`: Validate VerdeOS e VerdeOS Security concluíram com sucesso. Build web, testes e build Android passaram; CodeQL, Gitleaks e auditoria npm sem high/critical também passaram.
 - A auditoria npm usa `--audit-level=high`: não há advisories high/critical, mas o relatório contém três advisories moderados transitivos em `workbox-build` (`glob`/`minimatch`). Não foi aplicado override sem compatibilidade confirmada.
-- O lockfile foi gerado no CI e preservado como artifact para inspeção, mas ainda não está versionado. CI continua gerando-o temporariamente; isso permanece como dívida de reprodutibilidade.
+- O `package-lock.json` está versionado; os workflows usam `npm ci` sem gerar lockfile temporário.
 - Corrigido o redirect de confirmação de cadastro e recuperação de senha: web respeita `BASE_URL`; Android usa o endereço web hospedado, concluindo confirmação/reset no navegador e permitindo novo login no app. Configurar `VITE_AUTH_REDIRECT_URL` apenas quando for necessário substituir esse padrão.
 - Permanecem pendentes a confirmação da allowlist/Site URL/SMTP no painel Supabase e a validação de confirmação/reset de e-mail em navegador e Android. Não criar contas de teste no projeto sem ambiente isolado.
 
