@@ -276,5 +276,5 @@ Concluir a validação da PR #21, aguardar o build Android mais recente, reconci
 ## Evidência adicional de segurança — 2026-12-06
 
 - Executado `supabase/tests/tenant_isolation_transaction.sql` no banco conectado. Duas identidades sintéticas foram criadas apenas dentro de uma transação e revertidas com `ROLLBACK`.
-- Resultado: `VerdeOS tenant isolation transaction test: PASS (all fixtures rolled back)`. O teste validou workspace_type vindo dos metadados de cadastro, associação owner pelo trigger, leitura entre tenants, bloqueio de insert cruzado, imutabilidade de workspace_id e bloqueio de insert para viewer.
+- Resultado: `VerdeOS tenant and Storage isolation transaction test: PASS (all fixtures rolled back)`. O teste validou workspace_type vindo dos metadados de cadastro, associação owner pelo trigger, leitura entre tenants, bloqueio de insert cruzado, imutabilidade de workspace_id, isolamento do bucket privado e bloqueio de escrita/upload para viewer.
 - Consulta posterior confirmou zero usuários, workspaces e clientes de teste persistidos.
