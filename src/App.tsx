@@ -17,11 +17,13 @@ type Quote = { id:string; name:string; created:string; area:number; volume:numbe
 type AppData = { areas:Area[]; jobs:Job[]; visits:Visit[]; routines:Routine[]; stock:Stock[] }
 type Tab = 'inicio'|'servicos'|'areas'|'campo'|'calculadoras'|'rotinas'|'estoque'|'documentos'
 
-const KEY='verdeos-data-v2'
+import type { WorkspaceSummary } from './features/workspaces/workspaceService'
+import { getWorkspaceStorageKeys } from './features/workspaces/workspaceAccess'
+
 const today=()=>new Date().toLocaleDateString('en-CA')
 const uid=()=>crypto.randomUUID?.() ?? String(Date.now()+Math.random())
 const blank:AppData={areas:[],jobs:[],visits:[],routines:[],stock:[]}
-function load():AppData{try{const raw=localStorage.getItem(KEY);if(!raw)return blank;const parsed=JSON.parse(raw);return {...blank,...parsed}}catch{return blank}}
+function load(key:string):AppData{try{const raw=localStorage.getItem(key);if(!raw)return blank;const parsed=JSON.parse(raw);return {...blank,...parsed}}catch{return blank}}
 const money=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const num=(v:number)=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const dateLabel=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data'
@@ -46,9 +48,12 @@ const nav:{id:Tab;label:string;icon:any;group:string}[]=[
  {id:'estoque',label:'Materiais',icon:Package,group:'OPERAÇÃO'},
  {id:'documentos',label:'Base técnica',icon:Leaf,group:'OPERAÇÃO'}
 ]
-function App(){
- const [db,setDb]=useState<AppData>(load)
- const [quotes,setQuotes]=useState<Quote[]>(()=>{try{return JSON.parse(localStorage.getItem('verdeos-quotes')||'[]')}catch{return []}})
+export function MainApp({ workspace, onSwitchWorkspace, onSignOut }: { workspace: WorkspaceSummary; userId: string; onSwitchWorkspace: () => void; onSignOut: () => void }){
+ const storageKeys = getWorkspaceStorageKeys(userId, workspace.id)
+ const dataKey = storageKeys.data
+ const quotesKey = storageKeys.quotes
+ const [db,setDb]=useState<AppData>(()=>load(dataKey))
+ const [quotes,setQuotes]=useState<Quote[]>(()=>{try{return JSON.parse(localStorage.getItem(quotesKey)||'[]')}catch{return []}})
  const [tab,setTab]=useState<Tab>('inicio')
  const [mobileNav,setMobileNav]=useState(false)
  const [query,setQuery]=useState('')
@@ -74,8 +79,8 @@ function App(){
  const [quoteName,setQuoteName]=useState('Serviço de paisagismo')
  const [quoteSaved,setQuoteSaved]=useState(false)
 
- useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db])
- useEffect(()=>{try{localStorage.setItem('verdeos-quotes',JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes])
+ useEffect(()=>{try{localStorage.setItem(dataKey,JSON.stringify(db))}catch{notify('Armazenamento cheio. Exporte seus dados e libere espaço.')}},[db])
+ useEffect(()=>{try{localStorage.setItem(quotesKey,JSON.stringify(quotes))}catch{notify('Não foi possível salvar o histórico de estimativas.')}},[quotes])
  function notify(message:string){setToast(message);window.setTimeout(()=>setToast(''),2800)}
  const areaName=(id:string)=>db.areas.find(a=>a.id===id)?.name||'Área não definida'
  const openJobs=db.jobs.filter(j=>j.status!=='Concluída')
@@ -107,13 +112,13 @@ function App(){
  return <div className="app-shell">
   <aside className={'sidebar '+(mobileNav?'mobile-open':'')}>
    <div className="brand"><div className="brand-symbol"><Sprout size={23}/></div><div><strong>VerdeOS</strong><span>GESTÃO DE ÁREAS VERDES</span></div><button className="mobile-close icon-btn" onClick={()=>setMobileNav(false)}><X size={18}/></button></div>
-   <div className="workspace"><div className="workspace-dot"/> ESPAÇO DE TRABALHO <ChevronDown size={13}/></div>
+   <button className="workspace" type="button" onClick={onSwitchWorkspace} title="Trocar espaço de trabalho"><div className="workspace-dot"/> {workspace.name} <ChevronDown size={13}/></button>
    {['GESTÃO','CAMPO','OPERAÇÃO'].map(group=><div className="nav-group" key={group}><div className="nav-label">{group}</div>{nav.filter(n=>n.group===group).map(n=><button key={n.id} className={'nav-item '+(tab===n.id?'selected':'')} onClick={()=>{setTab(n.id);setMobileNav(false)}}><n.icon size={17}/><span>{n.label}</span>{n.id==='servicos'&&openJobs.length>0&&<i>{openJobs.length}</i>}</button>)}</div>)}
-   <div className="sidebar-bottom"><div className="local-card"><div className="local-icon"><Cloud size={16}/></div><div><b>Modo local</b><span>Dados salvos neste aparelho</span></div><span className="online-dot"/></div><button className="nav-item" onClick={()=>{setTab('inicio');notify('Use os botões de backup no painel para proteger seus dados.')}}><Settings size={17}/> Configurações</button><div className="profile-mini"><div className="avatar">VC</div><div><b>Caderno de Campo</b><span>Plano pessoal</span></div><span className="version">v2.0</span></div></div>
+   <div className="sidebar-bottom"><div className="local-card"><div className="local-icon"><Cloud size={16}/></div><div><b>Modo local</b><span>Dados salvos neste aparelho</span></div><span className="online-dot"/></div><button className="nav-item" onClick={()=>{setTab('inicio');notify('Use os botões de backup no painel para proteger seus dados.')}}><Settings size={17}/> Configurações</button><div className="profile-mini"><div className="avatar">V</div><div><b>{workspace.name}</b><span>{workspace.role} · dados locais separados</span></div><span className="version">v3.0</span></div></div>
   </aside>
   {mobileNav&&<button className="scrim" aria-label="Fechar menu" onClick={()=>setMobileNav(false)}/>}
   <main className="main-area">
-   <header className="topbar"><div className="top-left"><button className="mobile-menu icon-btn" onClick={()=>setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumb">VerdeOS <span>/</span> <b>{nav.find(n=>n.id===tab)?.label}</b></div></div><div className="top-right"><div className="today-chip"><CalendarDays size={15}/>{new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}</div><button className="icon-btn" title="Exportar backup" onClick={exportData}><Download size={18}/></button><button className="top-avatar" title="Caderno de Campo">VC</button></div></header>
+   <header className="topbar"><div className="top-left"><button className="mobile-menu icon-btn" onClick={()=>setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumb">VerdeOS <span>/</span> <b>{nav.find(n=>n.id===tab)?.label}</b></div></div><div className="top-right"><div className="today-chip"><CalendarDays size={15}/>{new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}</div><button className="icon-btn" title="Exportar backup" onClick={exportData}><Download size={18}/></button><button className="top-avatar" title="Sair da conta" onClick={onSignOut}>S</button></div></header>
    <div className="page-content">
     {tab==='inicio'&&<section>
      <div className="welcome-row"><div><div className="overline">PAINEL OPERACIONAL</div><h1>Visão geral</h1><p>Acompanhe suas áreas, serviços e próximas manutenções em um só lugar.</p></div><button className="btn btn-primary" onClick={()=>setJobForm(true)}><Plus size={17}/> Nova ordem de serviço</button></div>

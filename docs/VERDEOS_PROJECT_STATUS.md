@@ -1,10 +1,10 @@
 # VERDEOS — Estado oficial do projeto
 
 **Revisado em:** 2026-12-06  
-**Fase atual:** 2 — Arquitetura, documentação e organização técnica  
+**Fase atual:** 3 — Core, autenticação, organizações e segurança  
 **Última fase concluída:** 1 — Auditoria e consolidação inicial  
 **Branch pública de referência:** `main`  
-**Branch desta etapa:** `docs/phase-2-architecture-governance`  
+**Branch desta etapa:** `security/phase-3-core-auth-workspaces`  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
 
 > Este documento é a fonte operacional de continuidade. Distingue código presente, evidência verificada, trabalho em branches e planejamento. A presença de uma tabela, migration, tela ou documento não comprova por si só que um fluxo esteja pronto para usuários.
@@ -31,8 +31,8 @@ Ciclo operacional: cadastrar local e área → inspecionar → planejar → prog
 | Fase | Descrição | Estado |
 |---|---|---|
 | 1 | Auditoria e consolidação do projeto | Concluída como auditoria inicial; pendências registradas |
-| 2 | Arquitetura, documentação e organização técnica | Em andamento nesta branch |
-| 3 | Core, autenticação, organizações e segurança | Pendente |
+| 2 | Arquitetura, documentação e organização técnica | Concluída e mesclada na main pela PR #20 |
+| 3 | Core, autenticação, organizações e segurança | Implementação do cliente em andamento; validação de segurança pendente |
 | 4 | Experiência mobile e interface | Pendente |
 | 5 | Caderno de campo e paisagismo | Pendente |
 | 6 | Operações e equipes | Pendente |
@@ -224,3 +224,41 @@ Após a incorporação dessa PR, a próxima fase será a Fase 3: Core, autentica
 - PR #20 de documentação e correção de CI: aberta para revisão; merge aguarda checks e revisão.
 - Incorporação das PRs #1 e #12: não autorizada por esta etapa; requer revisão individual.
 - Migrations, alteração de dados, Auth/RLS em produção, publicação comercial e release: exigem autorização específica.
+
+## 12. Fase 3 — diagnóstico inicial (2026-12-06)
+
+Branch de trabalho: `security/phase-3-core-auth-workspaces`, criada a partir da cabeça da PR #20 (`210f01913dc0342eab541c89b71cff3eac907a58`). A PR #20 continua aberta; esta branch preserva sua documentação sem mesclar nada em `main`.
+
+Auditoria somente leitura registrada em `docs/auditoria-fase-3-identidade-workspaces.md`.
+
+Verificado no projeto Supabase conectado: PostgreSQL 17, 14 tabelas públicas com RLS habilitado, 13 migrations registradas, bucket privado `verdeos-files`, trigger de cadastro que cria perfil/workspace/membership owner/assinatura e zero usuários/workspaces/memberships no momento da consulta. Nenhuma alteração em Auth, banco, Storage, políticas, chaves ou dados foi realizada nesta etapa.
+
+Bloqueadores principais: a `main` ainda não inclui `@supabase/supabase-js` nem fluxo de autenticação; dados locais permanecem em chaves globais de `localStorage`; o sync encontrado em branch de evolução seleciona automaticamente a primeira associação de workspace; PR #11 e PR #12 são Drafts encadeadas sobre branches de evolução e não devem ser mescladas em bloco.
+
+Próxima tarefa: implementar cliente Supabase seguro, camada de sessão/autenticação e carregamento de memberships com seleção explícita de workspace, em branch isolada. Testes de duas identidades devem ocorrer em ambiente local/branch de desenvolvimento, nunca criando usuários de teste no projeto de produção. Alterações de Auth/RLS/Storage/migrations em produção exigem autorização específica.
+
+### Primeira entrega de implementação — PR #21 (Draft)
+
+- Branch: `security/phase-3-core-auth-workspaces`.
+- PR #21 aberta como Draft, agora direcionada à `main` após o merge da Fase 2: https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21.
+- Adicionado `@supabase/supabase-js@2.120.0` fixado em versão exata.
+- Criado cliente browser/mobile usando somente `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`; criado `.env.example` sem credenciais.
+- Criado `AuthProvider` com observação de sessão e métodos de login, cadastro, logout e recuperação de senha; provider montado no bootstrap React.
+- Criado serviço que lista workspaces pelas memberships da identidade autenticada e revalida membership, sem selecionar automaticamente o primeiro workspace.
+- Nenhuma UI de login/cadastro/seletor foi ligada ao fluxo principal ainda. Dados locais continuam sem isolamento por identidade; não habilitar sincronização nem multiusuário até resolver esse bloqueio.
+- Após o merge da PR #20, a PR #21 foi redirecionada para `main`. Os workflows Validate VerdeOS e VerdeOS Security foram disparados para o commit de merge da Fase 2; a validação da PR #21 deve ser conferida no head atual antes de qualquer merge.
+- Nenhuma alteração em produção no Supabase; nenhum usuário de teste; nenhuma migration; nenhuma configuração de Auth/RLS/Storage alterada.
+
+
+### Fechamento da Fase 2 — 2026-12-06
+
+- Autorização do usuário recebida para merge da PR #20.
+- PR #20 incorporada à `main` por squash; commit: `d9ae3460eafa02a8754261779eed664603e60025`.
+- Checks da PR #20: Validate VerdeOS e VerdeOS Security concluídos com sucesso.
+- PR #21 redirecionada de `docs/phase-2-architecture-governance` para `main`.
+- Workflows de push na `main` disparados após o merge e estavam em execução na última consulta; publicação do Pages e build pós-merge ainda precisam de confirmação.
+
+
+## 12. Fase 3 — implementação e bloqueios atuais
+
+Consultar [auditoria e entrega da Fase 3](./fase-3-identidade-workspaces.md). A PR #21 contém a fundação inicial; a implementação complementar adiciona fluxos de Auth, seleção explícita de workspace e isolamento local por usuário/workspace. Não marcar Fase 3 como concluída até todos os critérios de aceite, especialmente testes com duas identidades e reconciliação de migrations, estarem comprovados.
