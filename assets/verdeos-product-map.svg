@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="540" viewBox="0 0 1400 540" role="img" aria-labelledby="t d">
+<title id="t">Ecossistema VerdeOS</title><desc id="d">Quatro áreas conectadas: Campo, Gestão, Técnico e Inteligência.</desc>
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102E25"/><stop offset="1" stop-color="#1A5941"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8F8EE"/><stop offset="1" stop-color="#D5EBDD"/></linearGradient></defs>
+<rect width="1400" height="540" rx="28" fill="#F4F8F4"/>
+<text x="700" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" letter-spacing="5" fill="#527465">UM ECOSSISTEMA • QUATRO FRENTES INTEGRADAS</text>
+<g stroke="#93B8A1" stroke-width="4" fill="none" opacity=".8"><path d="M700 270V150M700 270V390M700 270H365M700 270H1035"/></g>
+<circle cx="700" cy="270" r="92" fill="url(#b)"/><circle cx="700" cy="270" r="78" fill="none" stroke="#A7F3D0" stroke-opacity=".45"/>
+<text x="700" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#F0FDF4">VerdeOS</text><text x="700" y="292" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#B7E8CB">PLATAFORMA</text>
+<g font-family="Arial,sans-serif">
+<rect x="90" y="105" width="420" height="130" rx="20" fill="url(#g)" stroke="#9EC9AC" stroke-width="2"/><text x="125" y="154" font-size="27" font-weight="700" fill="#174B35">01  CAMPO</text><text x="125" y="190" font-size="17" fill="#456456">Áreas • vistorias • ordens • diário</text>
+<rect x="890" y="105" width="420" height="130" rx="20" fill="url(#g)" stroke="#9EC9AC" stroke-width="2"/><text x="925" y="154" font-size="27" font-weight="700" fill="#174B35">02  GESTÃO</text><text x="925" y="190" font-size="17" fill="#456456">Clientes • equipes • custos • relatórios</text>
+<rect x="90" y="305" width="420" height="130" rx="20" fill="url(#g)" stroke="#9EC9AC" stroke-width="2"/><text x="125" y="354" font-size="27" font-weight="700" fill="#174B35">03  TÉCNICO</text><text x="125" y="390" font-size="17" fill="#456456">Manejo • espécies • procedimentos</text>
+<rect x="890" y="305" width="420" height="130" rx="20" fill="url(#g)" stroke="#9EC9AC" stroke-width="2"/><text x="925" y="354" font-size="27" font-weight="700" fill="#174B35">04  INTELIGÊNCIA</text><text x="925" y="390" font-size="17" fill="#456456">Estimativas • indicadores • apoio à decisão</text>
+</g>
+<text x="700" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" fill="#668274">VISÃO DE PRODUTO • MÓDULOS EM DIFERENTES ESTÁGIOS DE DESENVOLVIMENTO</text>
+</svg>
