@@ -79,3 +79,12 @@ O comando `npm audit --audit-level=high` encontrou **6 advisories no grafo de de
 - Lockfile gerado temporariamente no CI para análise; será versionado somente após validar o grafo e os builds.
 
 **Status:** remediação em validação. O finding só será encerrado após `npm audit`, build web e build Android passarem no mesmo commit. Os findings moderados do Workbox permanecem acompanhados até que exista correção upstream compatível e testada.
+
+
+### Segunda análise automatizada — branch de correção
+
+Na execução do commit `a372aeaf0021a1c006d79e43a2673913802d787a`, o `package-lock` temporário resolveu `tar@8.1.3` para a dependência da CLI do Capacitor e o comando `npm audit --audit-level=high` passou.
+
+Permanecem **3 vulnerabilidades moderadas**, concentradas em `workbox-build` → `glob@11.1.0` e `minimatch@10.2.6`. Não foi aplicado override de major nessa cadeia porque a faixa publicada do Workbox ainda restringe a versão do glob; o upstream mantém um problema aberto sobre a atualização dessas faixas. São dependências de build/PWA, não evidência de exploração no app publicado, mas continuam registradas e monitoradas.
+
+O override de `tar@8.1.3` é limitado a `@capacitor/cli`. O teste `npx cap add android` passou no CI; `cap sync` e o build Gradle ainda precisam concluir antes de aceitar a alteração.
