@@ -38,11 +38,13 @@
 - [x] Namespaces locais por usuário e workspace.
 - [x] Dados globais antigos preservados e exportáveis, sem migração automática.
 - [x] Capacidades de papel explicitadas em helper (não substituem RLS).
-- [ ] Build/typecheck e testes aprovados em CI.
+- [x] Build web, typecheck e testes unitários aprovados em CI (execução `47596222356`).
+- [ ] Build Android da execução mais recente; execução anterior na mesma branch passou.
 - [ ] Testes de isolamento positivos e negativos com duas identidades em ambiente de teste.
 - [ ] Reconciliação das migrations aplicadas com arquivos versionados.
 - [ ] Validação de Auth/redirects/Storage em preview e Android.
-- [ ] Revisão de segurança e aprovação final antes do merge.
+- [x] CodeQL, Gitleaks e auditoria npm sem findings high/critical aprovados na execução `47596222319`.
+- [ ] Revisão final e aprovação antes do merge.
 
 **Conclusão:** implementação de cliente substancialmente concluída, mas Fase 3 permanece em validação e bloqueada para merge/liberação até os critérios pendentes serem comprovados.
 
@@ -51,4 +53,5 @@
 
 - Build web e Android falharam no primeiro check por dois erros TypeScript no adaptador da aplicação (`userId` ausente no destructuring e export default antigo). Correção aplicada na branch; aguarda novo CI.
 - A auditoria npm identificou vulnerabilidades transitivas no Vitest 3.2.7, incluindo advisories críticos em `tinypool`. Vitest atualizado para 5.1.2 após confirmar requisito Vite >=6.4 e Node >=22.12; nova auditoria precisa confirmar resolução.
-- A análise de segredos passou. A análise estática ainda não concluiu no run observado.
+- CodeQL e Gitleaks passaram na execução mais recente.
+- Auditoria npm passou no limite high/critical, mas reportou três advisories moderados transitivos em `workbox-build` (`glob`/`minimatch`); não foram forçados overrides potencialmente incompatíveis.

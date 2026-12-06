@@ -2,7 +2,7 @@
 
 **Revisado em:** 2026-12-06  
 **Fase atual:** 3 — Core, autenticação, organizações e segurança  
-**Última fase concluída:** 1 — Auditoria e consolidação inicial  
+**Última fase concluída:** 2 — Arquitetura, documentação e organização técnica  
 **Branch pública de referência:** `main`  
 **Branch desta etapa:** `security/phase-3-core-auth-workspaces`  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
@@ -19,11 +19,11 @@ Ciclo operacional: cadastrar local e área → inspecionar → planejar → prog
 
 ## 2. Estado executivo
 
-- A versão em `main` é uma aplicação React + TypeScript + Vite com experiência web/PWA e persistência local baseada em `localStorage`.
+- `main` preserva a versão pública React + TypeScript + Vite; a PR #21 em branch isolada adiciona Supabase Auth, seleção de workspace e isolamento local por usuário/workspace.
 - A aplicação pública contém painel, áreas verdes, ordens de serviço, diário de campo, calculadoras, rotinas, materiais e backup/restauração JSON.
-- A fundação Android/Capacitor e a integração Supabase foram desenvolvidas em branches de evolução, mas não estão consolidadas integralmente em `main`.
+- A fundação Android/Capacitor e a integração Supabase estão em validação na PR #21; ainda não foram incorporadas à `main`.
 - O projeto Supabase conectado está ativo. Foram observadas 14 tabelas públicas, todas com RLS habilitado, 13 migrations aplicadas, bucket privado `verdeos-files` e zero registros nas tabelas públicas no momento da consulta.
-- O Supabase Advisor não retornou findings de segurança, performance ou saúde nas consultas realizadas. Isso não substitui testes próprios de autorização, auditoria de Storage ou testes de aplicação.
+- Supabase Security Advisor não retornou findings nas consultas realizadas. As políticas RLS estão presentes nas 14 tabelas públicas; ainda faltam testes de isolamento com duas identidades.
 - O banco ativo e as migrations da branch de evolução não devem ser considerados automaticamente iguais ao estado versionado em `main`.
 
 ## 3. Fases e andamento
@@ -32,7 +32,7 @@ Ciclo operacional: cadastrar local e área → inspecionar → planejar → prog
 |---|---|---|
 | 1 | Auditoria e consolidação do projeto | Concluída como auditoria inicial; pendências registradas |
 | 2 | Arquitetura, documentação e organização técnica | Concluída e mesclada na main pela PR #20 |
-| 3 | Core, autenticação, organizações e segurança | Implementação do cliente em andamento; validação de segurança pendente |
+| 3 | Core, autenticação, organizações e segurança | Cliente implementado na PR #21; validação de RLS, Auth e migrations pendente |
 | 4 | Experiência mobile e interface | Pendente |
 | 5 | Caderno de campo e paisagismo | Pendente |
 | 6 | Operações e equipes | Pendente |
@@ -204,7 +204,7 @@ Concluído e verificado:
 
 ### Fase 2 — Arquitetura e documentação
 
-Em andamento (PR #20 aberta para revisão):
+Concluída e incorporada à main pela PR #20:
 - consolidação da arquitetura modular de destino;
 - correção do workflow Pages para publicar `dist/`;
 - retry e diagnóstico do erro HTTP 429 no workflow Android;
@@ -214,20 +214,19 @@ Em andamento (PR #20 aberta para revisão):
 
 ## 12. Próxima tarefa exata
 
-Acompanhar os checks da PR #20, confirmar o retry do workflow Android e a correção do artefato Pages, revisar a documentação e solicitar revisão antes de incorporar a PR #20.
-
-Após a incorporação dessa PR, a próxima fase será a Fase 3: Core, autenticação, organizações e segurança, começando por especificação/testes de identidade e workspace e reconciliação segura das migrations. Nenhuma migration de produção ou ativação de autenticação será executada sem revisão e autorização específicas.
+Concluir a validação da PR #21, aguardar o build Android mais recente, reconciliar as 13 migrations aplicadas com arquivos versionados e executar testes positivos/negativos de RLS com duas identidades em ambiente isolado. Nenhuma alteração em Auth/RLS/Storage/dados de produção será feita sem autorização específica.
 
 ## 13. Autorizações
 
 - PR #19: autorização concedida e executada; merge confirmado.
-- PR #20 de documentação e correção de CI: aberta para revisão; merge aguarda checks e revisão.
+- PR #20: incorporada por squash em `d9ae3460eafa02a8754261779eed664603e60025` após autorização explícita.
+- PR #21: aberta em Draft; não mesclada. O merge exige validação completa e autorização específica.
 - Incorporação das PRs #1 e #12: não autorizada por esta etapa; requer revisão individual.
 - Migrations, alteração de dados, Auth/RLS em produção, publicação comercial e release: exigem autorização específica.
 
 ## 12. Fase 3 — diagnóstico inicial (2026-12-06)
 
-Branch de trabalho: `security/phase-3-core-auth-workspaces`, criada a partir da cabeça da PR #20 (`210f01913dc0342eab541c89b71cff3eac907a58`). A PR #20 continua aberta; esta branch preserva sua documentação sem mesclar nada em `main`.
+Branch de trabalho: `security/phase-3-core-auth-workspaces`, alinhada diretamente à `main` após o merge da PR #20. PR #21 permanece Draft e não foi mesclada.
 
 Auditoria somente leitura registrada em `docs/auditoria-fase-3-identidade-workspaces.md`.
 
@@ -259,6 +258,8 @@ Próxima tarefa: implementar cliente Supabase seguro, camada de sessão/autentic
 - Workflows de push na `main` disparados após o merge e estavam em execução na última consulta; publicação do Pages e build pós-merge ainda precisam de confirmação.
 
 
-## 12. Fase 3 — implementação e bloqueios atuais
+## 14. Fase 3 — implementação e bloqueios atuais
 
-Consultar [auditoria e entrega da Fase 3](./fase-3-identidade-workspaces.md). A PR #21 contém a fundação inicial; a implementação complementar adiciona fluxos de Auth, seleção explícita de workspace e isolamento local por usuário/workspace. Não marcar Fase 3 como concluída até todos os critérios de aceite, especialmente testes com duas identidades e reconciliação de migrations, estarem comprovados.
+Consultar [auditoria e entrega da Fase 3](./fase-3-identidade-workspaces.md). PR #21 adiciona login/cadastro/reset, seleção de workspace, namespace local por usuário/workspace, tipos gerados do schema público e testes unitários de isolamento. O build web, typecheck e testes passaram na execução `47596222356`; CodeQL, Gitleaks e auditoria de dependências passaram na execução `47596222319`. O build Android dessa execução ainda está em andamento; um build Android anterior na mesma branch passou. A auditoria npm ainda reporta três vulnerabilidades moderadas transitivas em `workbox-build` (`glob`/`minimatch`), sem advisories high/critical. O lockfile ainda é gerado temporariamente no CI e não está versionado.
+
+A Fase 3 não está concluída: faltam teste RLS com duas identidades em ambiente isolado, reconciliação das 13 migrations aplicadas (sem arquivos `supabase/migrations` no repositório), validação de redirect/SMTP/Auth em preview e Android, e aprovação final. Nenhuma alteração em produção foi realizada.
