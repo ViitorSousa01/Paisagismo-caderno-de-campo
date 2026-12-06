@@ -20,7 +20,7 @@ Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiro
 
 ## Branches e PRs
 
-- `main`: contém as Fases 1, 2 e 3.
+- `main`: contém as Fases 1, 2, 3 e 4.
 - PR #20: documentação/governança da Fase 2, mesclada em 2026-12-06.
 - PR #21: [feat(auth): establish Supabase identity and workspace foundation](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21), mesclada por squash.
 - Commit de merge da PR #21: `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`.
