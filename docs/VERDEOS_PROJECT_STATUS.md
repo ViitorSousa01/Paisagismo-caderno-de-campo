@@ -1,4 +1,4 @@
-# VERDEOS — Estado oficial do projeto
+# ARBORIS — Estado oficial do projeto
 
 **Atualizado em:** 2026-12-06
 **Nome do produto:** Arboris (nome anterior: VerdeOS)
@@ -11,19 +11,22 @@ Plataforma profissional de paisagismo e gestão de áreas verdes para jardineiro
 
 ## Estado atual
 
-- **Fase atual:** Fase 4 — experiência mobile e identidade visual Arboris.
-- **Fases 1, 2 e 3:** concluídas e incorporadas à `main`; Fase 3 ainda depende da configuração operacional de Auth/SMTP no Dashboard Supabase para confirmação/reset de e-mail real.
-- **Fase 4:** em andamento na PR #24, branch `product/phase-4-mobile-experience` (Draft, não mesclada).
-- **Última fase concluída:** Fase 3 — Core, autenticação, organizações e segurança.
-- **Escopo imediato:** consolidar design system Arboris, completar formulários/fluxos operacionais, estados e feedbacks, onboarding/ações rápidas e validação responsiva em dispositivos reais.
+- **Fase atual:** Fase 5 — Caderno de campo e fluxos especializados de paisagismo.
+- **Fases 1, 2, 3 e 4:** concluídas e incorporadas à `main`.
+- **Fase 4:** concluída em código e integrada à `main` pela PR #24 em 2026-12-06; homologação física do APK ainda pendente.
+- **Última fase concluída:** Fase 4 — experiência mobile, identidade visual, onboarding e configurações.
+- **Pendência operacional:** confirmação/recuperação de e-mail ainda depende de configuração Auth/SMTP no Dashboard Supabase.
+- **Escopo imediato:** planejar e executar a Fase 5 sem antecipar sincronização cloud/offline, que permanece em fase própria.
 
 ## Branches e PRs
 
-- `main`: contém as Fases 1, 2 e 3.
+- `main`: contém as Fases 1, 2, 3 e 4.
 - PR #20: documentação/governança da Fase 2, mesclada em 2026-12-06.
 - PR #21: [feat(auth): establish Supabase identity and workspace foundation](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/21), mesclada por squash.
 - Commit de merge da PR #21: `2bfd84920d6fb777a0e7d21949ec5e34cd31ddc7`.
-- Branch `security/phase-3-core-auth-workspaces`: origem da entrega integrada.
+- PR #24: [Fase 4 — Arboris: experiência mobile, configurações e identidade](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/pull/24), mesclada por squash em 2026-12-06.
+- Commit de merge da PR #24: `41ffd4d2c1e797d3d844cadd818547b29890c354`.
+- Branches de entrega: `security/phase-3-core-auth-workspaces` e `product/phase-4-mobile-experience`.
 
 ## Implementado na Fase 3
 
@@ -84,14 +87,16 @@ O conector Supabase disponível não expõe as configurações Auth/URL Configur
 
 O projeto não tinha usuários reais; portanto, esses fluxos de e-mail ainda não foram comprovados ponta a ponta. Não declarar cadastro público pronto antes desse teste.
 
+## Fase 4 — registro de conclusão
+
+- PR #24 mesclada à `main` por squash; commit `41ffd4d2c1e797d3d844cadd818547b29890c354`.
+- Identidade visual Botanical Premium documentada em `docs/ARBORIS_BRAND_GUIDELINES.md` e aplicada à interface, autenticação, PWA e Android.
+- Onboarding de primeira utilização, navegação mobile, safe areas, configurações, backup/importação, feedbacks e ajustes de acessibilidade implementados.
+- Correções finais: restauração de estimativas em backups legados, remoção de atalho duplicado de Configurações e ciclo de vida seguro do URL de exportação.
+- CI da PR #24: build Web, testes Vitest, build Android/APK, CodeQL, análise estática, auditoria npm e Gitleaks — todos **PASS**.
+- APK debug gerado como artefato do GitHub Actions. A instalação e validação em aparelho físico Android ainda precisam ser realizadas; não foram declaradas como concluídas.
+- Registros operacionais permanecem locais e separados por usuário/workspace. Sincronização em nuvem e modo offline não fazem parte da Fase 4.
+
 ## Próxima tarefa
 
-Concluir e registrar os workflows da `main` (Android debug, CodeQL e APK). Depois, finalizar a configuração Auth/SMTP no Supabase e validar e-mail real. Com isso, iniciar a Fase 4. Não iniciar sincronização cloud/offline antes das fases correspondentes.
-
-
-## Fase 4 — progresso da identidade visual
-
-- Paleta Botanical Premium aprovada pelo usuário e registrada em `docs/ARBORIS_BRAND_GUIDELINES.md`.
-- Tokens e tons de interface aplicados em `src/styles.css`; cor de tema do navegador e PWA alinhadas ao Verde Floresta `#183C32` e fundo Off-white `#F7F8F4`.
-- Alterações feitas exclusivamente na branch `product/phase-4-mobile-experience`; PR #24 continua em Draft.
-- A aplicação da paleta ainda precisa de revisão visual em execução, auditoria de contraste WCAG por combinação real, e validação em Android/telas pequenas antes de ser considerada concluída.
+Iniciar a Fase 5 — Caderno de campo e fluxos especializados de paisagismo, mantendo a governança por branch/PR e testes antes de merge. Em paralelo, programar a homologação do APK em aparelho físico e concluir a configuração Auth/SMTP no Supabase antes de abrir cadastro público.
