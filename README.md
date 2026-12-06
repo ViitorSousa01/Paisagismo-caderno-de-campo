@@ -98,8 +98,6 @@ A branch `main` disponibiliza uma aplicação web/PWA com dados armazenados loca
 
 ## 🧩 Como o sistema está organizado
 
-<div align="center">
-
 ```mermaid
 flowchart TB
     subgraph CAMPO["VERDEOS CAMPO"]
@@ -117,8 +115,6 @@ flowchart TB
     D --> G
     I --> B
 ```
-
-</div>
 
 ### Arquitetura atual e evolução
 
