@@ -1,4 +1,4 @@
-# Plano de resposta a incidentes — VerdeOS
+# Plano de resposta a incidentes — Arboris Verde
 
 ## 1. Objetivo
 
