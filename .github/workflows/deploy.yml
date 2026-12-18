@@ -1,4 +1,4 @@
-name: Build and deploy VerdeOS
+name: Build and deploy Arboris Verde
 
 on:
   push:

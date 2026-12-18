@@ -1,4 +1,4 @@
-# Modelo de ameaças — VerdeOS
+# Modelo de ameaças — Arboris Verde
 
 ## 1. Objetivo e fronteiras
 

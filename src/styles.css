@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .modal-head p{font-size:12px;line-height:1.5}
 }
 
-/* Arboris — onboarding de primeira utilização */
+/* Arboris Verde — onboarding de primeira utilização */
 .onboarding-card{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:22px 24px;margin:0 0 18px;border:1px solid #dce5da;border-radius:15px;background:linear-gradient(120deg,#f0f4ed 0%,#fff 72%);box-shadow:0 8px 24px rgba(24,60,50,.05)}
 .onboarding-kicker{display:inline-flex;align-items:center;gap:7px;color:#285747;font-size:10px;font-weight:800;letter-spacing:.12em}
 .onboarding-copy h2{margin:10px 0 7px;color:#183C32;font:800 19px Manrope,sans-serif;letter-spacing:-.035em}
@@ -95,3 +95,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .onboarding-step>svg{color:#285747;flex:none}
 @media(max-width:800px){.onboarding-card{grid-template-columns:1fr;padding:18px;gap:15px}.onboarding-copy h2{font-size:18px}.onboarding-copy p{font-size:13px}.onboarding-step{min-height:58px}.onboarding-step b{font-size:12px}.onboarding-step small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.onboarding-step{transition:none}.onboarding-step:hover{transform:none}}
+
+.app-footer a{color:#285747;text-decoration:underline;text-underline-offset:3px}.app-footer a:focus-visible{outline:2px solid #285747;outline-offset:3px}

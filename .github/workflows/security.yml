@@ -1,4 +1,4 @@
-name: VerdeOS Security
+name: Arboris Verde Security
 
 on:
   pull_request:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verdeos-security-${{ github.ref }}
+  group: arboris-verde-security-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

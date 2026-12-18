@@ -13,7 +13,7 @@ Os arquivos foram recuperados para versionamento; não foram aplicados nem reapl
 
 ## Teste de baseline de segurança
 
-`tests/security_baseline.sql` consulta somente metadados e valida integridade de FKs compostas por workspace, RLS habilitado, grants de funções, triggers de atualização, funções privilegiadas e Storage privado. Foi executado como consulta read-only no projeto conectado em 2026-12-06 e retornou `VerdeOS security baseline: PASS`.
+`tests/security_baseline.sql` consulta somente metadados e valida integridade de FKs compostas por workspace, RLS habilitado, grants de funções, triggers de atualização, funções privilegiadas e Storage privado. Foi executado como consulta read-only no projeto conectado em 2026-12-06 e retornou `Arboris Verde security baseline: PASS`.
 
 Esse teste é estrutural. Não substitui testes de autorização positivos/negativos com duas identidades e dois workspaces em ambiente isolado.
 

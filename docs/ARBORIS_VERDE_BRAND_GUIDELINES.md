@@ -1,4 +1,4 @@
-# Arboris — Diretrizes oficiais de identidade visual
+# Arboris Verde — Diretrizes oficiais de identidade visual
 
 **Versão:** 1.0  
 **Status:** Aprovada pelo responsável pelo projeto em 2026-12-06  
@@ -6,7 +6,7 @@
 
 ## Princípios
 
-A identidade Arboris deve comunicar natureza, tecnologia e confiança profissional. O visual deve ser sóbrio, limpo, funcional e consistente em Android, web, autenticação, painel administrativo e módulos futuros. Evitar verde-limão, excesso de fundos verdes e cores decorativas sem função.
+A identidade Arboris Verde deve comunicar natureza, tecnologia e confiança profissional. O visual deve ser sóbrio, limpo, funcional e consistente em Android, web, autenticação, painel administrativo e módulos futuros. Evitar verde-limão, excesso de fundos verdes e cores decorativas sem função.
 
 ## Paleta de marca
 

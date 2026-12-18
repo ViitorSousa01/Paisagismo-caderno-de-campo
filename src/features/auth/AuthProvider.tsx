@@ -20,6 +20,7 @@ export interface SignUpInput {
   fullName: string
   workspaceName?: string
   workspaceType?: WorkspaceType
+  privacyAcceptedAt: string
 }
 
 type AuthStatus = 'loading' | 'unconfigured' | 'anonymous' | 'authenticated'
@@ -88,6 +89,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           full_name: input.fullName.trim(),
           workspace_name: input.workspaceName?.trim() || undefined,
           workspace_type: input.workspaceType ?? 'individual',
+          privacy_policy_accepted_at: input.privacyAcceptedAt,
+          privacy_policy_version: '1.1',
         },
       },
     })

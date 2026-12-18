@@ -1,4 +1,4 @@
--- Run against a migrated VerdeOS database with:
+-- Run against a migrated Arboris Verde database with:
 -- psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/security_baseline.sql
 -- This suite is read-only and validates the security structure, not live user flows.
 
@@ -92,7 +92,7 @@ begin
     where id = 'verdeos-files' and public = false
       and file_size_limit <= 10485760
   ) then
-    raise exception 'Private VerdeOS Storage bucket is missing or has an unexpected size limit';
+    raise exception 'Private Arboris Verde Storage bucket is missing or has an unexpected size limit';
   end if;
 
   if (
@@ -100,10 +100,10 @@ begin
     where schemaname = 'storage'
       and tablename = 'objects'
       and policyname in (
-        'VerdeOS workspace files read',
-        'VerdeOS workspace files upload',
-        'VerdeOS workspace files update',
-        'VerdeOS workspace files delete'
+        'Arboris Verde workspace files read',
+        'Arboris Verde workspace files upload',
+        'Arboris Verde workspace files update',
+        'Arboris Verde workspace files delete'
       )
       and 'authenticated'::name = any(roles)
   ) <> 4 then
@@ -128,4 +128,4 @@ begin
 end;
 $$;
 
-select 'VerdeOS security baseline: PASS' as result;
+select 'Arboris Verde security baseline: PASS' as result;

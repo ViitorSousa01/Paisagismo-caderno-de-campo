@@ -1,4 +1,4 @@
-# Plano de validação de segurança — VerdeOS
+# Plano de validação de segurança — Arboris Verde
 
 ## 1. Objetivo
 

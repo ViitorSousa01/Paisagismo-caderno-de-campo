@@ -70,7 +70,7 @@ A aplicação atual ainda concentra boa parte da interface e da persistência em
 
 ## Fluxo recomendado
 
-1. Consulte o estado oficial em [VERDEOS_PROJECT_STATUS.md](./VERDEOS_PROJECT_STATUS.md).
+1. Consulte o estado oficial em [ARBORIS_VERDE_PROJECT_STATUS.md](./ARBORIS_VERDE_PROJECT_STATUS.md).
 2. Abra ou atualize uma issue com escopo e critérios de aceite.
 3. Crie uma branch curta a partir da base apropriada.
 4. Faça uma alteração pequena e focada.
@@ -108,8 +108,8 @@ Publicação na Play Store exige AAB release, assinatura segura, política de pr
 ## CI e publicação
 
 Workflows existentes:
-- `Validate VerdeOS`: validação/build.
-- `Build and deploy VerdeOS`: build e publicação web no GitHub Pages.
-- `Build VerdeOS Android APK`: geração de APK debug.
+- `Validate Arboris Verde`: validação/build.
+- `Build and deploy Arboris Verde`: build e publicação web no GitHub Pages.
+- `Build Arboris Verde Android APK`: geração de APK debug.
 
 A PR #19 alinhou os workflows Android e Pages a Node 22, `npm ci` e Actions fixadas por SHA. Consulte a aba Actions para verificar cada execução. Não confunda workflow verde com validação completa de uso, segurança ou integridade de dados.

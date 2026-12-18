@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
-<title id="title">VerdeOS — Gestão profissional de áreas verdes</title>
-<desc id="desc">Identidade visual VerdeOS em verde profundo, com linhas topográficas, folhas e ilustração de canteiros paisagísticos.</desc>
+<title id="title">Arboris Verde — Gestão profissional de áreas verdes</title>
+<desc id="desc">Identidade visual Arboris Verde em verde profundo, com linhas topográficas, folhas e ilustração de canteiros paisagísticos.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0A211B"/><stop offset=".52" stop-color="#123E30"/><stop offset="1" stop-color="#071B22"/></linearGradient>
   <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C6348"/><stop offset="1" stop-color="#0C3029"/></linearGradient>
@@ -36,7 +36,7 @@
 </g>
 <g font-family="Arial,Helvetica,sans-serif" fill="#F0FDF4">
   <text x="105" y="115" font-size="18" letter-spacing="7" fill="#A7F3D0">PLATAFORMA DE OPERAÇÃO E GESTÃO</text>
-  <text x="96" y="250" font-size="112" font-weight="700" letter-spacing="-5">VerdeOS</text>
+  <text x="96" y="250" font-size="112" font-weight="700" letter-spacing="-5">Arboris Verde</text>
   <rect x="104" y="282" width="84" height="5" rx="3" fill="#A3E635"/>
   <text x="105" y="345" font-size="30" fill="#D1FAE5">Gestão profissional de áreas verdes.</text>
   <text x="105" y="393" font-size="20" fill="#A7CDBB">Do planejamento à execução: tudo conectado.</text>

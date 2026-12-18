@@ -1,6 +1,6 @@
-# Política de segurança do VerdeOS
+# Política de segurança do Arboris Verde
 
-A segurança e a privacidade dos dados de profissionais, equipes, clientes e organizações são prioridades do VerdeOS.
+A segurança e a privacidade dos dados de profissionais, equipes, clientes e organizações são prioridades do Arboris Verde.
 
 ## Reportar uma vulnerabilidade
 

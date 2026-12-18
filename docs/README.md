@@ -1,10 +1,10 @@
-# Documentação VerdeOS
+# Documentação Arboris Verde
 
 Central de documentação do produto, engenharia, segurança e conhecimento técnico de campo.
 
 ## Fonte oficial de continuidade
 
-**[VERDEOS_PROJECT_STATUS.md](./VERDEOS_PROJECT_STATUS.md)** é a referência operacional para fase atual, entregas verificadas, branches/PRs, riscos, decisões, testes e próxima tarefa. Atualize esse documento ao final de cada etapa relevante.
+**[ARBORIS_VERDE_PROJECT_STATUS.md](./ARBORIS_VERDE_PROJECT_STATUS.md)** é a referência operacional para fase atual, entregas verificadas, branches/PRs, riscos, decisões, testes e próxima tarefa. Atualize esse documento ao final de cada etapa relevante.
 
 ## Comece por aqui
 
@@ -12,7 +12,7 @@ Central de documentação do produto, engenharia, segurança e conhecimento téc
 |---|---|
 | Entender o produto | [Visão do produto](./visao-do-produto.md) |
 | Saber o que está implementado | [Estado do projeto](./estado-do-projeto.md) |
-| Consultar estado de engenharia e continuidade | [Status oficial do VerdeOS](./VERDEOS_PROJECT_STATUS.md) |
+| Consultar estado de engenharia e continuidade | [Status oficial do Arboris Verde](./ARBORIS_VERDE_PROJECT_STATUS.md) |
 | Entender arquitetura atual e alvo | [Arquitetura](./arquitetura.md) |
 | Instalar e validar localmente | [Guia de desenvolvimento](./guia-de-desenvolvimento.md) |
 
