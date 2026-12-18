@@ -1,4 +1,4 @@
-// Entry point for the VerdeOS React application.
+// Entry point for the Arboris Verde React application.
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
