@@ -1,15 +1,15 @@
 <!--
-  VerdeOS | GitHub project showcase
+  Arboris Verde | GitHub project showcase
   Keep every capability aligned with the implementation status documented in docs/estado-do-projeto.md.
 -->
 
 <div align="center">
 
-<img src="assets/verdeos-banner.svg" alt="VerdeOS — plataforma para operação e gestão de áreas verdes" width="100%" />
+<img src="assets/arboris-verde-banner.svg" alt="Arboris Verde — plataforma para operação e gestão de áreas verdes" width="100%" />
 
 <br/>
 
-# VERDEOS
+# ARBORIS VERDE
 
 ### Gestão profissional de áreas verdes. Do campo à gestão.
 
@@ -39,14 +39,22 @@
 
 ---
 
+## 🌿 Sobre o Arboris Verde
+
+O **Arboris Verde** é uma plataforma digital para organizar a operação de jardinagem, paisagismo e manutenção de áreas verdes. Reúne registros de campo, planejamento, gestão de equipes e recursos e conhecimento técnico, com foco em uma rotina profissional mais organizada e rastreável.
+
+A plataforma está em desenvolvimento contínuo. Esta apresentação diferencia os recursos já disponíveis das funcionalidades ainda em evolução, sem prometer integrações ou automações que não estejam validadas.
+
+**Privacidade:** consulte a [Política de Privacidade](public/politica-de-privacidade.html) para entender quais dados são tratados e como exercer seus direitos.
+
 ## 🌿 Uma visão integrada do trabalho com áreas verdes
 
-O **VerdeOS** é uma plataforma em construção para organizar a operação de jardinagem, paisagismo e manutenção de áreas verdes. A ideia é conectar o planejamento à execução e transformar registros de campo em histórico útil para a tomada de decisão.
+O **Arboris Verde** é uma plataforma em construção para organizar a operação de jardinagem, paisagismo e manutenção de áreas verdes. A ideia é conectar o planejamento à execução e transformar registros de campo em histórico útil para a tomada de decisão.
 
 Não é apenas uma agenda de tarefas: a visão do produto reúne operação de campo, gestão de equipes e recursos, conhecimento técnico e acompanhamento de resultados.
 
 <div align="center">
-  <img src="assets/verdeos-product-map.svg" alt="Visão do ecossistema VerdeOS: Campo, Gestão, Técnico e Inteligência" width="100%" />
+  <img src="assets/arboris-verde-product-map.svg" alt="Visão do ecossistema Arboris Verde: Campo, Gestão, Técnico e Inteligência" width="100%" />
 </div>
 
 ## ✦ O que o projeto reúne
@@ -54,24 +62,24 @@ Não é apenas uma agenda de tarefas: a visão do produto reúne operação de c
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🌱 VerdeOS Campo</h3>
+      <h3>🌱 Arboris Verde Campo</h3>
       <p>O trabalho acontece no local: áreas, vistorias, ordens de serviço, diário, evidências e acompanhamento.</p>
       <sub><strong>Direção do produto:</strong> uso móvel e operação com conectividade limitada.</sub>
     </td>
     <td width="50%" valign="top">
-      <h3>📊 VerdeOS Gestão</h3>
+      <h3>📊 Arboris Verde Gestão</h3>
       <p>Organização de clientes, contratos, equipes, materiais, custos, produtividade e relatórios.</p>
       <sub><strong>Direção do produto:</strong> visão operacional e administrativa integrada.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🪴 VerdeOS Técnico</h3>
+      <h3>🪴 Arboris Verde Técnico</h3>
       <p>Referências de manejo, preparo do solo, plantio, irrigação, adubação, gramados e inspeções.</p>
       <sub><strong>Direção do produto:</strong> conteúdo rastreável e apoio técnico responsável.</sub>
     </td>
     <td width="50%" valign="top">
-      <h3>🧭 VerdeOS Inteligência</h3>
+      <h3>🧭 Arboris Verde Inteligência</h3>
       <p>Apoio ao planejamento, estimativas e leitura de indicadores com premissas explícitas.</p>
       <sub><strong>Direção do produto:</strong> decisões explicáveis, sem promessas automáticas.</sub>
     </td>
@@ -100,12 +108,12 @@ A branch `main` disponibiliza uma aplicação web/PWA com dados armazenados loca
 
 ```mermaid
 flowchart TB
-    subgraph CAMPO["VERDEOS CAMPO"]
+    subgraph CAMPO["ARBORIS VERDE CAMPO"]
       A["Áreas e setores"] --> B["Vistorias e ordens"]
       B --> C["Execução e diário"]
       C --> D["Histórico e evidências"]
     end
-    subgraph GESTAO["VERDEOS GESTÃO"]
+    subgraph GESTAO["ARBORIS VERDE GESTÃO"]
       E["Clientes e contratos"] --> F["Equipes e recursos"]
       F --> G["Custos e indicadores"]
     end
@@ -185,7 +193,7 @@ Consulte [Segurança e privacidade](docs/seguranca-e-privacidade.md).
 
 ## 🤝 Construído com foco na realidade do campo
 
-O VerdeOS busca aproximar tecnologia e rotina profissional: manutenção de jardins, implantação de canteiros, gramados, irrigação, materiais, equipes e acompanhamento de serviços.
+O Arboris Verde busca aproximar tecnologia e rotina profissional: manutenção de jardins, implantação de canteiros, gramados, irrigação, materiais, equipes e acompanhamento de serviços.
 
 Sugestões e relatos são bem-vindos em [Issues](https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo/issues). Ao relatar um problema, descreva o cenário, o resultado esperado e os passos para reproduzi-lo — sem incluir dados pessoais.
 
@@ -193,7 +201,7 @@ Sugestões e relatos são bem-vindos em [Issues](https://github.com/ViitorSousa0
 
 <div align="center">
 
-**VERDEOS**  
+**ARBORIS VERDE**  
 *Organização para o campo. Clareza para a gestão.*
 
 <sub>Projeto independente em desenvolvimento · Brasil</sub>
