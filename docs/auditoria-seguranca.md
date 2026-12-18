@@ -1,4 +1,4 @@
-# Auditoria inicial de segurança — VerdeOS
+# Auditoria inicial de segurança — Arboris Verde
 
 **Data:** 05/12/2026  
 **Escopo:** leitura estática do repositório nas branches `main` e `evolution/native-platform-foundation`.  
