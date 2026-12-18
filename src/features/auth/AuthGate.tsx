@@ -41,6 +41,7 @@ function AuthPanel() {
   const [fullName, setFullName] = useState('')
   const [workspaceName, setWorkspaceName] = useState('')
   const [workspaceType, setWorkspaceType] = useState<WorkspaceType>('individual')
+  const [privacyAccepted, setPrivacyAccepted] = useState(false)
   const [newPassword, setNewPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
@@ -64,7 +65,8 @@ function AuthPanel() {
       } else if (screen === 'signup') {
         if (!fullName.trim()) throw new Error('Informe seu nome.')
         if (password.length < 8) throw new Error('Use uma senha com pelo menos 8 caracteres.')
-        const result = await signUp({ email, password, fullName, workspaceName, workspaceType })
+        if (!privacyAccepted) throw new Error('Para criar sua conta, leia e aceite a Política de Privacidade.')
+        const result = await signUp({ email, password, fullName, workspaceName, workspaceType, privacyAcceptedAt: new Date().toISOString() })
         if (result.needsEmailConfirmation) {
           setNotice('Conta criada. Confirme seu e-mail pelo link enviado antes de entrar.')
         } else {
@@ -85,6 +87,7 @@ function AuthPanel() {
     setError('')
     setNotice('')
     setScreen(next)
+    if (next !== 'signup') setPrivacyAccepted(false)
   }
 
   return <main className="auth-page">
@@ -103,6 +106,7 @@ function AuthPanel() {
             <label>Nome completo<input autoComplete="name" required value={fullName} onChange={e=>setFullName(e.target.value)} /></label>
             <label>Nome do espaço de trabalho<input placeholder="Ex.: Minha empresa de paisagismo" value={workspaceName} onChange={e=>setWorkspaceName(e.target.value)} /></label>
             <label>Tipo de espaço<select value={workspaceType} onChange={e=>setWorkspaceType(e.target.value as WorkspaceType)}><option value="individual">Profissional autônomo</option><option value="company">Empresa</option><option value="condominium">Condomínio</option><option value="club">Clube</option></select></label>
+            <label className="privacy-consent"><input type="checkbox" required checked={privacyAccepted} onChange={e=>setPrivacyAccepted(e.target.checked)} /><span>Li e concordo com a <a href={`${import.meta.env.BASE_URL}politica-de-privacidade.html`} target="_blank" rel="noreferrer">Política de Privacidade</a>.</span></label>
           </>}
           <label>E-mail<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} /></label>
           {screen !== 'forgot' && <label>Senha<input type="password" autoComplete={screen === 'signup' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} /></label>}
@@ -120,6 +124,7 @@ function AuthPanel() {
       </div>}
       <button className="auth-legacy-export" type="button" onClick={()=>{if(!exportLegacyData()) setNotice('Não foram encontrados dados locais antigos para exportar.')}}>Exportar backup dos dados antigos deste aparelho</button>
       <div className="auth-foot"><ShieldCheck size={14}/> Acesso e permissões são validados pelo Supabase e pelas políticas do banco.</div>
+      <p className="auth-privacy-link"><a href={`${import.meta.env.BASE_URL}politica-de-privacidade.html`}>Política de Privacidade</a></p>
     </section>
     <aside className="auth-side"><div className="auth-side-art"><div className="auth-orb"/><div className="auth-leaf leaf-one"/><div className="auth-leaf leaf-two"/><div className="auth-leaf leaf-three"/></div><span>PLANEJAR · EXECUTAR · ACOMPANHAR</span><h2>Seu trabalho de campo, organizado.</h2><p>Áreas verdes, serviços, diário de campo e operação em um só lugar.</p></aside>
   </main>
