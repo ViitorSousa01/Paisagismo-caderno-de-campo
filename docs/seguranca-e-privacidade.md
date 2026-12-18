@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Este documento define os princípios mínimos para proteger dados de profissionais, clientes, condomínios, clubes e equipes que possam utilizar o VerdeOS.
+Este documento define os princípios mínimos para proteger dados de profissionais, clientes, condomínios, clubes e equipes que possam utilizar o Arboris Verde.
 
 A documentação não é uma certificação nem substitui uma auditoria técnica. Os controles precisam ser testados no código e no ambiente real antes de declarar o produto pronto para produção.
 
