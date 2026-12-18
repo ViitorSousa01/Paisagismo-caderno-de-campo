@@ -1,11 +1,11 @@
-# Arquitetura do VerdeOS
+# Arquitetura do Arboris Verde
 
 **Status:** arquitetura-alvo documentada; implementação parcial.  
-**Referência de estado:** [VERDEOS_PROJECT_STATUS.md](./VERDEOS_PROJECT_STATUS.md)
+**Referência de estado:** [ARBORIS_VERDE_PROJECT_STATUS.md](./ARBORIS_VERDE_PROJECT_STATUS.md)
 
 ## 1. Objetivo e princípios
 
-O VerdeOS é um monólito modular para operação de jardinagem, paisagismo e gestão de áreas verdes. Deve atender desde o profissional individual até empresas, condomínios, clubes e equipes.
+O Arboris Verde é um monólito modular para operação de jardinagem, paisagismo e gestão de áreas verdes. Deve atender desde o profissional individual até empresas, condomínios, clubes e equipes.
 
 Princípios:
 - domínio de negócio explícito e módulos coesos;
