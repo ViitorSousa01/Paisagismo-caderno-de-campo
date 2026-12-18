@@ -95,3 +95,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .onboarding-step>svg{color:#285747;flex:none}
 @media(max-width:800px){.onboarding-card{grid-template-columns:1fr;padding:18px;gap:15px}.onboarding-copy h2{font-size:18px}.onboarding-copy p{font-size:13px}.onboarding-step{min-height:58px}.onboarding-step b{font-size:12px}.onboarding-step small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.onboarding-step{transition:none}.onboarding-step:hover{transform:none}}
+
+.app-footer a{color:#285747;text-decoration:underline;text-underline-offset:3px}.app-footer a:focus-visible{outline:2px solid #285747;outline-offset:3px}
