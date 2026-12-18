@@ -4,7 +4,7 @@
 **Branch pública:** `main`  
 **Fase atual:** Fase 2 — Arquitetura, documentação e organização técnica.
 
-O VerdeOS possui uma aplicação React + TypeScript + Vite com foco local-first na branch `main`. A interface oferece painel, áreas verdes, ordens de serviço, diário de campo, calculadoras, rotinas, materiais e backup/restauração JSON.
+O Arboris Verde possui uma aplicação React + TypeScript + Vite com foco local-first na branch `main`. A interface oferece painel, áreas verdes, ordens de serviço, diário de campo, calculadoras, rotinas, materiais e backup/restauração JSON.
 
 A fundação Capacitor 8, integração Supabase e migrations estão em branches de evolução e ainda não estão integralmente consolidadas na versão pública. A existência de schema, RLS ou workflows não comprova fluxos completos de autenticação, sincronização e operação multiempresa.
 
@@ -52,4 +52,4 @@ A fundação Capacitor 8, integração Supabase e migrations estão em branches 
 
 A funcionalidade precisa estar implementada, persistir corretamente, validar permissões no backend, tratar erros e estados vazios, ser responsiva, possuir testes e documentação e ter sido validada no ambiente de destino.
 
-Para histórico detalhado, branches, migrations, decisões e próxima tarefa, consulte [VERDEOS_PROJECT_STATUS.md](./VERDEOS_PROJECT_STATUS.md).
+Para histórico detalhado, branches, migrations, decisões e próxima tarefa, consulte [ARBORIS_VERDE_PROJECT_STATUS.md](./ARBORIS_VERDE_PROJECT_STATUS.md).
