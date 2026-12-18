@@ -26,7 +26,7 @@
 
 1. A aplicação principal ainda mantém os módulos operacionais em armazenamento local; esta entrega isola esses dados por identidade/workspace, mas não implementa sincronização cloud dos módulos.
 2. Não foram criados usuários de teste nem executados testes positivos/negativos com duas identidades reais no ambiente conectado.
-3. As 15 migrations aplicadas no Supabase agora estão versionadas nesta PR com os mesmos 15 pares `version/name` encontrados em `supabase_migrations.schema_migrations`. A suíte estrutural `supabase/tests/security_baseline.sql` foi executada contra o projeto conectado e retornou `VerdeOS security baseline: PASS`. Isso confirma estrutura e políticas, não substitui teste de isolamento com identidades reais.
+3. As 15 migrations aplicadas no Supabase agora estão versionadas nesta PR com os mesmos 15 pares `version/name` encontrados em `supabase_migrations.schema_migrations`. A suíte estrutural `supabase/tests/security_baseline.sql` foi executada contra o projeto conectado e retornou `Arboris Verde security baseline: PASS`. Isso confirma estrutura e políticas, não substitui teste de isolamento com identidades reais.
 4. Não foram alteradas configurações Auth, redirect URLs, SMTP ou OAuth do projeto. O cliente agora define `emailRedirectTo` para confirmação e recuperação: web usa a URL de origem + base path; Android usa a URL web hospedada para concluir o fluxo no navegador. A URL precisa constar na allowlist de Auth do Supabase.
 5. A configuração de URLs de redirect/SMTP e o fluxo de e-mail ainda precisam de validação operacional com endereço real; o Supabase conectado não tinha usuários.
 6. Testes de RLS/Storage ponta a ponta e revisão independente continuam obrigatórios antes de liberar multiusuário.
@@ -60,9 +60,9 @@
 ## Atualização de continuidade — 2026-12-06
 
 - A PR #21 contém 15 migrations versionadas; a consulta a `supabase_migrations.schema_migrations` retornou exatamente os mesmos 15 pares de versão/nome.
-- A suíte estrutural `supabase/tests/security_baseline.sql` foi executada no projeto Supabase conectado e retornou `VerdeOS security baseline: PASS`.
+- A suíte estrutural `supabase/tests/security_baseline.sql` foi executada no projeto Supabase conectado e retornou `Arboris Verde security baseline: PASS`.
 - Supabase Security Advisor: zero findings de segurança na consulta mais recente; políticas públicas e bucket privado foram verificados. Isso não equivale a pentest nem a testes com duas contas reais.
-- CI da cabeça `2b26b1db263837944950a65cfd491f615e06fc80`: Validate VerdeOS e VerdeOS Security concluíram com sucesso. Build web, testes e build Android passaram; CodeQL, Gitleaks e auditoria npm sem high/critical também passaram.
+- CI da cabeça `2b26b1db263837944950a65cfd491f615e06fc80`: Validate Arboris Verde e Arboris Verde Security concluíram com sucesso. Build web, testes e build Android passaram; CodeQL, Gitleaks e auditoria npm sem high/critical também passaram.
 - A auditoria npm usa `--audit-level=high`: não há advisories high/critical, mas o relatório contém três advisories moderados transitivos em `workbox-build` (`glob`/`minimatch`). Não foi aplicado override sem compatibilidade confirmada.
 - O `package-lock.json` está versionado; os workflows usam `npm ci` sem gerar lockfile temporário.
 - Corrigido o redirect de confirmação de cadastro e recuperação de senha: web respeita `BASE_URL`; Android usa o endereço web hospedado, concluindo confirmação/reset no navegador e permitindo novo login no app. Configurar `VITE_AUTH_REDIRECT_URL` apenas quando for necessário substituir esse padrão.
@@ -71,7 +71,7 @@
 
 ## Teste transacional de isolamento
 
-O script `supabase/tests/tenant_isolation_transaction.sql` cria duas identidades sintéticas dentro de uma transação, valida criação de workspace e papel owner pelo trigger, leitura isolada entre workspaces, bloqueio de escrita cruzada, imutabilidade de `workspace_id`, isolamento de objetos no bucket privado e restrição de escrita/upload para papel viewer. A transação termina em `ROLLBACK`, não deixa usuários nem registros de teste persistidos. Execução no projeto conectado em 2026-12-06: `VerdeOS tenant and Storage isolation transaction test: PASS (all fixtures rolled back)`. Esse teste exercita RLS no Postgres com `SET LOCAL ROLE authenticated`; não substitui confirmação de e-mail, reset, Storage ou testes de interface com duas contas reais.
+O script `supabase/tests/tenant_isolation_transaction.sql` cria duas identidades sintéticas dentro de uma transação, valida criação de workspace e papel owner pelo trigger, leitura isolada entre workspaces, bloqueio de escrita cruzada, imutabilidade de `workspace_id`, isolamento de objetos no bucket privado e restrição de escrita/upload para papel viewer. A transação termina em `ROLLBACK`, não deixa usuários nem registros de teste persistidos. Execução no projeto conectado em 2026-12-06: `Arboris Verde tenant and Storage isolation transaction test: PASS (all fixtures rolled back)`. Esse teste exercita RLS no Postgres com `SET LOCAL ROLE authenticated`; não substitui confirmação de e-mail, reset, Storage ou testes de interface com duas contas reais.
 
 
 ## Proteção de propriedade do workspace
