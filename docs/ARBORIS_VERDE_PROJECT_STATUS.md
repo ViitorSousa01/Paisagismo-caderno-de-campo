@@ -1,6 +1,6 @@
 # ARBORIS VERDE — Estado oficial do projeto
 
-**Atualizado em:** 2026-12-06
+**Atualizado em:** 2026-12-18
 **Nome do produto:** Arboris Verde
 **Identidade visual:** Botanical Premium — paleta oficial registrada em `docs/ARBORIS_VERDE_BRAND_GUIDELINES.md`  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
@@ -95,3 +95,13 @@ Concluir e registrar os workflows da `main` (Android debug, CodeQL e APK). Depoi
 - Tokens e tons de interface aplicados em `src/styles.css`; cor de tema do navegador e PWA alinhadas ao Verde Floresta `#183C32` e fundo Off-white `#F7F8F4`.
 - Alterações feitas exclusivamente na branch `product/phase-4-mobile-experience`; PR #24 continua em Draft.
 - A aplicação da paleta ainda precisa de revisão visual em execução, auditoria de contraste WCAG por combinação real, e validação em Android/telas pequenas antes de ser considerada concluída.
+
+
+## Identidade e privacidade — 18/12/2026
+
+- Nome público padronizado como **Arboris Verde** na interface, autenticação, título HTML, metadados PWA, README, documentação e materiais visuais.
+- Política de Privacidade revisada para descrever o cadastro atual, o armazenamento local, os fornecedores identificados e o canal de atendimento LGPD.
+- Cadastro registra a versão 1.1 da Política com data/hora; checkbox permanece obrigatório e desmarcado por padrão.
+- Não foram identificados scripts ativos de Google Analytics, Pixel da Meta ou publicidade comportamental; banner de rastreamento não essencial não é necessário enquanto esse cenário permanecer.
+- Identificadores internos históricos com o prefixo `verdeos` (chaves locais, bucket Supabase e nomes de migrations) foram preservados para não quebrar dados existentes nem a infraestrutura. Não são nomes de apresentação do produto.
+- O identificador Android `br.com.verdeos.app` e a URL GitHub Pages antiga foram preservados para manter compatibilidade de instalações e redirects até uma migração formal.
