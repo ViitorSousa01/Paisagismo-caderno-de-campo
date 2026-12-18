@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           workspace_name: input.workspaceName?.trim() || undefined,
           workspace_type: input.workspaceType ?? 'individual',
           privacy_policy_accepted_at: input.privacyAcceptedAt,
-          privacy_policy_version: '1.0',
+          privacy_policy_version: '1.1',
         },
       },
     })
