@@ -14,3 +14,5 @@
 .auth-message.success{color:#27845B}
 .auth-message.error{color:#C64B45}
 .auth-form input:focus,.auth-form select:focus{border-color:#A7B99A;box-shadow:0 0 0 3px rgba(167,185,154,.22)}
+
+.privacy-consent{display:flex!important;align-items:flex-start;gap:9px;font-weight:500!important;line-height:1.55}.privacy-consent input{width:17px;height:17px;min-height:17px;flex:none;margin:1px 0 0;accent-color:#285747}.privacy-consent a,.auth-privacy-link a{color:#285747;text-decoration:underline;text-underline-offset:3px;font-weight:700}.auth-privacy-link{text-align:center;margin:14px 0 0;font-size:10px}
