@@ -24,7 +24,7 @@ function exportLegacyData() {
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
     anchor.href = url
-    anchor.download = `verdeos-backup-legado-${new Date().toISOString().slice(0, 10)}.json`
+    anchor.download = `arboris-verde-backup-legado-${new Date().toISOString().slice(0, 10)}.json`
     anchor.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     return true
