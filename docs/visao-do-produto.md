@@ -1,8 +1,8 @@
-# Visão do produto — VerdeOS
+# Visão do produto — Arboris Verde
 
 ## 1. Propósito
 
-O VerdeOS é uma plataforma de operação e gestão para jardinagem, paisagismo e manutenção de áreas verdes.
+O Arboris Verde é uma plataforma de operação e gestão para jardinagem, paisagismo e manutenção de áreas verdes.
 
 O objetivo é ajudar profissionais autônomos, pequenas empresas, condomínios, clubes e equipes a organizar o trabalho desde a vistoria até o histórico de execução.
 
@@ -31,16 +31,16 @@ A interface deve funcionar em telas pequenas, com ações rápidas e tolerância
 
 ## 4. Frentes do produto
 
-### VerdeOS Campo
+### Arboris Verde Campo
 Cadastro de áreas, vistorias, ordens, diário, fotos, localização opcional, execução e operação offline.
 
-### VerdeOS Gestão
+### Arboris Verde Gestão
 Clientes, contratos, locais, equipes, materiais, custos, produtividade, aprovações e relatórios.
 
-### VerdeOS Técnico
+### Arboris Verde Técnico
 Calculadoras, inspeções, catálogo de espécies, planos de manejo e referências técnicas contextualizadas.
 
-### VerdeOS Inteligência
+### Arboris Verde Inteligência
 Apoio ao planejamento e análise, com explicação das fontes, premissas, limites e incertezas. Não substitui responsável técnico.
 
 ## 5. Estado da entrega
