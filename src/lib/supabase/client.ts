@@ -23,7 +23,7 @@ export const supabase: SupabaseClient<Database> | null = isSupabaseConfigured
 export function requireSupabase(): SupabaseClient<Database> {
   if (!supabase) {
     throw new Error(
-      'O VerdeOS ainda não está conectado ao Supabase. Configure VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY.',
+      'O Arboris Verde ainda não está conectado ao Supabase. Configure VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY.',
     )
   }
 
