@@ -1,7 +1,7 @@
 # ARBORIS VERDE — Estado oficial do projeto
 
 **Atualizado em:** 2026-12-06
-**Nome do produto:** Arboris Verde (nome anterior: Arboris Verde)
+**Nome do produto:** Arboris Verde
 **Identidade visual:** Botanical Premium — paleta oficial registrada em `docs/ARBORIS_VERDE_BRAND_GUIDELINES.md`  
 **Repositório:** https://github.com/ViitorSousa01/Paisagismo-caderno-de-campo
 
