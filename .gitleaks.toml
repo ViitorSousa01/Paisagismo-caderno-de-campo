@@ -1,4 +1,4 @@
-title = "Arboris secret scanning configuration"
+title = "Arboris Verde secret scanning configuration"
 
 [extend]
 useDefault = true
